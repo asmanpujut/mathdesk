@@ -1,0 +1,399 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Pengguna aplikasi (Admin/Guru, Siswa, atau Wali Kelas) beserta peran dan kelasnya.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "maxLength": 60 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["admin", "siswa", "wali_kelas", "kepala_sekolah", "waka_kurikulum"] },
+        "classId": { "type": "string", "maxLength": 128 },
+        "identityNumber": { "type": "string", "maxLength": 40 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "isActive", "createdAt", "updatedAt"]
+    },
+    "UserInvite": {
+      "title": "UserInvite",
+      "description": "Undangan email yang didaftarkan Admin untuk menetapkan role dan kelas otomatis saat login.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "siswa", "wali_kelas", "kepala_sekolah", "waka_kurikulum"] },
+        "classId": { "type": "string", "maxLength": 128 },
+        "identityNumber": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "role", "createdAt"]
+    },
+    "Classroom": {
+      "title": "Classroom",
+      "description": "Data kelas pembelajaran matematika beserta wali kelasnya.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "gradeLevel": { "type": "string", "enum": ["10", "11", "12", "7", "8", "9"] },
+        "academicYear": { "type": "string", "maxLength": 20 },
+        "waliKelasUid": { "type": "string", "maxLength": 128 },
+        "waliKelasName": { "type": "string", "maxLength": 120 },
+        "studentCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "gradeLevel", "academicYear", "studentCount", "createdAt", "updatedAt"]
+    },
+    "ClassStudent": {
+      "title": "ClassStudent",
+      "description": "Siswa yang terdaftar di dalam suatu kelas.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nis": { "type": "string", "maxLength": 40 },
+        "absenNumber": { "type": "number" }
+      },
+      "required": ["uid", "displayName", "absenNumber"]
+    },
+    "AttendanceSession": {
+      "title": "AttendanceSession",
+      "description": "Sesi absensi per pertemuan untuk suatu kelas.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "maxLength": 80 },
+        "date": { "type": "string", "maxLength": 20 },
+        "meetingNumber": { "type": "number" },
+        "topicSummary": { "type": "string", "maxLength": 240 },
+        "summary": { "type": "object" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "className", "date", "meetingNumber", "summary", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Status kehadiran individu siswa pada suatu sesi pertemuan.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "maxLength": 128 },
+        "studentUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "classId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 20 },
+        "meetingNumber": { "type": "number" },
+        "status": { "type": "string", "enum": ["Hadir", "Sakit", "Izin", "Alpa"] },
+        "note": { "type": "string", "maxLength": 240 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "studentUid", "studentName", "classId", "date", "status", "updatedAt"]
+    },
+    "LearningJournal": {
+      "title": "LearningJournal",
+      "description": "Catatan jurnal pembelajaran matematika harian di kelas.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "maxLength": 80 },
+        "date": { "type": "string", "maxLength": 20 },
+        "lessonHours": { "type": "string", "maxLength": 40 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "learningMethod": { "type": "string", "maxLength": 120 },
+        "materialSummary": { "type": "string", "maxLength": 4000 },
+        "classNotes": { "type": "string", "maxLength": 2000 },
+        "attachments": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "className", "date", "lessonHours", "topic", "learningMethod", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Pengaturan ujian matematika online.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "classIds": { "type": "array" },
+        "durationMinutes": { "type": "number" },
+        "startTime": { "type": "string", "format": "date-time" },
+        "endTime": { "type": "string", "format": "date-time" },
+        "hasAccessToken": { "type": "boolean" },
+        "accessTokenHash": { "type": "string", "maxLength": 128 },
+        "shuffleQuestions": { "type": "boolean" },
+        "shuffleOptions": { "type": "boolean" },
+        "maxViolations": { "type": "number" },
+        "violationAction": { "type": "string", "enum": ["auto_submit", "lock_until_admin_unlock"] },
+        "scoringModeComplex": { "type": "string", "enum": ["partial", "exact"] },
+        "showResultToStudent": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "published", "closed"] },
+        "totalQuestions": { "type": "number" },
+        "totalMaxPoints": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "classIds", "durationMinutes", "startTime", "endTime", "hasAccessToken", "maxViolations", "violationAction", "scoringModeComplex", "showResultToStudent", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ExamPrivateAccess": {
+      "title": "ExamPrivateAccess",
+      "description": "Token akses teks polos ujian (khusus Admin).",
+      "type": "object",
+      "properties": {
+        "accessToken": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["accessToken"]
+    },
+    "ExamQuestion": {
+      "title": "ExamQuestion",
+      "description": "Butir soal ujian tanpa kunci jawaban.",
+      "type": "object",
+      "properties": {
+        "order": { "type": "number" },
+        "type": { "type": "string", "enum": ["pg_biasa", "pg_kompleks", "pg_kategori", "isian_singkat"] },
+        "promptLatex": { "type": "string", "minLength": 1, "maxLength": 6000 },
+        "points": { "type": "number" },
+        "options": { "type": "array" },
+        "categoryLabels": { "type": "object" },
+        "statements": { "type": "array" },
+        "inputHint": { "type": "string", "maxLength": 240 },
+        "isNumeric": { "type": "boolean" }
+      },
+      "required": ["order", "type", "promptLatex", "points"]
+    },
+    "ExamAnswerKey": {
+      "title": "ExamAnswerKey",
+      "description": "Kunci jawaban rahasia untuk masing-masing butir soal ujian.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["pg_biasa", "pg_kompleks", "pg_kategori", "isian_singkat"] },
+        "points": { "type": "number" },
+        "scoringRule": { "type": "string", "enum": ["exact", "partial"] },
+        "correctOptionId": { "type": "string", "maxLength": 64 },
+        "correctOptionIds": { "type": "array" },
+        "correctStatements": { "type": "object" },
+        "acceptedAnswers": { "type": "array" },
+        "caseSensitive": { "type": "boolean" },
+        "numericTolerance": { "type": "number" },
+        "explanationLatex": { "type": "string", "maxLength": 4000 }
+      },
+      "required": ["type", "points", "scoringRule"]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Sesi pengerjaan ujian siswa, jawaban, dan hasil penilaian.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "classId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["in_progress", "locked", "submitted"] },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "lastHeartbeatAt": { "type": "string", "format": "date-time" },
+        "questionOrder": { "type": "array" },
+        "optionOrders": { "type": "object" },
+        "answers": { "type": "object" },
+        "violationCount": { "type": "number" },
+        "isLocked": { "type": "boolean" },
+        "autoScore": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "scorePercentage": { "type": "number" },
+        "questionScores": { "type": "object" },
+        "isVerified": { "type": "boolean" }
+      },
+      "required": ["examId", "studentUid", "studentName", "classId", "status", "startedAt", "expiresAt", "lastHeartbeatAt", "questionOrder", "answers", "violationCount", "isLocked", "isVerified"]
+    },
+    "ViolationLog": {
+      "title": "ViolationLog",
+      "description": "Catatan pelanggaran anti-kecurangan siswa selama ujian.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["tab_switch", "window_blur", "exit_fullscreen", "forbidden_shortcut", "context_menu"] },
+        "detail": { "type": "string", "maxLength": 300 },
+        "violationNumber": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "detail", "violationNumber", "createdAt"]
+    },
+    "GradeConfig": {
+      "title": "GradeConfig",
+      "description": "Pengaturan bobot sumatif dan pendekatan KKTP (Interval Nilai, Rubrik 4 Tingkat, Deskripsi Kriteria) per kelas sesuai PPA Edisi Revisi 2025.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "academicYear": { "type": "string", "maxLength": 20 },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "weights": { "type": "object" },
+        "kkm": { "type": "number" },
+        "kktpApproach": { "type": "string", "enum": ["interval", "rubrik", "deskripsi"] },
+        "intervalRanges": { "type": "object" },
+        "kktpCriteria": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "academicYear", "semester", "weights", "kkm", "updatedAt"]
+    },
+    "GradeAssessment": {
+      "title": "GradeAssessment",
+      "description": "Instrumen asesmen (Asesmen Awal, Asesmen Formatif, Sumatif Lingkup Materi, Sumatif Akhir Semester) beserta tanggal, lingkup materi, teknik, dan instrumen.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["awal", "formatif", "tugas", "kuis", "ujianOnline", "pts", "pas"] },
+        "linkedExamId": { "type": "string", "maxLength": 128 },
+        "maxScore": { "type": "number" },
+        "date": { "type": "string", "maxLength": 20 },
+        "materialScope": { "type": "string", "maxLength": 240 },
+        "technique": { "type": "string", "maxLength": 120 },
+        "instrument": { "type": "string", "maxLength": 240 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "title", "category", "maxScore", "date", "createdBy", "createdAt"]
+    },
+    "AssessmentScore": {
+      "title": "AssessmentScore",
+      "description": "Nilai/tingkat capaian dan umpan balik/tindak lanjut tiap murid pada sebuah instrumen asesmen.",
+      "type": "object",
+      "properties": {
+        "assessmentId": { "type": "string", "maxLength": 128 },
+        "studentUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "classId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["awal", "formatif", "tugas", "kuis", "ujianOnline", "pts", "pas"] },
+        "score": { "type": "number" },
+        "criteriaAchieved": { "type": "boolean" },
+        "note": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["assessmentId", "studentUid", "studentName", "classId", "category", "score", "updatedAt"]
+    },
+    "FinalGrade": {
+      "title": "FinalGrade",
+      "description": "Rekapitulasi nilai akhir sumatif dan capaian KKTP otomatis per murid dalam satu kelas.",
+      "type": "object",
+      "properties": {
+        "classId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "averages": { "type": "object" },
+        "finalScore": { "type": "number" },
+        "predicate": { "type": "string", "enum": ["A", "B", "C", "D"] },
+        "teacherFeedback": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["classId", "studentUid", "studentName", "averages", "finalScore", "predicate", "updatedAt"]
+    },
+    "AcademicSettings": {
+      "title": "AcademicSettings",
+      "description": "Pengaturan semester dan tahun ajaran aktif pada aplikasi.",
+      "type": "object",
+      "properties": {
+        "activeSemester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["activeSemester", "academicYear", "updatedBy", "updatedAt"]
+    },
+    "AppIdentity": {
+      "title": "AppIdentity",
+      "description": "Identitas publik aplikasi (nama aplikasi dan tautan URL logo).",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "logoUrl": { "type": "string", "maxLength": 500, "pattern": "^$|^https?://.+" },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appName", "logoUrl", "updatedBy", "updatedAt"]
+    },
+    "StudentAssessment": {
+      "title": "StudentAssessment",
+      "description": "Asesmen berbasis tautan eksternal yang dikelola Admin untuk ditampilkan kepada siswa.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "category": { "type": "string", "enum": ["Tugas", "UH", "PTS", "PAS", "Latihan"] },
+        "url": { "type": "string", "minLength": 8, "maxLength": 500, "pattern": "^https?://.+" },
+        "classIds": { "type": "array" },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "isActive": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "url", "classIds", "isActive", "createdBy", "createdAt", "updatedAt"]
+    },
+    "StudentAssessmentProgress": {
+      "title": "StudentAssessmentProgress",
+      "description": "Progres dan statistik pengerjaan asesmen per siswa.",
+      "type": "object",
+      "properties": {
+        "assessmentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "classId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["opened", "completed"] },
+        "openCount": { "type": "number" },
+        "lastOpenedAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["assessmentId", "studentUid", "studentName", "classId", "status", "openCount", "updatedAt"]
+    },
+    "AdminDocument": {
+      "title": "AdminDocument",
+      "description": "Tautan Google Drive berkas administrasi guru (CP/TP/ATP, Prota/Prosem, Modul Ajar, Buku Teks).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["CP, TP, dan ATP", "Prota dan Prosem", "Modul Ajar", "Buku Teks"] },
+        "driveUrl": { "type": "string", "minLength": 8, "maxLength": 500, "pattern": "^https?://.+" },
+        "gradeLevel": { "type": "string", "enum": ["Semua", "7", "8", "9", "10", "11", "12"] },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap", "Tahunan"] },
+        "academicYear": { "type": "string", "maxLength": 20 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "driveUrl", "gradeLevel", "semester", "createdBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": { "$ref": "#/entities/User" }, "description": "Profil user dan hak akses RBAC" },
+    "/user_invites/{inviteId}": { "schema": { "$ref": "#/entities/UserInvite" }, "description": "Undangan email untuk penugasan role otomatis" },
+    "/classes/{classId}": { "schema": { "$ref": "#/entities/Classroom" }, "description": "Daftar kelas matematika" },
+    "/classes/{classId}/students/{studentUid}": { "schema": { "$ref": "#/entities/ClassStudent" }, "description": "Siswa terdaftar pada kelas" },
+    "/attendance_sessions/{sessionId}": { "schema": { "$ref": "#/entities/AttendanceSession" }, "description": "Sesi absensi pertemuan" },
+    "/attendance_sessions/{sessionId}/records/{studentUid}": { "schema": { "$ref": "#/entities/AttendanceRecord" }, "description": "Status hadir siswa per sesi" },
+    "/learning_journals/{journalId}": { "schema": { "$ref": "#/entities/LearningJournal" }, "description": "Jurnal pembelajaran kelas" },
+    "/exams/{examId}": { "schema": { "$ref": "#/entities/Exam" }, "description": "Ujian matematika online" },
+    "/exams/{examId}/private/{docId}": { "schema": { "$ref": "#/entities/ExamPrivateAccess" }, "description": "Token ujian privat untuk Admin" },
+    "/exams/{examId}/questions/{questionId}": { "schema": { "$ref": "#/entities/ExamQuestion" }, "description": "Butir soal ujian publik (tanpa kunci)" },
+    "/exams/{examId}/answer_keys/{questionId}": { "schema": { "$ref": "#/entities/ExamAnswerKey" }, "description": "Kunci jawaban ujian rahasia" },
+    "/exam_attempts/{attemptId}": { "schema": { "$ref": "#/entities/ExamAttempt" }, "description": "Sesi pengerjaan ujian siswa" },
+    "/exam_attempts/{attemptId}/violation_logs/{logId}": { "schema": { "$ref": "#/entities/ViolationLog" }, "description": "Log pelanggaran anti-kecurangan" },
+    "/grade_configs/{classId}": { "schema": { "$ref": "#/entities/GradeConfig" }, "description": "Konfigurasi bobot nilai dan KKM kelas" },
+    "/grade_assessments/{assessmentId}": { "schema": { "$ref": "#/entities/GradeAssessment" }, "description": "Komponen penilaian matematika" },
+    "/grade_assessments/{assessmentId}/scores/{studentUid}": { "schema": { "$ref": "#/entities/AssessmentScore" }, "description": "Nilai siswa per komponen penilaian" },
+    "/final_grades/{gradeId}": { "schema": { "$ref": "#/entities/FinalGrade" }, "description": "Rekap nilai akhir siswa" },
+    "/app_settings/{settingId}": { "schema": { "$ref": "#/entities/AcademicSettings" }, "description": "Pengaturan semester dan tahun ajaran aktif" },
+    "/app_settings/identity": { "schema": { "$ref": "#/entities/AppIdentity" }, "description": "Identitas publik aplikasi (nama dan tautan logo)" },
+    "/student_assessments/{assessmentId}": { "schema": { "$ref": "#/entities/StudentAssessment" }, "description": "Daftar asesmen siswa dengan status aktif/nonaktif dan tautan" },
+    "/student_assessments/{assessmentId}/progress/{studentUid}": { "schema": { "$ref": "#/entities/StudentAssessmentProgress" }, "description": "Progres dan statistik buka/selesai asesmen per siswa" },
+    "/admin_documents/{docId}": { "schema": { "$ref": "#/entities/AdminDocument" }, "description": "Berkas administrasi guru (tautan Google Drive khusus Admin)" }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "MathDesk LMS",
+  "description": "Aplikasi Manajemen Pembelajaran Matematika (Absensi, Jurnal Pembelajaran dengan LaTeX, dan Buku Nilai) berbasis RBAC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

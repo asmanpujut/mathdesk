@@ -1,0 +1,373 @@
+import { collection, getDocs, limit, orderBy, query } from 'firebase/firestore';
+import {
+  BookMarked,
+  CalendarRange,
+  Check,
+  Copy,
+  ExternalLink,
+  FileSpreadsheet,
+  FileText,
+  FolderOpen,
+  Search,
+} from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { auth, db, handleFirestoreError, OperationType } from '../../lib/firebase';
+import type {
+  AcademicSettings,
+  AdminDocument,
+  AdminDocumentCategory,
+  AdminDocumentGrade,
+  AdminDocumentSemester,
+} from '../../types/lms';
+
+interface PrincipalDocumentsPageProps {
+  academicSettings: AcademicSettings;
+}
+
+const CATEGORIES: {
+  id: AdminDocumentCategory;
+  label: string;
+  shortDesc: string;
+  icon: typeof FileText;
+}[] = [
+  {
+    id: 'CP, TP, dan ATP',
+    label: 'CP, TP, dan ATP',
+    shortDesc: 'Capaian, Tujuan & Alur Pembelajaran',
+    icon: FileText,
+  },
+  {
+    id: 'Prota dan Prosem',
+    label: 'Prota dan Prosem',
+    shortDesc: 'Program Tahunan & Semester',
+    icon: CalendarRange,
+  },
+  {
+    id: 'Modul Ajar',
+    label: 'Modul Ajar',
+    shortDesc: 'Perangkat & Rencana Pembelajaran',
+    icon: FileSpreadsheet,
+  },
+  {
+    id: 'Buku Teks',
+    label: 'Buku Teks',
+    shortDesc: 'Buku Guru, Siswa & Referensi',
+    icon: BookMarked,
+  },
+];
+
+const GRADE_OPTIONS: AdminDocumentGrade[] = ['Semua', '7', '8', '9', '10', '11', '12'];
+const SEMESTER_OPTIONS: AdminDocumentSemester[] = ['Tahunan', 'Ganjil', 'Genap'];
+
+function isGoogleDriveUrl(raw: string): boolean {
+  try {
+    const host = new URL(raw.trim()).hostname.toLowerCase();
+    return (
+      host === 'drive.google.com' ||
+      host === 'docs.google.com' ||
+      host.endsWith('.drive.google.com') ||
+      host.endsWith('.docs.google.com')
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsPageProps) {
+  const [docs, setDocs] = useState<AdminDocument[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState<'all' | AdminDocumentCategory>('all');
+  const [gradeFilter, setGradeFilter] = useState<'all' | AdminDocumentGrade>('all');
+  const [semesterFilter, setSemesterFilter] = useState<'all' | AdminDocumentSemester>('all');
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const loadDocuments = async () => {
+      if (!auth.currentUser) {
+        setLoading(false);
+        return;
+      }
+      setLoading(true);
+      try {
+        const snap = await getDocs(
+          query(collection(db, 'admin_documents'), orderBy('updatedAt', 'desc'), limit(200))
+        );
+        if (!auth.currentUser) return;
+        setDocs(
+          snap.docs.map((d) => ({
+            id: d.id,
+            ...(d.data() as Omit<AdminDocument, 'id'>),
+          }))
+        );
+      } catch (error) {
+        if (!auth.currentUser) return;
+        handleFirestoreError(error, OperationType.LIST, 'admin_documents');
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadDocuments();
+  }, []);
+
+  const handleCopyUrl = async (item: AdminDocument) => {
+    try {
+      await navigator.clipboard.writeText(item.driveUrl);
+      setCopiedId(item.id);
+      setTimeout(() => setCopiedId(null), 2000);
+    } catch {
+      // Ignore clipboard permission errors
+    }
+  };
+
+  const countsByCategory = useMemo(() => {
+    const counts: Record<AdminDocumentCategory, number> = {
+      'CP, TP, dan ATP': 0,
+      'Prota dan Prosem': 0,
+      'Modul Ajar': 0,
+      'Buku Teks': 0,
+    };
+    docs.forEach((d) => {
+      if (d.category in counts) counts[d.category] += 1;
+    });
+    return counts;
+  }, [docs]);
+
+  const filtered = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return docs.filter((item) => {
+      if (categoryFilter !== 'all' && item.category !== categoryFilter) return false;
+      if (gradeFilter !== 'all' && item.gradeLevel !== gradeFilter) return false;
+      if (semesterFilter !== 'all' && item.semester !== semesterFilter) return false;
+      if (q) {
+        const hay = `${item.title} ${item.category} ${item.description || ''} ${item.academicYear || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [docs, searchQuery, categoryFilter, gradeFilter, semesterFilter]);
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+          Berkas Administrasi Guru
+        </h1>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Akses read-only tautan Google Drive perangkat pembelajaran · Semester{' '}
+          {academicSettings.activeSemester} · TA {academicSettings.academicYear}
+        </p>
+      </div>
+
+      {/* 4 Interactive Category Summary Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {CATEGORIES.map((cat) => {
+          const Icon = cat.icon;
+          const active = categoryFilter === cat.id;
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() =>
+                setCategoryFilter((prev) => (prev === cat.id ? 'all' : cat.id))
+              }
+              className={`text-left glass-panel rounded-xl p-5 space-y-2 transition-all cursor-pointer ${
+                active
+                  ? 'ring-2 ring-blue-600 dark:ring-blue-400'
+                  : 'hover:bg-white/75 dark:hover:bg-slate-900/70'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div
+                  className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                    active
+                      ? 'bg-blue-700 text-white'
+                      : 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400'
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                </div>
+                <span className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                  {countsByCategory[cat.id]}
+                </span>
+              </div>
+              <div>
+                <p className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  {cat.label}
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  {cat.shortDesc}
+                </p>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Filter Bar */}
+      <div className="flex flex-wrap items-center gap-2.5">
+        <div className="relative flex-1 min-w-[200px] max-w-sm">
+          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Cari judul atau keterangan berkas..."
+            className="w-full pl-8 pr-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+          />
+        </div>
+
+        <select
+          aria-label="Filter kategori berkas"
+          value={categoryFilter}
+          onChange={(e) => setCategoryFilter(e.target.value as 'all' | AdminDocumentCategory)}
+          className="px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+        >
+          <option value="all">Semua Kategori ({docs.length})</option>
+          {CATEGORIES.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.label} ({countsByCategory[c.id]})
+            </option>
+          ))}
+        </select>
+
+        <select
+          aria-label="Filter tingkat kelas"
+          value={gradeFilter}
+          onChange={(e) => setGradeFilter(e.target.value as 'all' | AdminDocumentGrade)}
+          className="px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+        >
+          <option value="all">Semua Tingkat</option>
+          {GRADE_OPTIONS.map((g) => (
+            <option key={g} value={g}>
+              {g === 'Semua' ? 'Umum / Semua Kelas' : `Kelas ${g}`}
+            </option>
+          ))}
+        </select>
+
+        <select
+          aria-label="Filter semester berkas"
+          value={semesterFilter}
+          onChange={(e) => setSemesterFilter(e.target.value as 'all' | AdminDocumentSemester)}
+          className="px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+        >
+          <option value="all">Semua Semester</option>
+          {SEMESTER_OPTIONS.map((s) => (
+            <option key={s} value={s}>
+              {s === 'Tahunan' ? 'Tahunan' : `Semester ${s}`}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* Documents Table (Read-Only) */}
+      <div className="glass-panel rounded-xl overflow-hidden">
+        {loading ? (
+          <div className="p-6 space-y-3">
+            {[1, 2, 3].map((i) => (
+              <div
+                key={i}
+                className="h-14 bg-slate-200/55 dark:bg-slate-800/55 rounded-lg animate-pulse"
+              />
+            ))}
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="p-12 text-center space-y-2">
+            <FolderOpen className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto" />
+            <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+              {docs.length === 0
+                ? 'Belum ada berkas administrasi yang dibagikan guru.'
+                : 'Tidak ada berkas yang sesuai dengan filter.'}
+            </p>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left">
+              <thead>
+                <tr className="glass-subtle border-b border-slate-300/45 dark:border-slate-700/45 text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <th className="py-3 px-4 min-w-[240px]">Judul Berkas</th>
+                  <th className="py-3 px-4 min-w-[150px]">Kategori</th>
+                  <th className="py-3 px-4 min-w-[140px]">Kelas &amp; Periode</th>
+                  <th className="py-3 px-4 min-w-[170px]">Tautan Google Drive</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-300/45 dark:divide-slate-700/45">
+                {filtered.map((item) => (
+                  <tr
+                    key={item.id}
+                    className="hover:bg-white/45 dark:hover:bg-slate-800/35 align-top"
+                  >
+                    <td className="py-3.5 px-4 space-y-1">
+                      <p className="font-semibold text-slate-900 dark:text-slate-100">
+                        {item.title}
+                      </p>
+                      {item.description && (
+                        <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
+                          {item.description}
+                        </p>
+                      )}
+                    </td>
+
+                    <td className="py-3.5 px-4">
+                      <span className="inline-block text-xs font-medium px-2.5 py-0.5 rounded-md bg-blue-600/10 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 whitespace-nowrap">
+                        {item.category}
+                      </span>
+                    </td>
+
+                    <td className="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300 tabular-nums space-y-0.5">
+                      <p className="font-medium text-slate-800 dark:text-slate-200">
+                        {item.gradeLevel === 'Semua'
+                          ? 'Semua Kelas'
+                          : `Kelas ${item.gradeLevel}`}
+                      </p>
+                      <p className="text-slate-500 dark:text-slate-400">
+                        {item.semester === 'Tahunan' ? 'Tahunan' : `Sem. ${item.semester}`}
+                        {item.academicYear ? ` · ${item.academicYear}` : ''}
+                      </p>
+                    </td>
+
+                    <td className="py-3.5 px-4">
+                      <div className="flex items-center gap-2">
+                        <a
+                          href={item.driveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
+                          title={item.driveUrl}
+                        >
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                          <span>
+                            {isGoogleDriveUrl(item.driveUrl) ? 'Buka Drive' : 'Buka Tautan'}
+                          </span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => handleCopyUrl(item)}
+                          title="Salin link Google Drive"
+                          aria-label={`Salin link ${item.title}`}
+                          className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 rounded border border-slate-300/60 dark:border-slate-700/60 hover:bg-white/60 dark:hover:bg-slate-800/60"
+                        >
+                          {copiedId === item.id ? (
+                            <>
+                              <Check className="w-3 h-3 text-emerald-600" />
+                              <span>Tersalin</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3 h-3" />
+                              <span>Salin</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
