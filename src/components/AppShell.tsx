@@ -76,7 +76,7 @@ interface NavGroup {
 const ADMIN_NAV_GROUPS: NavGroup[] = [
   {
     key: 'main',
-    items: [{ id: 'dashboard', label: 'Dashboard', shortLabel: 'Dashboard', icon: LayoutDashboard }],
+    items: [{ id: 'dashboard', label: 'Dashboard', shortLabel: 'Beranda', icon: LayoutDashboard }],
   },
   {
     key: 'master',
@@ -140,7 +140,7 @@ const ADMIN_NAV_GROUPS: NavGroup[] = [
 const STUDENT_NAV_GROUPS: NavGroup[] = [
   {
     key: 'main',
-    items: [{ id: 'dashboard', label: 'Dashboard', shortLabel: 'Dashboard', icon: LayoutDashboard }],
+    items: [{ id: 'dashboard', label: 'Dashboard', shortLabel: 'Beranda', icon: LayoutDashboard }],
   },
   {
     key: 'academic',
@@ -157,7 +157,7 @@ const STUDENT_NAV_GROUPS: NavGroup[] = [
 const HOMEROOM_NAV_GROUPS: NavGroup[] = [
   {
     key: 'main',
-    items: [{ id: 'dashboard', label: 'Dashboard', shortLabel: 'Dashboard', icon: LayoutDashboard }],
+    items: [{ id: 'dashboard', label: 'Dashboard', shortLabel: 'Beranda', icon: LayoutDashboard }],
   },
   {
     key: 'academic',
@@ -224,7 +224,7 @@ export function AppShell({
   const mobileQuickItems: NavItem[] =
     effectiveRole === 'admin'
       ? [
-          { id: 'dashboard', label: 'Dashboard', shortLabel: 'Dashboard', icon: LayoutDashboard },
+          { id: 'dashboard', label: 'Dashboard', shortLabel: 'Beranda', icon: LayoutDashboard },
           { id: 'master_students', label: 'Siswa', shortLabel: 'Siswa', icon: Users },
           { id: 'grades', label: 'Nilai', shortLabel: 'Nilai', icon: Award },
           { id: 'attendance', label: 'Absensi', shortLabel: 'Absensi', icon: CalendarCheck },
@@ -570,7 +570,7 @@ export function AppShell({
       {/* Floating Mobile Glass Bottom Dock */}
       <nav
         aria-label="Navigasi cepat mobile"
-        className="no-print lg:hidden fixed bottom-2 inset-x-2 z-30 glass-nav border rounded-2xl flex items-center justify-around px-1.5 py-1.5"
+        className="no-print lg:hidden fixed bottom-[max(0.625rem,env(safe-area-inset-bottom))] inset-x-3 sm:max-w-lg sm:mx-auto z-30 glass-nav border rounded-2xl flex items-stretch gap-1 p-1.5"
       >
         {mobileQuickItems.map((item) => {
           const Icon = item.icon;
@@ -580,14 +580,14 @@ export function AppShell({
               key={item.id}
               type="button"
               onClick={() => handleNavClick(item.id)}
-              className={`flex flex-col items-center justify-center px-1.5 py-1.5 rounded-xl min-w-0 flex-1 transition-all ${
+              className={`flex flex-col items-center justify-center gap-1 h-[54px] px-1 rounded-xl min-w-0 flex-1 basis-0 border transition-all ${
                 active
                   ? 'glass-tab-active text-blue-700 dark:text-blue-200'
-                  : 'text-slate-600 dark:text-slate-400'
+                  : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
-              <Icon className="w-4 h-4 shrink-0" />
-              <span className="text-[11px] font-medium truncate max-w-full mt-0.5">
+              <Icon className="w-[18px] h-[18px] shrink-0" strokeWidth={active ? 2.2 : 1.85} />
+              <span className="text-[10px] sm:text-[11px] font-medium leading-none tracking-[-0.01em] truncate max-w-full">
                 {item.shortLabel || item.label.split(' ')[0]}
               </span>
             </button>
@@ -597,14 +597,17 @@ export function AppShell({
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
-            className={`flex flex-col items-center justify-center px-1.5 py-1.5 rounded-xl min-w-0 flex-1 transition-all ${
+            className={`flex flex-col items-center justify-center gap-1 h-[54px] px-1 rounded-xl min-w-0 flex-1 basis-0 border transition-all ${
               !mobileQuickItems.some((n) => n.id === activeRoute)
                 ? 'glass-tab-active text-blue-700 dark:text-blue-200'
-                : 'text-slate-600 dark:text-slate-400'
+                : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
             }`}
           >
-            <Menu className="w-4 h-4 shrink-0" />
-            <span className="text-[11px] font-medium truncate max-w-full mt-0.5">
+            <Menu
+              className="w-[18px] h-[18px] shrink-0"
+              strokeWidth={!mobileQuickItems.some((n) => n.id === activeRoute) ? 2.2 : 1.85}
+            />
+            <span className="text-[10px] sm:text-[11px] font-medium leading-none tracking-[-0.01em] truncate max-w-full">
               Lainnya
             </span>
           </button>
