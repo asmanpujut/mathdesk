@@ -33,6 +33,7 @@ export const FIELD_LIMITS = {
   DETAIL_MAX: 300,
   APP_NAME_MAX: 60,
   LOGO_URL_MAX: 500,
+  PHOTO_URL_MAX: 500,
   ASSESSMENT_TITLE_MAX: 160,
   ASSESSMENT_DESC_MAX: 1000,
   ASSESSMENT_URL_MAX: 500,
@@ -53,6 +54,7 @@ export interface UserProfile {
   role: UserRole;
   classId: string | null;
   identityNumber?: string;
+  photoUrl?: string;
   isActive: boolean;
   createdAt?: Timestamp;
   updatedAt?: Timestamp;

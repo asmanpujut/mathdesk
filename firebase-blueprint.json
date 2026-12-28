@@ -12,6 +12,7 @@
         "role": { "type": "string", "enum": ["admin", "siswa", "wali_kelas", "kepala_sekolah", "waka_kurikulum"] },
         "classId": { "type": "string", "maxLength": 128 },
         "identityNumber": { "type": "string", "maxLength": 40 },
+        "photoUrl": { "type": "string", "maxLength": 500, "pattern": "^$|^https?://.+" },
         "isActive": { "type": "boolean" },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }

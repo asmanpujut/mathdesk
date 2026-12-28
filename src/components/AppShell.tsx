@@ -35,6 +35,7 @@ import {
   type UserRole,
 } from '../types/lms';
 import { AppLogo } from './AppLogo';
+import { UserAvatar } from './UserAvatar';
 
 export type NavRoute =
   | 'dashboard'
@@ -219,7 +220,7 @@ export function AppShell({
   appIdentity,
   children,
 }: AppShellProps) {
-  const { profile, effectiveRole, effectiveClassId, isPreviewing, setPreviewMode, signOut } = useAuth();
+  const { firebaseUser, profile, effectiveRole, effectiveClassId, isPreviewing, setPreviewMode, signOut } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
@@ -417,13 +418,20 @@ export function AppShell({
         )}
 
         <div className="p-4 border-t border-slate-300/40 dark:border-slate-700/40 space-y-3">
-          <div className="min-w-0">
-            <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
-              {profile?.displayName}
-            </p>
-            <p className="text-xs text-slate-600 dark:text-slate-400 truncate">
-              {effectiveRole ? ROLE_LABELS[effectiveRole] : ''}
-            </p>
+          <div className="flex items-center gap-2.5 min-w-0">
+            <UserAvatar
+              photoUrl={profile?.photoUrl || firebaseUser?.photoURL}
+              name={profile?.displayName}
+              size="sm"
+            />
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                {profile?.displayName}
+              </p>
+              <p className="text-xs text-slate-600 dark:text-slate-400 truncate">
+                {effectiveRole ? ROLE_LABELS[effectiveRole] : ''}
+              </p>
+            </div>
           </div>
           <button
             type="button"
@@ -562,13 +570,20 @@ export function AppShell({
               {renderNavGroups(true)}
             </nav>
             <div className="p-4 border-t border-white/40 dark:border-white/10 space-y-3">
-              <div>
-                <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
-                  {profile?.displayName}
-                </p>
-                <p className="text-xs text-slate-600 dark:text-slate-400 truncate">
-                  {profile?.username ? `@${profile.username}` : profile?.email}
-                </p>
+              <div className="flex items-center gap-2.5 min-w-0">
+                <UserAvatar
+                  photoUrl={profile?.photoUrl || firebaseUser?.photoURL}
+                  name={profile?.displayName}
+                  size="sm"
+                />
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                    {profile?.displayName}
+                  </p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 truncate">
+                    {profile?.username ? `@${profile.username}` : profile?.email}
+                  </p>
+                </div>
               </div>
               <button
                 type="button"

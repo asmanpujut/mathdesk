@@ -7,12 +7,14 @@ import {
   FolderOpen,
   Mail,
   Palette,
+  RotateCcw,
   ShieldCheck,
   UserCheck,
   Users,
 } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import type { NavRoute } from '../../components/AppShell';
+import { isValidPhotoUrl, UserAvatar } from '../../components/UserAvatar';
 import { useAuth } from '../../contexts/AuthContext';
 import { auth, db, handleFirestoreError, OperationType } from '../../lib/firebase';
 import { FIELD_LIMITS, type AcademicSettings, type AppIdentity, type Classroom } from '../../types/lms';
@@ -30,9 +32,10 @@ export function AdminProfilePage({
   appIdentity,
   onNavigate,
 }: AdminProfilePageProps) {
-  const { profile, refreshProfile } = useAuth();
+  const { firebaseUser, profile, refreshProfile } = useAuth();
   const [displayName, setDisplayName] = useState(profile?.displayName || '');
   const [identityNumber, setIdentityNumber] = useState(profile?.identityNumber || '');
+  const [photoUrl, setPhotoUrl] = useState(profile?.photoUrl || '');
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -47,7 +50,8 @@ export function AdminProfilePage({
   useEffect(() => {
     setDisplayName(profile?.displayName || '');
     setIdentityNumber(profile?.identityNumber || '');
-  }, [profile?.displayName, profile?.identityNumber]);
+    setPhotoUrl(profile?.photoUrl || '');
+  }, [profile?.displayName, profile?.identityNumber, profile?.photoUrl]);
 
   useEffect(() => {
     const loadStats = async () => {
@@ -82,9 +86,20 @@ export function AdminProfilePage({
 
     const cleanName = displayName.trim();
     const cleanIdentity = identityNumber.trim().slice(0, FIELD_LIMITS.IDENTITY_NUMBER_MAX);
+    const cleanPhoto = photoUrl.trim();
 
     if (cleanName.length < 1 || cleanName.length > FIELD_LIMITS.DISPLAY_NAME_MAX) {
       setErrorMsg(`Nama lengkap wajib diisi (1–${FIELD_LIMITS.DISPLAY_NAME_MAX} karakter).`);
+      return;
+    }
+
+    if (cleanPhoto.length > FIELD_LIMITS.PHOTO_URL_MAX) {
+      setErrorMsg(`Link foto profil maksimal ${FIELD_LIMITS.PHOTO_URL_MAX} karakter.`);
+      return;
+    }
+
+    if (cleanPhoto && !isValidPhotoUrl(cleanPhoto)) {
+      setErrorMsg('Link foto profil harus berupa URL valid yang diawali https:// atau http://');
       return;
     }
 
@@ -93,6 +108,7 @@ export function AdminProfilePage({
       await updateDoc(doc(db, 'users', profile.uid), {
         displayName: cleanName,
         identityNumber: cleanIdentity,
+        photoUrl: cleanPhoto,
         updatedAt: serverTimestamp(),
       });
       try {
@@ -112,11 +128,7 @@ export function AdminProfilePage({
     }
   };
 
-  const initials = (profile?.displayName || 'G')
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((p) => p[0]?.toUpperCase() || '')
-    .join('');
+  const effectivePhotoPreview = photoUrl.trim() || firebaseUser?.photoURL || '';
 
   return (
     <div className="space-y-6">
@@ -133,9 +145,11 @@ export function AdminProfilePage({
         {/* Profile Form */}
         <form onSubmit={handleSave} className="lg:col-span-7 glass-panel rounded-xl p-6 space-y-5">
           <div className="flex items-center gap-4 pb-4 border-b border-slate-300/45 dark:border-slate-700/45">
-            <div className="w-14 h-14 rounded-2xl bg-blue-700 text-white font-display text-lg font-bold flex items-center justify-center shrink-0">
-              {initials || 'G'}
-            </div>
+            <UserAvatar
+              photoUrl={effectivePhotoPreview}
+              name={displayName.trim() || profile?.displayName || 'Guru Matematika'}
+              size="lg"
+            />
             <div className="min-w-0">
               <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100 truncate">
                 {profile?.displayName || 'Guru Matematika'}
@@ -202,6 +216,39 @@ export function AdminProfilePage({
                 placeholder="Contoh: 19900101 201501 1 001"
                 className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-600"
               />
+            </div>
+
+            <div>
+              <label
+                htmlFor="admin-photo-url"
+                className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+              >
+                Foto Profil (URL Gambar, Opsional)
+              </label>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="admin-photo-url"
+                  type="url"
+                  maxLength={FIELD_LIMITS.PHOTO_URL_MAX}
+                  value={photoUrl}
+                  onChange={(e) => setPhotoUrl(e.target.value)}
+                  placeholder="https://contoh.com/foto-guru.jpg (kosongkan untuk foto Google)"
+                  className="flex-1 px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                />
+                {photoUrl.trim() && (
+                  <button
+                    type="button"
+                    onClick={() => setPhotoUrl('')}
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium glass-input border text-slate-700 dark:text-slate-200 hover:bg-white/75 dark:hover:bg-slate-800/60 rounded-lg whitespace-nowrap"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                    <span>{firebaseUser?.photoURL ? 'Foto Google' : 'Reset'}</span>
+                  </button>
+                )}
+              </div>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                Jika dikosongkan, foto profil akan diambil otomatis dari akun Google Anda.
+              </p>
             </div>
 
             <div>
@@ -306,14 +353,24 @@ export function AdminProfilePage({
               </strong>
               .
             </p>
-            <button
-              type="button"
-              onClick={() => onNavigate('dashboard')}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
-            >
-              <span>Kelola di Dashboard</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => onNavigate('master_semester')}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+              >
+                <span>Semester Aktif</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('master_identity')}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+              >
+                <span>Identitas Aplikasi</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
