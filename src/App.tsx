@@ -14,6 +14,7 @@ import { AdminGradeReportPage } from './pages/admin/AdminGradeReportPage';
 import { AdminGradesPage } from './pages/admin/AdminGradesPage';
 import { AdminJournalsPage } from './pages/admin/AdminJournalsPage';
 import { AdminProfilePage } from './pages/admin/AdminProfilePage';
+import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
 import { HomeroomAssessmentsPage } from './pages/homeroom/HomeroomAssessmentsPage';
 import { HomeroomAttendancePage } from './pages/homeroom/HomeroomAttendancePage';
 import { HomeroomDashboard } from './pages/homeroom/HomeroomDashboard';
@@ -250,6 +251,30 @@ function MainRouter() {
               onRefreshClasses={loadClasses}
             />
           );
+        case 'master_semester':
+          return (
+            <AdminSettingsPage
+              mode="semester"
+              classes={classes}
+              academicSettings={academicSettings}
+              appIdentity={appIdentity}
+              onRefreshClasses={loadClasses}
+              onRefreshAcademicSettings={loadAcademicSettings}
+              onRefreshAppIdentity={loadAppIdentity}
+            />
+          );
+        case 'master_identity':
+          return (
+            <AdminSettingsPage
+              mode="identity"
+              classes={classes}
+              academicSettings={academicSettings}
+              appIdentity={appIdentity}
+              onRefreshClasses={loadClasses}
+              onRefreshAcademicSettings={loadAcademicSettings}
+              onRefreshAppIdentity={loadAppIdentity}
+            />
+          );
         case 'attendance':
           return (
             <AdminAttendancePage
@@ -317,8 +342,6 @@ function MainRouter() {
               academicSettings={academicSettings}
               appIdentity={appIdentity}
               onRefreshClasses={loadClasses}
-              onRefreshAcademicSettings={loadAcademicSettings}
-              onRefreshAppIdentity={loadAppIdentity}
               onNavigate={setActiveRoute}
             />
           );

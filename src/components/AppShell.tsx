@@ -3,6 +3,7 @@ import {
   BookOpen,
   Briefcase,
   CalendarCheck,
+  CalendarRange,
   ChevronDown,
   ClipboardCheck,
   Eye,
@@ -14,6 +15,7 @@ import {
   LogOut,
   Menu,
   Moon,
+  Palette,
   School,
   Shield,
   Sun,
@@ -41,6 +43,8 @@ export type NavRoute =
   | 'master_homeroom'
   | 'master_principal'
   | 'master_curriculum'
+  | 'master_semester'
+  | 'master_identity'
   | 'grades'
   | 'attendance'
   | 'journals'
@@ -96,6 +100,18 @@ const ADMIN_NAV_GROUPS: NavGroup[] = [
         label: 'Waka Kurikulum',
         shortLabel: 'Waka',
         icon: Briefcase,
+      },
+      {
+        id: 'master_semester',
+        label: 'Semester Aktif',
+        shortLabel: 'Semester',
+        icon: CalendarRange,
+      },
+      {
+        id: 'master_identity',
+        label: 'Identitas Aplikasi',
+        shortLabel: 'Identitas',
+        icon: Palette,
       },
     ],
   },
