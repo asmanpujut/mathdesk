@@ -210,17 +210,19 @@ export function LoginPage({ appIdentity }: LoginPageProps) {
               className="w-14 h-1 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 mx-auto lg:mx-0"
             />
 
-            <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-md mx-auto lg:mx-0">
-              Mengajar dengan hati, mengelola dengan rapi.
-            </p>
+            <div className="space-y-1.5 sm:space-y-2">
+              <p className="text-[11.5px] min-[380px]:text-[13px] sm:text-base lg:text-lg text-zinc-600 dark:text-zinc-400 leading-snug whitespace-nowrap sm:whitespace-normal max-w-none sm:max-w-md mx-auto lg:mx-0">
+                Mengajar dengan hati, mengelola dengan rapi.
+              </p>
 
-            {/* Quiet unboxed feature metadata */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 pt-1">
-              <span>Absensi &amp; Rekap</span>
-              <span aria-hidden="true">·</span>
-              <span>Jurnal Pembelajaran</span>
-              <span aria-hidden="true">·</span>
-              <span>Buku Nilai &amp; Laporan</span>
+              {/* Quiet unboxed feature metadata */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 gap-y-1 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                <span>Absensi &amp; Rekap</span>
+                <span aria-hidden="true">·</span>
+                <span>Jurnal Pembelajaran</span>
+                <span aria-hidden="true">·</span>
+                <span>Buku Nilai &amp; Laporan</span>
+              </div>
             </div>
           </section>
 
