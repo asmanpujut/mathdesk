@@ -373,8 +373,8 @@ export function LoginPage({ appIdentity }: LoginPageProps) {
                 <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-amber-600 dark:group-hover:text-amber-300 group-hover:translate-x-0.5 transition-all shrink-0" />
               </button>
 
-              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 text-center leading-relaxed">
-                Siswa, Wali Kelas, Kepala Sekolah &amp; Waka Kurikulum masuk memakai akun dari Guru Matematika.
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 text-center">
+                Crafted by Adi Stiawan
               </p>
             </div>
           </section>
