@@ -374,7 +374,10 @@ export function LoginPage({ appIdentity }: LoginPageProps) {
               </button>
 
               <p className="text-[11px] text-zinc-500 dark:text-zinc-400 text-center">
-                Crafted by Adi Stiawan
+                Crafted by{' '}
+                <span className="font-script text-[17px] leading-none font-bold text-navy-900 dark:text-amber-300 align-baseline ml-0.5">
+                  Adi Stiawan
+                </span>
               </p>
             </div>
           </section>
