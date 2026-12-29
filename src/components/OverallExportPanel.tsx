@@ -94,12 +94,12 @@ export function OverallExportPanel({
     <section className="no-print glass-panel rounded-xl p-5 sm:p-6 space-y-4">
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+          <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
             Ekspor Rekapitulasi Keseluruhan (Nilai &amp; Absensi)
           </h2>
           <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
             Unduh rekap seluruh kelas ({classes.length} kelas) sesuai{' '}
-            <strong className="text-slate-800 dark:text-slate-200">
+            <strong className="text-navy-800 dark:text-slate-200">
               PPA Edisi Revisi 2025
             </strong>{' '}
             — lengkap dengan ringkasan per kelas, sheet/halaman tiap kelas, capaian KKTP, umpan balik, serta kehadiran (H/S/I/A).
@@ -111,7 +111,7 @@ export function OverallExportPanel({
             type="button"
             disabled={classes.length === 0 || busyFormat !== null}
             onClick={handleTogglePreview}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium glass-input border text-slate-700 dark:text-slate-200 hover:bg-white/75 dark:hover:bg-slate-800/60 rounded-lg transition-colors whitespace-nowrap disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium glass-input border text-navy-700 dark:text-slate-200 hover:bg-white/75 dark:hover:bg-slate-800/60 rounded-lg transition-colors whitespace-nowrap disabled:opacity-50"
           >
             {busyFormat === 'preview' ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -183,7 +183,7 @@ export function OverallExportPanel({
             <tbody className="divide-y divide-slate-300/40 dark:divide-slate-700/40">
               {previewData.classes.map((cls) => (
                 <tr key={cls.classId} className="hover:bg-white/40 dark:hover:bg-slate-800/35">
-                  <td className="py-2 px-3 font-semibold text-slate-900 dark:text-slate-100">
+                  <td className="py-2 px-3 font-semibold text-navy-900 dark:text-slate-100">
                     {cls.className}
                   </td>
                   <td className="py-2 px-3 text-slate-600 dark:text-slate-300">
@@ -208,7 +208,7 @@ export function OverallExportPanel({
                   </td>
                 </tr>
               ))}
-              <tr className="glass-subtle font-semibold text-slate-900 dark:text-slate-100 border-t border-slate-300/60 dark:border-slate-700/60">
+              <tr className="glass-subtle font-semibold text-navy-900 dark:text-slate-100 border-t border-slate-300/60 dark:border-slate-700/60">
                 <td className="py-2.5 px-3" colSpan={2}>
                   TOTAL / RATA-RATA KESELURUHAN
                 </td>

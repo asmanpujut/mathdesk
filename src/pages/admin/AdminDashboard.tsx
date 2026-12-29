@@ -136,7 +136,7 @@ export function AdminDashboard({
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
             Ringkasan Administrasi Matematika
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -175,7 +175,7 @@ export function AdminDashboard({
             <span>Total Kelas Diampu</span>
             <Users className="w-4 h-4 text-slate-400" />
           </div>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {classes.length}
           </p>
           <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -188,7 +188,7 @@ export function AdminDashboard({
             <span>Kehadiran Hari Ini</span>
             <CalendarCheck className="w-4 h-4 text-slate-400" />
           </div>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {todayAttendancePct !== null ? `${todayAttendancePct}%` : '—'}
           </p>
           <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -201,7 +201,7 @@ export function AdminDashboard({
             <span>Jurnal Pembelajaran</span>
             <BookOpen className="w-4 h-4 text-slate-400" />
           </div>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {totalJournals}
           </p>
           <p className="text-xs text-slate-500 dark:text-slate-400">Catatan pertemuan &amp; materi</p>
@@ -212,7 +212,7 @@ export function AdminDashboard({
             <span>Komponen Penilaian</span>
             <FileSpreadsheet className="w-4 h-4 text-blue-600 dark:text-blue-400" />
           </div>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {totalAssessments}
           </p>
           <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -242,7 +242,7 @@ export function AdminDashboard({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <section className="lg:col-span-7 glass-panel rounded-xl p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
               Jurnal Pembelajaran Terbaru
             </h2>
             <button
@@ -280,7 +280,7 @@ export function AdminDashboard({
               {recentJournals.map((j) => (
                 <div key={j.id} className="py-3.5 first:pt-0 last:pb-0 space-y-1">
                   <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    <span className="font-medium text-slate-700 dark:text-slate-300">
+                    <span className="font-medium text-navy-700 dark:text-slate-300">
                       {j.className}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -288,7 +288,7 @@ export function AdminDashboard({
                     <span aria-hidden="true">·</span>
                     <span>Jam {j.lessonHours}</span>
                   </div>
-                  <div className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                  <div className="text-sm font-medium text-navy-900 dark:text-slate-100">
                     <MathText content={j.topic} />
                   </div>
                   <p className="text-xs text-slate-500 dark:text-slate-400">{j.learningMethod}</p>
@@ -300,7 +300,7 @@ export function AdminDashboard({
 
         <section className="lg:col-span-5 glass-panel rounded-xl p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
               Aktivitas Absensi Terakhir
             </h2>
             <button
@@ -325,7 +325,7 @@ export function AdminDashboard({
                   className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                    <p className="text-sm font-medium text-navy-900 dark:text-slate-100 truncate">
                       {sess.className} — Pertemuan {sess.meetingNumber}
                     </p>
                     <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">

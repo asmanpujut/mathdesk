@@ -39,7 +39,7 @@ export function ConfirmDialog({
             <div>
               <h3
                 id="confirm-dialog-title"
-                className="font-display text-base font-semibold text-slate-900 dark:text-slate-100"
+                className="font-display text-base font-semibold text-navy-900 dark:text-slate-100"
               >
                 {title}
               </h3>
@@ -53,7 +53,7 @@ export function ConfirmDialog({
             disabled={busy}
             onClick={onCancel}
             aria-label="Tutup dialog"
-            className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-md"
+            className="p-1 text-slate-400 hover:text-navy-700 dark:hover:text-slate-200 rounded-md"
           >
             <X className="w-4 h-4" />
           </button>
@@ -64,7 +64,7 @@ export function ConfirmDialog({
             type="button"
             disabled={busy}
             onClick={onCancel}
-            className="px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 glass-input border hover:bg-white/75 dark:hover:bg-slate-800/60 rounded-lg transition-colors whitespace-nowrap disabled:opacity-60"
+            className="px-4 py-2 text-xs font-medium text-navy-700 dark:text-slate-200 glass-input border hover:bg-white/75 dark:hover:bg-slate-800/60 rounded-lg transition-colors whitespace-nowrap disabled:opacity-60"
           >
             {cancelLabel}
           </button>

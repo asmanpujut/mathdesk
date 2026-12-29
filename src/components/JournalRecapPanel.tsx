@@ -122,7 +122,7 @@ export function JournalRecapPanel({
                   className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                     mode === item.id
                       ? 'glass-tab-active'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-navy-900 dark:hover:text-slate-100'
                   }`}
                 >
                   {item.label}
@@ -135,7 +135,7 @@ export function JournalRecapPanel({
                 aria-label="Pilih bulan rekap jurnal"
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(e.target.value)}
-                className="px-3 py-1.5 text-xs font-medium glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+                className="px-3 py-1.5 text-xs font-medium glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
               >
                 {monthOptions.map((m) => (
                   <option key={m.monthKey} value={m.monthKey}>
@@ -167,7 +167,7 @@ export function JournalRecapPanel({
                   aria-label="Pilih tahun ajaran rekap jurnal"
                   value={selectedAcademicYear}
                   onChange={(e) => setSelectedAcademicYear(e.target.value)}
-                  className="px-3 py-1.5 text-xs font-medium glass-input text-slate-900 dark:text-slate-100 border rounded-lg tabular-nums"
+                  className="px-3 py-1.5 text-xs font-medium glass-input text-navy-900 dark:text-slate-100 border rounded-lg tabular-nums"
                 >
                   {academicYearOptions.map((ay) => (
                     <option key={ay} value={ay}>
@@ -185,7 +185,7 @@ export function JournalRecapPanel({
             )}
 
             {hasDataForExport && (
-              <label className="inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+              <label className="inline-flex items-center gap-2 text-xs text-navy-700 dark:text-slate-300 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={showSummaryExcerpt}
@@ -203,7 +203,7 @@ export function JournalRecapPanel({
               type="button"
               disabled={!hasDataForExport}
               onClick={() => exportJournalRecapCSV(scopeLabel, recap)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-slate-800 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-navy-800 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50 whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               <span>CSV</span>
@@ -212,7 +212,7 @@ export function JournalRecapPanel({
               type="button"
               disabled={!hasDataForExport}
               onClick={() => exportJournalRecapExcel(scopeLabel, recap)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-slate-800 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-navy-800 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50 whitespace-nowrap"
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
               <span>Excel (.xlsx)</span>
@@ -230,7 +230,7 @@ export function JournalRecapPanel({
               type="button"
               disabled={!hasDataForExport}
               onClick={printReport}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-slate-800 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-navy-800 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50 whitespace-nowrap"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Cetak</span>
@@ -241,7 +241,7 @@ export function JournalRecapPanel({
 
       {/* Print-only Header */}
       <div className="hidden print:block pb-2 border-b border-slate-300">
-        <h2 className="font-display text-lg font-bold text-slate-900">
+        <h2 className="font-display text-lg font-bold text-navy-900 print:text-black">
           Rekapitulasi Jurnal Pembelajaran Kelas — {scopeLabel}
         </h2>
         <p className="text-xs text-slate-600">
@@ -255,7 +255,7 @@ export function JournalRecapPanel({
         <div className="glass-panel rounded-xl p-4 flex items-start justify-between gap-2">
           <div>
             <p className="text-xs text-slate-500 dark:text-slate-400">Total Jurnal</p>
-            <p className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums mt-1">
+            <p className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums mt-1">
               {recap.totals.entryCount}
             </p>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
@@ -281,7 +281,7 @@ export function JournalRecapPanel({
         <div className="glass-panel rounded-xl p-4 flex items-start justify-between gap-2">
           <div>
             <p className="text-xs text-slate-500 dark:text-slate-400">Kelas Tercatat</p>
-            <p className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums mt-1">
+            <p className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums mt-1">
               {recap.totals.uniqueClasses}
             </p>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
@@ -325,7 +325,7 @@ export function JournalRecapPanel({
                 }}
                 className="glass-panel rounded-xl p-3 text-left transition-transform hover:-translate-y-0.5 hover:border-amber-500/50 dark:hover:border-amber-400/50"
               >
-                <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">
+                <p className="text-xs font-semibold text-navy-800 dark:text-slate-100">
                   {ms.fullLabel}
                 </p>
                 <p
@@ -350,7 +350,7 @@ export function JournalRecapPanel({
       {!loading && recap.classSummary.length > 1 && (
         <div className="glass-panel rounded-xl overflow-hidden">
           <div className="px-5 py-3 border-b border-slate-300/45 dark:border-slate-700/45">
-            <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-sm font-semibold text-navy-900 dark:text-slate-100">
               Ringkasan per Kelas — {recap.periodLabel}
             </h2>
           </div>
@@ -370,13 +370,13 @@ export function JournalRecapPanel({
                     key={cs.classId}
                     className="hover:bg-white/45 dark:hover:bg-slate-800/35"
                   >
-                    <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                    <td className="py-2.5 px-4 font-semibold text-navy-900 dark:text-slate-100 whitespace-nowrap">
                       {cs.className}
                     </td>
                     <td className="py-2.5 px-4 text-right tabular-nums text-amber-700 dark:text-amber-400 font-medium">
                       {cs.entryCount}
                     </td>
-                    <td className="py-2.5 px-4 text-right tabular-nums text-slate-700 dark:text-slate-200">
+                    <td className="py-2.5 px-4 text-right tabular-nums text-navy-700 dark:text-slate-200">
                       {cs.totalJp} JP
                     </td>
                     <td className="py-2.5 px-4 text-slate-600 dark:text-slate-300">
@@ -394,7 +394,7 @@ export function JournalRecapPanel({
       <div className="glass-panel rounded-xl overflow-hidden">
         <div className="px-5 py-3.5 border-b border-slate-300/45 dark:border-slate-700/45 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
               Rekapitulasi Jurnal Kelas — {scopeLabel}
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -440,20 +440,20 @@ export function JournalRecapPanel({
                       <td className="py-3 px-3 text-center tabular-nums text-xs text-slate-500 dark:text-slate-400">
                         {idx + 1}
                       </td>
-                      <td className="py-3 px-3 tabular-nums text-xs font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap">
+                      <td className="py-3 px-3 tabular-nums text-xs font-medium text-navy-700 dark:text-slate-200 whitespace-nowrap">
                         {j.date}
                       </td>
                       <td className="py-3 px-3 text-xs font-semibold text-amber-700 dark:text-amber-400 whitespace-nowrap">
                         {j.className}
                       </td>
-                      <td className="py-3 px-3 text-center text-xs tabular-nums whitespace-nowrap text-slate-700 dark:text-slate-200">
+                      <td className="py-3 px-3 text-center text-xs tabular-nums whitespace-nowrap text-navy-700 dark:text-slate-200">
                         <div>{j.lessonHours}</div>
                         <div className="text-[11px] text-slate-500 dark:text-slate-400">
                           {jp} JP
                         </div>
                       </td>
                       <td className="py-3 px-4 space-y-1.5">
-                        <div className="text-sm font-medium text-slate-900 dark:text-slate-100 leading-snug">
+                        <div className="text-sm font-medium text-navy-900 dark:text-slate-100 leading-snug">
                           <MathText content={j.topic} />
                         </div>
                         {showSummaryExcerpt && j.materialSummary && (
@@ -462,7 +462,7 @@ export function JournalRecapPanel({
                           </div>
                         )}
                       </td>
-                      <td className="py-3 px-3 text-xs text-slate-700 dark:text-slate-300">
+                      <td className="py-3 px-3 text-xs text-navy-700 dark:text-slate-300">
                         {j.learningMethod}
                       </td>
                       <td className="py-3 px-4 text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
@@ -490,7 +490,7 @@ export function JournalRecapPanel({
               </tbody>
 
               <tfoot>
-                <tr className="glass-subtle border-t border-slate-300/60 dark:border-slate-700/60 text-xs font-semibold text-slate-900 dark:text-slate-100">
+                <tr className="glass-subtle border-t border-slate-300/60 dark:border-slate-700/60 text-xs font-semibold text-navy-900 dark:text-slate-100">
                   <td className="py-3 px-3" />
                   <td className="py-3 px-3 whitespace-nowrap">TOTAL</td>
                   <td className="py-3 px-3 whitespace-nowrap tabular-nums">

@@ -55,7 +55,7 @@ export function AppLogo({ logoUrl = '', appName, size = 'sm', className = '' }: 
 
   return (
     <div
-      className={`${dims.box} bg-gradient-to-br from-amber-300 via-amber-400 to-amber-500 text-zinc-950 flex items-center justify-center shrink-0 shadow-sm ${className}`}
+      className={`${dims.box} bg-gradient-to-br from-amber-300 via-amber-400 to-amber-500 text-navy-950 dark:text-zinc-950 flex items-center justify-center shrink-0 shadow-sm ${className}`}
     >
       <Sigma className={dims.icon} strokeWidth={2.4} />
     </div>

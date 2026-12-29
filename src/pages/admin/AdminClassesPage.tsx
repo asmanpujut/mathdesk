@@ -670,14 +670,14 @@ export function AdminClassesPage({
     `px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
       isActive
         ? 'glass-tab-active'
-        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+        : 'text-slate-600 dark:text-slate-400 hover:text-navy-900 dark:hover:text-slate-100'
     }`;
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
             {pageMeta.title}
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -745,12 +745,12 @@ export function AdminClassesPage({
               onSubmit={handleCreateClass}
               className="glass-panel rounded-xl p-5 space-y-4"
             >
-              <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+              <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
                 Tambah Kelas Baru
               </h2>
               <div className="grid grid-cols-2 gap-3">
                 <div className="col-span-2">
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                     Nama Kelas
                   </label>
                   <input
@@ -759,17 +759,17 @@ export function AdminClassesPage({
                     placeholder="Contoh: XI IPA 1"
                     value={className}
                     onChange={(e) => setClassName(e.target.value)}
-                    className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+                    className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                     Tingkat
                   </label>
                   <select
                     value={gradeLevel}
                     onChange={(e) => setGradeLevel(e.target.value as Classroom['gradeLevel'])}
-                    className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                    className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                   >
                     <option value="7">Kelas 7</option>
                     <option value="8">Kelas 8</option>
@@ -780,7 +780,7 @@ export function AdminClassesPage({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                     Tahun Ajaran
                   </label>
                   <input
@@ -788,7 +788,7 @@ export function AdminClassesPage({
                     required
                     value={academicYear}
                     onChange={(e) => setAcademicYear(e.target.value)}
-                    className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                    className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                   />
                 </div>
               </div>
@@ -804,7 +804,7 @@ export function AdminClassesPage({
 
             <div className="glass-panel rounded-xl divide-y divide-slate-300/45 dark:divide-slate-700/45">
               <div className="px-5 py-3.5">
-                <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <h3 className="text-sm font-semibold text-navy-900 dark:text-slate-100">
                   Daftar Kelas ({classes.length})
                 </h3>
               </div>
@@ -825,7 +825,7 @@ export function AdminClassesPage({
                       onClick={() => setSelectedClassId(cls.id)}
                       className="flex-1 text-left min-w-0"
                     >
-                      <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
+                      <p className="text-sm font-semibold text-navy-900 dark:text-slate-100 truncate">
                         {cls.name}
                       </p>
                       <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
@@ -860,7 +860,7 @@ export function AdminClassesPage({
           <div className="lg:col-span-7 glass-panel rounded-xl p-6 space-y-5 self-start">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+                <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
                   Anggota Kelas:{' '}
                   {classes.find((c) => c.id === selectedClassId)?.name || 'Pilih Kelas'}
                 </h2>
@@ -890,7 +890,7 @@ export function AdminClassesPage({
                     placeholder="No"
                     value={absenNumber}
                     onChange={(e) => setAbsenNumber(Number(e.target.value))}
-                    className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg tabular-nums"
+                    className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg tabular-nums"
                   />
                 </div>
                 <div className="sm:col-span-5">
@@ -900,7 +900,7 @@ export function AdminClassesPage({
                     placeholder="Nama Lengkap Siswa"
                     value={studentName}
                     onChange={(e) => setStudentName(e.target.value)}
-                    className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                    className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                   />
                 </div>
                 <div className="sm:col-span-3">
@@ -909,7 +909,7 @@ export function AdminClassesPage({
                     placeholder="NIS (Opsional)"
                     value={studentNis}
                     onChange={(e) => setStudentNis(e.target.value)}
-                    className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                    className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -957,7 +957,7 @@ export function AdminClassesPage({
                               st.absenNumber
                             )}
                           </td>
-                          <td className="py-2.5 px-3 font-medium text-slate-900 dark:text-slate-100">
+                          <td className="py-2.5 px-3 font-medium text-navy-900 dark:text-slate-100">
                             {isEditing ? (
                               <input
                                 type="text"
@@ -999,7 +999,7 @@ export function AdminClassesPage({
                                     type="button"
                                     onClick={() => setEditingStudentUid(null)}
                                     aria-label="Batal edit siswa"
-                                    className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-md"
+                                    className="p-1.5 text-slate-400 hover:text-navy-700 dark:hover:text-slate-200 rounded-md"
                                   >
                                     <X className="w-4 h-4" />
                                   </button>
@@ -1045,7 +1045,7 @@ export function AdminClassesPage({
           >
             <div className="flex items-center gap-2">
               <UserPlus className="w-4 h-4 text-amber-700 dark:text-amber-400" />
-              <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+              <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
                 Buat Akun Username &amp; Password
               </h2>
             </div>
@@ -1061,7 +1061,7 @@ export function AdminClassesPage({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="sm:col-span-2">
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                   Nama Lengkap
                 </label>
                 <input
@@ -1070,12 +1070,12 @@ export function AdminClassesPage({
                   placeholder="Contoh: Alya Putri Ramadhani"
                   value={newDisplayName}
                   onChange={(e) => setNewDisplayName(e.target.value)}
-                  className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                  className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                   Username
                 </label>
                 <input
@@ -1084,12 +1084,12 @@ export function AdminClassesPage({
                   placeholder="Contoh: alya.xi1"
                   value={newUsername}
                   onChange={(e) => setNewUsername(e.target.value)}
-                  className="w-full px-3 py-2 text-sm font-mono glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                  className="w-full px-3 py-2 text-sm font-mono glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                   Password (min. 6 karakter)
                 </label>
                 <input
@@ -1099,12 +1099,12 @@ export function AdminClassesPage({
                   placeholder="Minimal 6 karakter"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full px-3 py-2 text-sm font-mono glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                  className="w-full px-3 py-2 text-sm font-mono glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                   Peran
                 </label>
                 <select
@@ -1118,7 +1118,7 @@ export function AdminClassesPage({
                     setNewRole(picked);
                     if (isLeadershipRole(picked)) setNewClassId('');
                   }}
-                  className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                  className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                 >
                   <option value="siswa">Siswa</option>
                   <option value="wali_kelas">Wali Kelas (Read-Only)</option>
@@ -1128,7 +1128,7 @@ export function AdminClassesPage({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                   {isLeadershipRole(newRole) ? 'Cakupan Akses' : 'Kelas'}
                 </label>
                 {isLeadershipRole(newRole) ? (
@@ -1140,7 +1140,7 @@ export function AdminClassesPage({
                     required
                     value={newClassId}
                     onChange={(e) => setNewClassId(e.target.value)}
-                    className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                    className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                   >
                     <option value="">Pilih Kelas</option>
                     {classes.map((c) => (
@@ -1153,7 +1153,7 @@ export function AdminClassesPage({
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                   NIS / NIP (Opsional)
                 </label>
                 <input
@@ -1161,7 +1161,7 @@ export function AdminClassesPage({
                   placeholder="Nomor induk"
                   value={newIdentity}
                   onChange={(e) => setNewIdentity(e.target.value)}
-                  className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                  className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                 />
               </div>
             </div>
@@ -1177,7 +1177,7 @@ export function AdminClassesPage({
 
           <div className="lg:col-span-6 glass-panel rounded-xl overflow-hidden self-start">
             <div className="px-5 py-3.5 border-b border-slate-300/45 dark:border-slate-700/45">
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <h3 className="text-sm font-semibold text-navy-900 dark:text-slate-100">
                 Akun Username Terdaftar
               </h3>
             </div>
@@ -1192,7 +1192,7 @@ export function AdminClassesPage({
                   .map((u) => (
                     <div key={u.uid} className="px-5 py-3 flex items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                        <p className="text-sm font-medium text-navy-900 dark:text-slate-100 truncate">
                           {u.displayName}
                         </p>
                         <p className="text-xs text-slate-500 dark:text-slate-400 truncate font-mono">
@@ -1243,7 +1243,7 @@ export function AdminClassesPage({
       {activeTab === 'users' && (
         <div className="glass-panel rounded-xl overflow-hidden">
           <div className="px-6 py-4 border-b border-slate-300/45 dark:border-slate-700/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
               Kelola Data, Role &amp; Aktivasi Pengguna
             </h2>
             <div className="relative w-full sm:w-64">
@@ -1253,7 +1253,7 @@ export function AdminClassesPage({
                 value={userSearch}
                 onChange={(e) => setUserSearch(e.target.value)}
                 placeholder="Cari nama, username, NIS..."
-                className="w-full pl-8 pr-3 py-1.5 text-xs glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                className="w-full pl-8 pr-3 py-1.5 text-xs glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
               />
             </div>
           </div>
@@ -1274,7 +1274,7 @@ export function AdminClassesPage({
                   return (
                     <tr key={u.uid} className="hover:bg-white/45 dark:hover:bg-slate-800/35">
                       <td className="py-3 px-4">
-                        <p className="font-medium text-slate-900 dark:text-slate-100">{u.displayName}</p>
+                        <p className="font-medium text-navy-900 dark:text-slate-100">{u.displayName}</p>
                         <p className="text-xs text-slate-500 dark:text-slate-400 font-mono">
                           {u.username ? `@${u.username}` : u.email}
                           {u.identityNumber ? ` · ${u.identityNumber}` : ''}
@@ -1285,7 +1285,7 @@ export function AdminClassesPage({
                           disabled={isSelf}
                           value={u.role}
                           onChange={(e) => handleUpdateUser(u, { role: e.target.value as UserRole })}
-                          className="px-2.5 py-1.5 text-xs glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg disabled:opacity-60"
+                          className="px-2.5 py-1.5 text-xs glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg disabled:opacity-60"
                         >
                           <option value="siswa">Siswa</option>
                           <option value="wali_kelas">Wali Kelas</option>
@@ -1301,7 +1301,7 @@ export function AdminClassesPage({
                           onChange={(e) =>
                             handleUpdateUser(u, { classId: e.target.value || null })
                           }
-                          className="px-2.5 py-1.5 text-xs glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg disabled:opacity-50"
+                          className="px-2.5 py-1.5 text-xs glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg disabled:opacity-50"
                         >
                           <option value="">
                             {isLeadershipRole(u.role) ? 'Semua Kelas' : '— Pilih Kelas —'}
@@ -1370,13 +1370,13 @@ export function AdminClassesPage({
             className="w-full max-w-md glass-modal rounded-2xl p-6 space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+              <h3 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
                 Edit Data Kelas
               </h3>
               <button
                 type="button"
                 onClick={() => setEditingClass(null)}
-                className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                className="p-1 text-slate-400 hover:text-navy-700 dark:hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1384,7 +1384,7 @@ export function AdminClassesPage({
 
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                   Nama Kelas
                 </label>
                 <input
@@ -1392,19 +1392,19 @@ export function AdminClassesPage({
                   required
                   value={editClassName}
                   onChange={(e) => setEditClassName(e.target.value)}
-                  className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                  className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                     Tingkat
                   </label>
                   <select
                     value={editGradeLevel}
                     onChange={(e) => setEditGradeLevel(e.target.value as Classroom['gradeLevel'])}
-                    className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                    className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                   >
                     <option value="7">Kelas 7</option>
                     <option value="8">Kelas 8</option>
@@ -1415,7 +1415,7 @@ export function AdminClassesPage({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                     Tahun Ajaran
                   </label>
                   <input
@@ -1423,19 +1423,19 @@ export function AdminClassesPage({
                     required
                     value={editAcademicYear}
                     onChange={(e) => setEditAcademicYear(e.target.value)}
-                    className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                    className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                   Wali Kelas
                 </label>
                 <select
                   value={editWaliUid}
                   onChange={(e) => setEditWaliUid(e.target.value)}
-                  className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                  className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                 >
                   <option value="">Belum ditetapkan</option>
                   {waliCandidates.map((w) => (
@@ -1451,7 +1451,7 @@ export function AdminClassesPage({
               <button
                 type="button"
                 onClick={() => setEditingClass(null)}
-                className="px-4 py-2 text-xs font-medium border border-slate-300/55 dark:border-slate-700/55 text-slate-700 dark:text-slate-200 rounded-lg"
+                className="px-4 py-2 text-xs font-medium border border-slate-300/55 dark:border-slate-700/55 text-navy-700 dark:text-slate-200 rounded-lg"
               >
                 Batal
               </button>
@@ -1479,13 +1479,13 @@ export function AdminClassesPage({
             className="w-full max-w-md glass-modal rounded-2xl p-6 space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+              <h3 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
                 Edit Data Pengguna
               </h3>
               <button
                 type="button"
                 onClick={() => setEditingUser(null)}
-                className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                className="p-1 text-slate-400 hover:text-navy-700 dark:hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1493,7 +1493,7 @@ export function AdminClassesPage({
 
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                   Nama Lengkap
                 </label>
                 <input
@@ -1501,12 +1501,12 @@ export function AdminClassesPage({
                   required
                   value={editUserName}
                   onChange={(e) => setEditUserName(e.target.value)}
-                  className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                  className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                   NIS / NIP
                 </label>
                 <input
@@ -1514,20 +1514,20 @@ export function AdminClassesPage({
                   value={editUserIdentity}
                   onChange={(e) => setEditUserIdentity(e.target.value)}
                   placeholder="Opsional"
-                  className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                  className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                     Peran (Role)
                   </label>
                   <select
                     disabled={editingUser.uid === profile?.uid}
                     value={editUserRole}
                     onChange={(e) => setEditUserRole(e.target.value as UserRole)}
-                    className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg disabled:opacity-60"
+                    className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg disabled:opacity-60"
                   >
                     <option value="siswa">Siswa</option>
                     <option value="wali_kelas">Wali Kelas</option>
@@ -1538,14 +1538,14 @@ export function AdminClassesPage({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                     Kelas
                   </label>
                   <select
                     disabled={editUserRole === 'admin' || isLeadershipRole(editUserRole)}
                     value={isLeadershipRole(editUserRole) ? '' : editUserClassId}
                     onChange={(e) => setEditUserClassId(e.target.value)}
-                    className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg disabled:opacity-50"
+                    className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg disabled:opacity-50"
                   >
                     <option value="">
                       {isLeadershipRole(editUserRole) ? 'Semua Kelas' : '— Pilih Kelas —'}
@@ -1560,7 +1560,7 @@ export function AdminClassesPage({
               </div>
 
               {editingUser.uid !== profile?.uid && (
-                <label className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 pt-1">
+                <label className="flex items-center gap-2 text-xs text-navy-700 dark:text-slate-300 pt-1">
                   <input
                     type="checkbox"
                     checked={editUserActive}
@@ -1576,7 +1576,7 @@ export function AdminClassesPage({
               <button
                 type="button"
                 onClick={() => setEditingUser(null)}
-                className="px-4 py-2 text-xs font-medium border border-slate-300/55 dark:border-slate-700/55 text-slate-700 dark:text-slate-200 rounded-lg"
+                className="px-4 py-2 text-xs font-medium border border-slate-300/55 dark:border-slate-700/55 text-navy-700 dark:text-slate-200 rounded-lg"
               >
                 Batal
               </button>

@@ -119,7 +119,7 @@ export function HomeroomDashboard({ classes, onNavigate }: HomeroomDashboardProp
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+        <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
           Dashboard Wali Kelas — {className}
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -133,7 +133,7 @@ export function HomeroomDashboard({ classes, onNavigate }: HomeroomDashboardProp
             <span>Total Siswa Perwalian</span>
             <Users className="w-4 h-4 text-slate-400 dark:text-slate-500" />
           </div>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">{students.length}</p>
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">{students.length}</p>
         </div>
 
         <div className="glass-panel rounded-xl p-5 space-y-2">
@@ -141,7 +141,7 @@ export function HomeroomDashboard({ classes, onNavigate }: HomeroomDashboardProp
             <span>Rata-Rata Kehadiran</span>
             <CalendarCheck className="w-4 h-4 text-slate-400 dark:text-slate-500" />
           </div>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">{classAttendancePct}%</p>
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">{classAttendancePct}%</p>
         </div>
 
         <div className="glass-panel rounded-xl p-5 space-y-2">
@@ -149,7 +149,7 @@ export function HomeroomDashboard({ classes, onNavigate }: HomeroomDashboardProp
             <span>Rata-Rata Nilai Akhir</span>
             <Award className="w-4 h-4 text-slate-400 dark:text-slate-500" />
           </div>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">{avgClassScore}</p>
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">{avgClassScore}</p>
         </div>
       </div>
 
@@ -158,7 +158,7 @@ export function HomeroomDashboard({ classes, onNavigate }: HomeroomDashboardProp
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
               Siswa Perlu Perhatian Khusus ({attentionList.length})
             </h2>
           </div>
@@ -186,7 +186,7 @@ export function HomeroomDashboard({ classes, onNavigate }: HomeroomDashboardProp
                 className="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
               >
                 <div>
-                  <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                  <p className="text-sm font-medium text-navy-900 dark:text-slate-100">
                     {item.student.absenNumber}. {item.student.displayName}
                   </p>
                   <p className="text-xs text-red-700 dark:text-red-400">{item.reasons.join(' · ')}</p>

@@ -43,11 +43,11 @@ export function Ppa2025ReferencePanel({
             <Sparkles className="w-3.5 h-3.5" />
           </div>
           <div className="min-w-0">
-            <p className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
+            <p className="font-display text-sm font-semibold text-navy-900 dark:text-slate-100 truncate">
               Acuan Penilaian: PPA Edisi Revisi 2025 (BSKAP Kemendikdasmen RI)
             </p>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-              Pendekatan KKTP Aktif: <strong className="text-slate-700 dark:text-slate-200">{meta.label}</strong> · Asesmen Awal, Formatif, Sumatif LM &amp; Sumatif AS
+              Pendekatan KKTP Aktif: <strong className="text-navy-700 dark:text-slate-200">{meta.label}</strong> · Asesmen Awal, Formatif, Sumatif LM &amp; Sumatif AS
             </p>
           </div>
         </div>
@@ -75,11 +75,11 @@ export function Ppa2025ReferencePanel({
                   <span className={`text-xs font-bold ${item.textClass}`}>
                     {item.label}
                   </span>
-                  <span className="text-xs font-mono font-semibold text-slate-800 dark:text-slate-100 tabular-nums">
+                  <span className="text-xs font-mono font-semibold text-navy-800 dark:text-slate-100 tabular-nums">
                     {item.rangeLabel}
                   </span>
                 </div>
-                <p className="text-[11px] font-medium text-slate-700 dark:text-slate-300">
+                <p className="text-[11px] font-medium text-navy-700 dark:text-slate-300">
                   {approach === 'deskripsi' ? item.statusLabel : `Tahap: ${item.learningStage} · ${item.statusLabel}`}
                 </p>
                 <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -91,7 +91,7 @@ export function Ppa2025ReferencePanel({
 
           {approach === 'deskripsi' && criteria.length > 0 && (
             <div className="p-3.5 rounded-lg glass-subtle border border-slate-300/45 dark:border-slate-700/45 space-y-1.5">
-              <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+              <p className="text-xs font-semibold text-navy-900 dark:text-slate-100">
                 Daftar Kriteria Ketuntasan Tujuan Pembelajaran (Aktif)
               </p>
               <ul className="list-disc list-inside text-[11px] text-slate-600 dark:text-slate-300 space-y-0.5">
@@ -116,7 +116,7 @@ export function Ppa2025ReferencePanel({
                       : 'glass-subtle border-slate-300/45 dark:border-slate-700/45'
                   }`}
                 >
-                  <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                  <p className="text-xs font-semibold text-navy-900 dark:text-slate-100">
                     {info.label}
                     {active && (
                       <span className="ml-1.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">
@@ -138,7 +138,7 @@ export function Ppa2025ReferencePanel({
                 key={p.label}
                 className="p-3 glass-subtle border border-slate-300/45 dark:border-slate-700/45 rounded-lg"
               >
-                <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                <p className="text-xs font-semibold text-navy-900 dark:text-slate-100">
                   {p.label}{' '}
                   <span className="font-normal text-slate-500 dark:text-slate-400">
                     ({p.english})
@@ -167,7 +167,7 @@ export function Ppa2025ReferencePanel({
                   return (
                     <tr key={cat} className="align-top">
                       <td className="py-2 px-3">
-                        <p className="font-semibold text-slate-800 dark:text-slate-100">
+                        <p className="font-semibold text-navy-800 dark:text-slate-100">
                           {PPA_GRADE_CATEGORY_META[cat].label}
                         </p>
                         <p className="text-[10px] text-slate-500 dark:text-slate-400">
@@ -188,7 +188,7 @@ export function Ppa2025ReferencePanel({
           </div>
 
           <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-            <strong className="text-slate-700 dark:text-slate-200">Asesmen Awal &amp; Formatif (Proses)</strong> digunakan untuk pemetaan kesiapan dan umpan balik perbaikan pembelajaran sehingga <strong className="text-slate-700 dark:text-slate-200">tidak diberi bobot</strong> dalam nilai akhir rapor. Nilai akhir dihitung dari bobot <strong className="text-slate-700 dark:text-slate-200">Sumatif Lingkup Materi</strong> dan <strong className="text-slate-700 dark:text-slate-200">Sumatif Akhir Semester</strong> (opsional jika data sumatif lingkup materi sudah memadai).
+            <strong className="text-navy-700 dark:text-slate-200">Asesmen Awal &amp; Formatif (Proses)</strong> digunakan untuk pemetaan kesiapan dan umpan balik perbaikan pembelajaran sehingga <strong className="text-navy-700 dark:text-slate-200">tidak diberi bobot</strong> dalam nilai akhir rapor. Nilai akhir dihitung dari bobot <strong className="text-navy-700 dark:text-slate-200">Sumatif Lingkup Materi</strong> dan <strong className="text-navy-700 dark:text-slate-200">Sumatif Akhir Semester</strong> (opsional jika data sumatif lingkup materi sudah memadai).
           </p>
         </div>
       )}

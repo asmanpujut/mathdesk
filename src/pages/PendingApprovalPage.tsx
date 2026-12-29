@@ -24,21 +24,21 @@ export function PendingApprovalPage() {
           <Clock className="w-6 h-6" />
         </div>
         <div className="space-y-2">
-          <h1 className="font-display text-xl font-bold text-slate-900 dark:text-slate-100">
+          <h1 className="font-display text-xl font-bold text-navy-900 dark:text-slate-100">
             Menunggu Verifikasi Guru Matematika
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Akun Anda (<span className="font-medium text-slate-900 dark:text-slate-100">{profile?.username || profile?.email}</span>) sudah
+            Akun Anda (<span className="font-medium text-navy-900 dark:text-slate-100">{profile?.username || profile?.email}</span>) sudah
             tercatat, namun belum diaktifkan atau belum dimasukkan ke dalam kelas oleh Admin.
           </p>
         </div>
 
         <div className="glass-subtle border rounded-xl p-4 text-left text-xs text-slate-600 dark:text-slate-300 space-y-1">
           <p>
-            <span className="font-medium text-slate-800 dark:text-slate-200">Nama:</span> {profile?.displayName}
+            <span className="font-medium text-navy-800 dark:text-slate-200">Nama:</span> {profile?.displayName}
           </p>
           <p>
-            <span className="font-medium text-slate-800 dark:text-slate-200">Status:</span> Menunggu penetapan kelas &amp; peran
+            <span className="font-medium text-navy-800 dark:text-slate-200">Status:</span> Menunggu penetapan kelas &amp; peran
           </p>
         </div>
 
@@ -54,7 +54,7 @@ export function PendingApprovalPage() {
           <button
             type="button"
             onClick={signOut}
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 glass-input border hover:bg-white/75 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-200 text-sm font-medium rounded-lg transition-colors whitespace-nowrap"
+            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 glass-input border hover:bg-white/75 dark:hover:bg-slate-800/60 text-navy-700 dark:text-slate-200 text-sm font-medium rounded-lg transition-colors whitespace-nowrap"
           >
             <LogOut className="w-4 h-4" />
             <span>Keluar</span>

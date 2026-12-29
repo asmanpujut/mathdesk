@@ -234,7 +234,7 @@ export function AdminJournalsPage({
     <div className="space-y-6">
       <div className="no-print flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
             Jurnal Pembelajaran Kelas
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -250,7 +250,7 @@ export function AdminJournalsPage({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari topik materi..."
-              className="pl-8 pr-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg w-44 sm:w-52"
+              className="pl-8 pr-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg w-44 sm:w-52"
             />
           </div>
 
@@ -258,7 +258,7 @@ export function AdminJournalsPage({
             aria-label="Filter kelas jurnal"
             value={filterClassId}
             onChange={(e) => setFilterClassId(e.target.value)}
-            className="px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+            className="px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
           >
             <option value="all">Semua Kelas</option>
             {classes.map((c) => (
@@ -336,20 +336,20 @@ export function AdminJournalsPage({
           onSubmit={handleSubmit}
           className="glass-panel rounded-xl p-6 space-y-5"
         >
-          <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+          <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
             {editingId ? 'Edit Jurnal Pembelajaran' : 'Catat Jurnal Pembelajaran Baru'}
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                 Kelas
               </label>
               <select
                 required
                 value={classId}
                 onChange={(e) => setClassId(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
               >
                 {classes.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -359,7 +359,7 @@ export function AdminJournalsPage({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                 Tanggal
               </label>
               <input
@@ -367,11 +367,11 @@ export function AdminJournalsPage({
                 required
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                 Jam Pelajaran
               </label>
               <input
@@ -380,11 +380,11 @@ export function AdminJournalsPage({
                 placeholder="Mis. 1 - 2"
                 value={lessonHours}
                 onChange={(e) => setLessonHours(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                 Metode Belajar
               </label>
               <input
@@ -392,13 +392,13 @@ export function AdminJournalsPage({
                 required
                 value={learningMethod}
                 onChange={(e) => setLearningMethod(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label className="block text-xs font-medium text-navy-700 dark:text-slate-300">
               Topik / Materi Matematika (Gunakan $...$ untuk rumus LaTeX)
             </label>
             <input
@@ -407,7 +407,7 @@ export function AdminJournalsPage({
               placeholder="Contoh: Integral Tentu $\int_a^b f(x)\,dx$"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
-              className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg font-mono"
+              className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg font-mono"
             />
             {topic && (
               <div className="px-3 py-2 glass-subtle border border-slate-300/45 dark:border-slate-700/45 rounded-lg text-sm">
@@ -419,7 +419,7 @@ export function AdminJournalsPage({
 
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="text-xs font-medium text-slate-700 dark:text-slate-300">
+              <label className="text-xs font-medium text-navy-700 dark:text-slate-300">
                 Ringkasan Materi untuk Siswa
               </label>
               <div className="flex flex-wrap gap-1.5">
@@ -428,7 +428,7 @@ export function AdminJournalsPage({
                     key={snip.label}
                     type="button"
                     onClick={() => setMaterialSummary((p) => (p ? `${p} ${snip.code}` : snip.code))}
-                    className="px-2 py-1 text-[11px] font-medium bg-slate-200/55 dark:bg-slate-800/55 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded"
+                    className="px-2 py-1 text-[11px] font-medium bg-slate-200/55 dark:bg-slate-800/55 hover:bg-slate-200 dark:hover:bg-slate-700 text-navy-700 dark:text-slate-200 rounded"
                   >
                     + {snip.label}
                   </button>
@@ -441,9 +441,9 @@ export function AdminJournalsPage({
                 placeholder="Penjelasan konsep atau rumus inti..."
                 value={materialSummary}
                 onChange={(e) => setMaterialSummary(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg font-mono"
+                className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg font-mono"
               />
-              <div className="p-3 glass-subtle border border-slate-300/45 dark:border-slate-700/45 rounded-lg text-sm text-slate-800 dark:text-slate-200 overflow-y-auto min-h-[100px]">
+              <div className="p-3 glass-subtle border border-slate-300/45 dark:border-slate-700/45 rounded-lg text-sm text-navy-800 dark:text-slate-200 overflow-y-auto min-h-[100px]">
                 <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">Pratinjau KaTeX:</p>
                 {materialSummary ? (
                   <MathText content={materialSummary} />
@@ -455,7 +455,7 @@ export function AdminJournalsPage({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
               Catatan Kejadian di Kelas
             </label>
             <textarea
@@ -463,12 +463,12 @@ export function AdminJournalsPage({
               placeholder="Catatan keaktifan kelas, siswa perlu pendampingan, dll."
               value={classNotes}
               onChange={(e) => setClassNotes(e.target.value)}
-              className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+              className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
             />
           </div>
 
           <div className="space-y-2">
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label className="block text-xs font-medium text-navy-700 dark:text-slate-300">
               Lampiran Tautan Materi / Tugas
             </label>
             <div className="flex flex-col sm:flex-row gap-2">
@@ -477,19 +477,19 @@ export function AdminJournalsPage({
                 placeholder="Judul tautan (mis. LKPD Bab 3)"
                 value={attachmentTitle}
                 onChange={(e) => setAttachmentTitle(e.target.value)}
-                className="flex-1 px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                className="flex-1 px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
               />
               <input
                 type="url"
                 placeholder="https://..."
                 value={attachmentUrl}
                 onChange={(e) => setAttachmentUrl(e.target.value)}
-                className="flex-1 px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                className="flex-1 px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
               />
               <button
                 type="button"
                 onClick={handleAddAttachment}
-                className="px-4 py-2 text-xs font-medium bg-slate-200/55 dark:bg-slate-800/55 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-lg whitespace-nowrap"
+                className="px-4 py-2 text-xs font-medium bg-slate-200/55 dark:bg-slate-800/55 hover:bg-slate-200 dark:hover:bg-slate-700 text-navy-800 dark:text-slate-200 rounded-lg whitespace-nowrap"
               >
                 + Tambah Link
               </button>
@@ -499,7 +499,7 @@ export function AdminJournalsPage({
                 {attachments.map((att, idx) => (
                   <div
                     key={idx}
-                    className="inline-flex items-center gap-2 px-3 py-1 bg-slate-200/55 dark:bg-slate-800/55 rounded-md text-xs text-slate-700 dark:text-slate-200"
+                    className="inline-flex items-center gap-2 px-3 py-1 bg-slate-200/55 dark:bg-slate-800/55 rounded-md text-xs text-navy-700 dark:text-slate-200"
                   >
                     <span>{att.title}</span>
                     <button
@@ -524,7 +524,7 @@ export function AdminJournalsPage({
                 resetForm();
                 setShowForm(false);
               }}
-              className="px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 glass-input border rounded-lg"
+              className="px-4 py-2 text-sm font-medium text-navy-700 dark:text-slate-200 glass-input border rounded-lg"
             >
               Batal
             </button>
@@ -577,7 +577,7 @@ export function AdminJournalsPage({
                     <span aria-hidden="true">·</span>
                     <span>{j.learningMethod}</span>
                   </div>
-                  <h3 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100">
+                  <h3 className="font-display text-lg font-semibold text-navy-900 dark:text-slate-100">
                     <MathText content={j.topic} />
                   </h3>
                 </div>
@@ -586,7 +586,7 @@ export function AdminJournalsPage({
                   <button
                     type="button"
                     onClick={() => handleEdit(j)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-300/55 dark:border-slate-700/55 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-navy-700 dark:text-slate-200 border border-slate-300/55 dark:border-slate-700/55 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                     <span>Edit</span>
@@ -603,14 +603,14 @@ export function AdminJournalsPage({
               </div>
 
               {j.materialSummary && (
-                <div className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                <div className="text-sm text-navy-700 dark:text-slate-300 leading-relaxed">
                   <MathText content={j.materialSummary} />
                 </div>
               )}
 
               {j.classNotes && (
                 <div className="p-3 glass-subtle border border-slate-300/45 dark:border-slate-700/45 rounded-lg text-xs text-slate-600 dark:text-slate-400">
-                  <span className="font-semibold text-slate-700 dark:text-slate-200">
+                  <span className="font-semibold text-navy-700 dark:text-slate-200">
                     Catatan Kelas:{' '}
                   </span>
                   {j.classNotes}

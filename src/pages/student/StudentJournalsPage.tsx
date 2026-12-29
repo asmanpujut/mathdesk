@@ -45,7 +45,7 @@ export function StudentJournalsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+        <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
           Materi &amp; Jurnal Kelas
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -65,17 +65,17 @@ export function StudentJournalsPage() {
           {journals.map((j) => (
             <article key={j.id} className="glass-panel rounded-xl p-6 space-y-3">
               <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                <span className="tabular-nums font-medium text-slate-700 dark:text-slate-200">{j.date}</span>
+                <span className="tabular-nums font-medium text-navy-700 dark:text-slate-200">{j.date}</span>
                 <span aria-hidden="true">·</span>
                 <span>Jam {j.lessonHours}</span>
                 <span aria-hidden="true">·</span>
                 <span>{j.learningMethod}</span>
               </div>
-              <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100">
+              <h2 className="font-display text-lg font-semibold text-navy-900 dark:text-slate-100">
                 <MathText content={j.topic} />
               </h2>
               {j.materialSummary && (
-                <div className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                <div className="text-sm text-navy-700 dark:text-slate-300 leading-relaxed">
                   <MathText content={j.materialSummary} />
                 </div>
               )}

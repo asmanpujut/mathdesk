@@ -49,7 +49,7 @@ export class ErrorBoundary extends Component<Props, State> {
               <p className="text-xs font-medium text-red-700 dark:text-red-400">
                 {this.state.isPermissionError ? 'Akses Ditolak oleh Keamanan Database' : 'Gangguan Aplikasi'}
               </p>
-              <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
+              <h1 className="text-xl font-semibold text-navy-900 dark:text-slate-100">
                 Terjadi Kesalahan Saat Memuat Data
               </h1>
             </div>
@@ -67,7 +67,7 @@ export class ErrorBoundary extends Component<Props, State> {
               <button
                 type="button"
                 onClick={() => this.setState({ hasError: false, errorMessage: '', isPermissionError: false })}
-                className="px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 glass-input border hover:bg-white/75 dark:hover:bg-slate-800/60 rounded-lg transition-colors whitespace-nowrap"
+                className="px-4 py-2 text-sm font-medium text-navy-700 dark:text-slate-200 glass-input border hover:bg-white/75 dark:hover:bg-slate-800/60 rounded-lg transition-colors whitespace-nowrap"
               >
                 Coba Kembali
               </button>

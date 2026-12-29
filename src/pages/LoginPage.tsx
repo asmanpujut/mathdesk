@@ -39,7 +39,7 @@ export function LoginPage({ appIdentity }: LoginPageProps) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col relative isolate overflow-x-clip text-zinc-900 dark:text-zinc-100">
+    <div className="min-h-screen flex flex-col relative isolate overflow-x-clip text-navy-900 dark:text-zinc-100">
       {/* Matte Satin Wave & Embossed Geometric Arc Backdrop */}
       <div
         aria-hidden="true"
@@ -174,7 +174,7 @@ export function LoginPage({ appIdentity }: LoginPageProps) {
             aria-hidden="true"
             className="h-6 w-px bg-zinc-300 dark:bg-white/20 shrink-0"
           />
-          <span className="font-display text-lg font-bold tracking-tight text-zinc-900 dark:text-white truncate">
+          <span className="font-display text-lg font-bold tracking-tight text-navy-900 dark:text-white truncate">
             {appIdentity.appName}
           </span>
         </div>
@@ -184,9 +184,9 @@ export function LoginPage({ appIdentity }: LoginPageProps) {
           onClick={toggleTheme}
           aria-label={isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
           title={isDark ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Gelap'}
-          className="w-10 h-10 rounded-full glass-input border flex items-center justify-center text-zinc-700 dark:text-zinc-200 hover:border-amber-500/50 dark:hover:border-amber-400/50 transition-colors shrink-0"
+          className="w-10 h-10 rounded-full glass-input border flex items-center justify-center text-navy-700 dark:text-zinc-200 hover:border-amber-500/50 dark:hover:border-amber-400/50 transition-colors shrink-0"
         >
-          {isDark ? <Sun className="w-4 h-4 text-amber-300" /> : <Moon className="w-4 h-4 text-zinc-700" />}
+          {isDark ? <Sun className="w-4 h-4 text-amber-300" /> : <Moon className="w-4 h-4 text-navy-700" />}
         </button>
       </header>
 
@@ -196,10 +196,10 @@ export function LoginPage({ appIdentity }: LoginPageProps) {
           {/* Left Hero Branding */}
           <section className="lg:col-span-7 space-y-5 text-center lg:text-left">
             <div className="space-y-3">
-              <h1 className="font-display text-4xl sm:text-5xl xl:text-[54px] font-extrabold tracking-tight text-zinc-950 dark:text-white leading-[1.08] [text-wrap:balance]">
+              <h1 className="font-display text-4xl sm:text-5xl xl:text-[54px] font-extrabold tracking-tight text-navy-950 dark:text-white leading-[1.08] [text-wrap:balance]">
                 {appIdentity.appName}
               </h1>
-              <p className="font-display text-2xl sm:text-3xl xl:text-[32px] font-bold tracking-tight text-zinc-800 dark:text-zinc-100 leading-[1.22] max-w-xl mx-auto lg:mx-0 [text-wrap:balance]">
+              <p className="font-display text-2xl sm:text-3xl xl:text-[32px] font-bold tracking-tight text-navy-800 dark:text-zinc-100 leading-[1.22] max-w-xl mx-auto lg:mx-0 [text-wrap:balance]">
                 Sistem Administrasi Pembelajaran Matematika
               </p>
             </div>
@@ -230,7 +230,7 @@ export function LoginPage({ appIdentity }: LoginPageProps) {
           <section className="lg:col-span-5 w-full">
             <div className="glass-panel rounded-2xl p-7 sm:p-8 max-w-[440px] w-full mx-auto lg:ml-auto lg:mr-0 space-y-5">
               <div className="space-y-1.5">
-                <h2 className="font-display text-[26px] sm:text-[28px] font-bold tracking-tight text-zinc-950 dark:text-white leading-tight">
+                <h2 className="font-display text-[26px] sm:text-[28px] font-bold tracking-tight text-navy-950 dark:text-white leading-tight">
                   Selamat Datang!
                 </h2>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">
@@ -270,7 +270,7 @@ export function LoginPage({ appIdentity }: LoginPageProps) {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="login-username"
-                    className="block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                    className="block text-xs font-medium text-navy-700 dark:text-zinc-300"
                   >
                     ID Pengguna / Username
                   </label>
@@ -287,7 +287,7 @@ export function LoginPage({ appIdentity }: LoginPageProps) {
                       placeholder="Masukkan username Anda"
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
-                      className="w-full pl-10 pr-3.5 py-2.5 text-sm glass-input text-zinc-900 dark:text-zinc-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+                      className="w-full pl-10 pr-3.5 py-2.5 text-sm glass-input text-navy-900 dark:text-zinc-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
                     />
                   </div>
                 </div>
@@ -295,7 +295,7 @@ export function LoginPage({ appIdentity }: LoginPageProps) {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="login-password"
-                    className="block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                    className="block text-xs font-medium text-navy-700 dark:text-zinc-300"
                   >
                     Kata Sandi
                   </label>
@@ -312,13 +312,13 @@ export function LoginPage({ appIdentity }: LoginPageProps) {
                       placeholder="Masukkan kata sandi Anda"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full pl-10 pr-10 py-2.5 text-sm glass-input text-zinc-900 dark:text-zinc-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+                      className="w-full pl-10 pr-10 py-2.5 text-sm glass-input text-navy-900 dark:text-zinc-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((p) => !p)}
                       aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-navy-700 dark:hover:text-zinc-200 transition-colors"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -354,7 +354,7 @@ export function LoginPage({ appIdentity }: LoginPageProps) {
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-9 h-9 rounded-lg bg-zinc-200/80 dark:bg-white/[0.07] border border-zinc-300/70 dark:border-white/10 flex items-center justify-center shrink-0">
-                    <svg className="w-4 h-4 text-zinc-800 dark:text-zinc-100" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg className="w-4 h-4 text-navy-800 dark:text-zinc-100" viewBox="0 0 24 24" aria-hidden="true">
                       <path
                         fill="currentColor"
                         d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"
@@ -362,7 +362,7 @@ export function LoginPage({ appIdentity }: LoginPageProps) {
                     </svg>
                   </div>
                   <div className="min-w-0">
-                    <span className="block text-sm font-semibold text-zinc-900 dark:text-white truncate">
+                    <span className="block text-sm font-semibold text-navy-900 dark:text-white truncate">
                       Masuk dengan Google
                     </span>
                     <span className="block text-xs text-zinc-500 dark:text-zinc-400 truncate">

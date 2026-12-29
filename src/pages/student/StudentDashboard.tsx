@@ -194,7 +194,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+        <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
           Halo, {profile?.displayName}
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -208,7 +208,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
             <span>Asesmen Aktif</span>
             <ClipboardCheck className="w-4 h-4 text-blue-600 dark:text-blue-400" />
           </div>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {assessmentStats.completed} / {assessmentStats.total}
           </p>
           <button
@@ -225,7 +225,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
             <span>Kehadiran Pribadi</span>
             <CalendarCheck className="w-4 h-4 text-slate-400 dark:text-slate-500" />
           </div>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {attendancePct !== null ? `${attendancePct}%` : '—'}
           </p>
           <button
@@ -242,7 +242,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
             <span>Jurnal Materi Kelas</span>
             <BookOpen className="w-4 h-4 text-slate-400 dark:text-slate-500" />
           </div>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {journals.length}
           </p>
           <button
@@ -259,7 +259,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
             <span>Nilai Akhir Sementara</span>
             <Award className="w-4 h-4 text-slate-400 dark:text-slate-500" />
           </div>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {finalGrade ? `${finalGrade.finalScore} (${finalGrade.predicate})` : '—'}
           </p>
           <button
@@ -276,7 +276,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
       <section className="glass-panel rounded-xl p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
               Asesmen Aktif untuk Anda
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums mt-0.5">
@@ -313,7 +313,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-medium text-sm text-slate-900 dark:text-slate-100">
+                      <span className="font-medium text-sm text-navy-900 dark:text-slate-100">
                         {item.title}
                       </span>
                       <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-amber-500/12 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300">
@@ -352,7 +352,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section className="glass-panel rounded-xl p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
               Ringkasan Nilai Komponen
             </h2>
             <button
@@ -375,13 +375,13 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
             <div className="grid grid-cols-2 gap-4 pt-1">
               <div className="p-3.5 rounded-lg glass-subtle border border-slate-300/45 dark:border-slate-700/45">
                 <p className="text-xs text-slate-500 dark:text-slate-400">Asesmen Awal</p>
-                <p className="text-lg font-semibold text-slate-900 dark:text-slate-100 tabular-nums mt-0.5">
+                <p className="text-lg font-semibold text-navy-900 dark:text-slate-100 tabular-nums mt-0.5">
                   {finalGrade.averages?.awal || '—'}
                 </p>
               </div>
               <div className="p-3.5 rounded-lg glass-subtle border border-slate-300/45 dark:border-slate-700/45">
                 <p className="text-xs text-slate-500 dark:text-slate-400">Asesmen Formatif</p>
-                <p className="text-lg font-semibold text-slate-900 dark:text-slate-100 tabular-nums mt-0.5">
+                <p className="text-lg font-semibold text-navy-900 dark:text-slate-100 tabular-nums mt-0.5">
                   {finalGrade.averages?.formatif ||
                     finalGrade.averages?.kuis ||
                     finalGrade.averages?.tugas ||
@@ -390,13 +390,13 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
               </div>
               <div className="p-3.5 rounded-lg glass-subtle border border-slate-300/45 dark:border-slate-700/45">
                 <p className="text-xs text-slate-500 dark:text-slate-400">Sumatif LM</p>
-                <p className="text-lg font-semibold text-slate-900 dark:text-slate-100 tabular-nums mt-0.5">
+                <p className="text-lg font-semibold text-navy-900 dark:text-slate-100 tabular-nums mt-0.5">
                   {finalGrade.averages?.pts ?? 0}
                 </p>
               </div>
               <div className="p-3.5 rounded-lg glass-subtle border border-slate-300/45 dark:border-slate-700/45">
                 <p className="text-xs text-slate-500 dark:text-slate-400">Sumatif AS</p>
-                <p className="text-lg font-semibold text-slate-900 dark:text-slate-100 tabular-nums mt-0.5">
+                <p className="text-lg font-semibold text-navy-900 dark:text-slate-100 tabular-nums mt-0.5">
                   {finalGrade.averages?.pas ?? 0}
                 </p>
               </div>
@@ -406,7 +406,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
 
         <section className="glass-panel rounded-xl p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
               Materi Pembelajaran Terakhir
             </h2>
             <button
@@ -431,7 +431,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
                   <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                     {j.date} · Jam {j.lessonHours}
                   </p>
-                  <div className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                  <div className="text-sm font-medium text-navy-900 dark:text-slate-100">
                     <MathText content={j.topic} />
                   </div>
                 </div>

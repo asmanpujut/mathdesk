@@ -270,7 +270,7 @@ export function AdminAttendancePage({
     <div className="space-y-6">
       <div className="no-print flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
             Absensi Kehadiran
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -283,7 +283,7 @@ export function AdminAttendancePage({
             aria-label="Pilih Kelas"
             value={selectedClassId}
             onChange={(e) => setSelectedClassId(e.target.value)}
-            className="px-3 py-2 text-sm glass-input text-slate-800 dark:text-slate-100 border rounded-lg font-medium"
+            className="px-3 py-2 text-sm glass-input text-navy-800 dark:text-slate-100 border rounded-lg font-medium"
           >
             {classes.map((c) => (
               <option key={c.id} value={c.id}>
@@ -357,7 +357,7 @@ export function AdminAttendancePage({
 
           <div className="glass-panel rounded-xl p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                 Tanggal
               </label>
               <input
@@ -365,11 +365,11 @@ export function AdminAttendancePage({
                 required
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                 Pertemuan Ke-
               </label>
               <input
@@ -378,11 +378,11 @@ export function AdminAttendancePage({
                 required
                 value={meetingNumber}
                 onChange={(e) => setMeetingNumber(Number(e.target.value))}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg tabular-nums"
+                className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg tabular-nums"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                 Topik Ringkas (Opsional)
               </label>
               <input
@@ -390,14 +390,14 @@ export function AdminAttendancePage({
                 placeholder="Mis. Persamaan Kuadrat"
                 value={topicSummary}
                 onChange={(e) => setTopicSummary(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
               />
             </div>
           </div>
 
           <div className="glass-panel rounded-xl overflow-hidden">
             <div className="px-6 py-4 border-b border-slate-300/45 dark:border-slate-700/45 flex items-center justify-between">
-              <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+              <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
                 Daftar Hadir Siswa ({students.length})
               </h2>
               <button
@@ -433,7 +433,7 @@ export function AdminAttendancePage({
                           {st.absenNumber}.
                         </span>
                         <div className="min-w-0">
-                          <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                          <p className="text-sm font-medium text-navy-900 dark:text-slate-100 truncate">
                             {st.displayName}
                           </p>
                           <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -460,7 +460,7 @@ export function AdminAttendancePage({
                                 className={`px-3 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                                   active
                                     ? activeStyle
-                                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                                    : 'text-slate-600 dark:text-slate-400 hover:text-navy-900 dark:hover:text-slate-100'
                                 }`}
                               >
                                 {opt}
@@ -474,7 +474,7 @@ export function AdminAttendancePage({
                           placeholder="Catatan"
                           value={notes[st.uid] || ''}
                           onChange={(e) => setNotes((p) => ({ ...p, [st.uid]: e.target.value }))}
-                          className="px-3 py-1.5 text-xs glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg w-40"
+                          className="px-3 py-1.5 text-xs glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg w-40"
                         />
                       </div>
                     </div>
@@ -489,7 +489,7 @@ export function AdminAttendancePage({
                   <button
                     type="button"
                     onClick={() => resetFormForNew(students, sessions)}
-                    className="px-4 py-2.5 glass-input border text-slate-700 dark:text-slate-200 text-sm font-medium rounded-lg"
+                    className="px-4 py-2.5 glass-input border text-navy-700 dark:text-slate-200 text-sm font-medium rounded-lg"
                   >
                     Batal
                   </button>
@@ -514,7 +514,7 @@ export function AdminAttendancePage({
       {tab === 'history' && (
         <div className="glass-panel rounded-xl overflow-hidden">
           <div className="px-6 py-4 border-b border-slate-300/45 dark:border-slate-700/45 flex items-center justify-between">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
               Riwayat Sesi Absensi — {activeClassName}
             </h2>
             <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -538,7 +538,7 @@ export function AdminAttendancePage({
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                      <span className="font-semibold text-slate-900 dark:text-slate-100">
+                      <span className="font-semibold text-navy-900 dark:text-slate-100">
                         Pertemuan Ke-{sess.meetingNumber}
                       </span>
                       <span aria-hidden="true">·</span>
@@ -569,7 +569,7 @@ export function AdminAttendancePage({
                     <button
                       type="button"
                       onClick={() => handleEditSession(sess)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-300/55 dark:border-slate-700/55 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-navy-700 dark:text-slate-200 border border-slate-300/55 dark:border-slate-700/55 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                       <span>Edit</span>

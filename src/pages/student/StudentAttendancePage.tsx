@@ -46,7 +46,7 @@ export function StudentAttendancePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+        <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
           Riwayat Kehadiran Pribadi
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -57,7 +57,7 @@ export function StudentAttendancePage() {
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <div className="glass-panel rounded-xl p-4">
           <p className="text-xs text-slate-500 dark:text-slate-400">Persentase Hadir</p>
-          <p className="text-xl font-bold text-slate-900 dark:text-slate-100 tabular-nums mt-1">{pct}%</p>
+          <p className="text-xl font-bold text-navy-900 dark:text-slate-100 tabular-nums mt-1">{pct}%</p>
         </div>
         <div className="glass-panel rounded-xl p-4">
           <p className="text-xs text-slate-500 dark:text-slate-400">Hadir</p>
@@ -98,7 +98,7 @@ export function StudentAttendancePage() {
             <tbody className="divide-y divide-slate-300/45 dark:divide-slate-700/45">
               {records.map((r, i) => (
                 <tr key={i} className="hover:bg-white/45 dark:hover:bg-slate-800/40">
-                  <td className="py-3 px-4 tabular-nums text-slate-700 dark:text-slate-200">{r.date}</td>
+                  <td className="py-3 px-4 tabular-nums text-navy-700 dark:text-slate-200">{r.date}</td>
                   <td className="py-3 px-4 tabular-nums text-slate-600 dark:text-slate-300">
                     Pertemuan {r.meetingNumber || '—'}
                   </td>

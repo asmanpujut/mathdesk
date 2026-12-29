@@ -146,7 +146,7 @@ export function AttendanceRecapPanel({
                   className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                     mode === item.id
                       ? 'glass-tab-active'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-navy-900 dark:hover:text-slate-100'
                   }`}
                 >
                   {item.label}
@@ -160,7 +160,7 @@ export function AttendanceRecapPanel({
                   aria-label="Pilih bulan rekap"
                   value={selectedMonth}
                   onChange={(e) => setSelectedMonth(e.target.value)}
-                  className="px-3 py-1.5 text-xs font-medium glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+                  className="px-3 py-1.5 text-xs font-medium glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
                 >
                   {monthOptions.map((m) => (
                     <option key={m.monthKey} value={m.monthKey}>
@@ -170,7 +170,7 @@ export function AttendanceRecapPanel({
                 </select>
 
                 {recap.meetingColumns.length > 0 && (
-                  <label className="inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+                  <label className="inline-flex items-center gap-2 text-xs text-navy-700 dark:text-slate-300 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={showMeetingMatrix}
@@ -205,7 +205,7 @@ export function AttendanceRecapPanel({
                   aria-label="Pilih tahun ajaran"
                   value={selectedAcademicYear}
                   onChange={(e) => setSelectedAcademicYear(e.target.value)}
-                  className="px-3 py-1.5 text-xs font-medium glass-input text-slate-900 dark:text-slate-100 border rounded-lg tabular-nums"
+                  className="px-3 py-1.5 text-xs font-medium glass-input text-navy-900 dark:text-slate-100 border rounded-lg tabular-nums"
                 >
                   {academicYearOptions.map((ay) => (
                     <option key={ay} value={ay}>
@@ -229,7 +229,7 @@ export function AttendanceRecapPanel({
               type="button"
               disabled={!hasDataForExport}
               onClick={() => exportAttendanceRecapCSV(className, recap)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-slate-800 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-navy-800 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50 whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               <span>CSV</span>
@@ -238,7 +238,7 @@ export function AttendanceRecapPanel({
               type="button"
               disabled={!hasDataForExport}
               onClick={() => exportAttendanceRecapExcel(className, recap)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-slate-800 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-navy-800 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50 whitespace-nowrap"
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
               <span>Excel (.xlsx)</span>
@@ -256,7 +256,7 @@ export function AttendanceRecapPanel({
               type="button"
               disabled={!hasDataForExport}
               onClick={printReport}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-slate-800 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-navy-800 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50 whitespace-nowrap"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Cetak</span>
@@ -267,7 +267,7 @@ export function AttendanceRecapPanel({
 
       {/* Print-only Header */}
       <div className="hidden print:block pb-2 border-b border-slate-300">
-        <h2 className="font-display text-lg font-bold text-slate-900">
+        <h2 className="font-display text-lg font-bold text-navy-900 print:text-black">
           Rekapitulasi Absensi — Kelas {className}
         </h2>
         <p className="text-xs text-slate-600">
@@ -281,7 +281,7 @@ export function AttendanceRecapPanel({
         <div className="glass-panel rounded-xl p-4 flex items-start justify-between gap-2">
           <div>
             <p className="text-xs text-slate-500 dark:text-slate-400">Total Pertemuan</p>
-            <p className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums mt-1">
+            <p className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums mt-1">
               {recap.totals.sessionCount}
             </p>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
@@ -330,7 +330,7 @@ export function AttendanceRecapPanel({
               className={`font-display text-2xl font-bold tabular-nums mt-1 ${
                 recap.totals.a > 0
                   ? 'text-red-700 dark:text-red-400'
-                  : 'text-slate-900 dark:text-slate-100'
+                  : 'text-navy-900 dark:text-slate-100'
               }`}
             >
               {recap.totals.a}
@@ -363,7 +363,7 @@ export function AttendanceRecapPanel({
                 }}
                 className="glass-panel rounded-xl p-3 text-left transition-transform hover:-translate-y-0.5 hover:border-amber-500/50 dark:hover:border-amber-400/50"
               >
-                <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">
+                <p className="text-xs font-semibold text-navy-800 dark:text-slate-100">
                   {ms.fullLabel}
                 </p>
                 <p
@@ -390,7 +390,7 @@ export function AttendanceRecapPanel({
       <div className="glass-panel rounded-xl overflow-hidden">
         <div className="px-5 py-3.5 border-b border-slate-300/45 dark:border-slate-700/45 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
               Rekapitulasi Kehadiran — {className}
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -468,7 +468,7 @@ export function AttendanceRecapPanel({
                       <td className="py-2.5 px-3 text-center tabular-nums text-slate-500 dark:text-slate-400">
                         {row.student.absenNumber}
                       </td>
-                      <td className="py-2.5 px-4 font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                      <td className="py-2.5 px-4 font-medium text-navy-900 dark:text-slate-100 whitespace-nowrap">
                         {row.student.displayName}
                       </td>
 
@@ -482,7 +482,7 @@ export function AttendanceRecapPanel({
                                 mb && mb.pct !== null
                                   ? mb.pct < lowThreshold
                                     ? 'text-red-700 dark:text-red-400 font-semibold'
-                                    : 'text-slate-700 dark:text-slate-200'
+                                    : 'text-navy-700 dark:text-slate-200'
                                   : 'text-slate-400 dark:text-slate-500'
                               }`}
                             >
@@ -523,7 +523,7 @@ export function AttendanceRecapPanel({
                               ? 'text-slate-400 dark:text-slate-500 font-normal'
                               : row.pct < lowThreshold
                               ? 'text-red-700 dark:text-red-400'
-                              : 'text-slate-900 dark:text-slate-100'
+                              : 'text-navy-900 dark:text-slate-100'
                           }
                         >
                           {row.pct !== null ? `${row.pct}%` : '—'}
@@ -534,7 +534,7 @@ export function AttendanceRecapPanel({
                 </tbody>
 
                 <tfoot>
-                  <tr className="glass-subtle border-t border-slate-300/60 dark:border-slate-700/60 text-xs font-semibold text-slate-900 dark:text-slate-100">
+                  <tr className="glass-subtle border-t border-slate-300/60 dark:border-slate-700/60 text-xs font-semibold text-navy-900 dark:text-slate-100">
                     <td className="py-3 px-3" />
                     <td className="py-3 px-4 whitespace-nowrap">TOTAL / RATA-RATA</td>
 
@@ -547,7 +547,7 @@ export function AttendanceRecapPanel({
                               ? 'text-slate-400 dark:text-slate-500 font-normal'
                               : ms.pct < lowThreshold
                               ? 'text-red-700 dark:text-red-400'
-                              : 'text-slate-800 dark:text-slate-200'
+                              : 'text-navy-800 dark:text-slate-200'
                           }`}
                         >
                           {ms.pct !== null ? `${ms.pct}%` : '—'}
@@ -564,10 +564,10 @@ export function AttendanceRecapPanel({
                     <td className="py-3 px-3 text-right tabular-nums text-emerald-700 dark:text-emerald-400">
                       {recap.totals.h}
                     </td>
-                    <td className="py-3 px-3 text-right tabular-nums text-slate-700 dark:text-slate-200">
+                    <td className="py-3 px-3 text-right tabular-nums text-navy-700 dark:text-slate-200">
                       {recap.totals.s}
                     </td>
-                    <td className="py-3 px-3 text-right tabular-nums text-slate-700 dark:text-slate-200">
+                    <td className="py-3 px-3 text-right tabular-nums text-navy-700 dark:text-slate-200">
                       {recap.totals.i}
                     </td>
                     <td className="py-3 px-3 text-right tabular-nums text-red-700 dark:text-red-400">

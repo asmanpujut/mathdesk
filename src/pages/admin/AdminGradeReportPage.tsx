@@ -198,11 +198,11 @@ export function AdminGradeReportPage({
     <div className="space-y-6">
       <div className="no-print flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
             Laporan Nilai — {className}
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Pendekatan KKTP: <strong className="text-slate-800 dark:text-slate-200">{approachLabel}</strong> (PPA Edisi Revisi 2025) · Semester{' '}
+            Pendekatan KKTP: <strong className="text-navy-800 dark:text-slate-200">{approachLabel}</strong> (PPA Edisi Revisi 2025) · Semester{' '}
             {academicSettings.activeSemester} · TA {academicSettings.academicYear}
           </p>
         </div>
@@ -212,7 +212,7 @@ export function AdminGradeReportPage({
             aria-label="Pilih kelas laporan nilai"
             value={selectedClassId}
             onChange={(e) => setSelectedClassId(e.target.value)}
-            className="px-3 py-1.5 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+            className="px-3 py-1.5 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
           >
             {classes.length === 0 ? (
               <option value="">Belum ada kelas</option>
@@ -229,7 +229,7 @@ export function AdminGradeReportPage({
             type="button"
             onClick={handleExportCSV}
             disabled={students.length === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-slate-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-navy-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5" />
             <span>CSV</span>
@@ -238,7 +238,7 @@ export function AdminGradeReportPage({
             type="button"
             onClick={handleExportExcel}
             disabled={students.length === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-slate-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-navy-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50"
           >
             <FileSpreadsheet className="w-3.5 h-3.5" />
             <span>Excel</span>
@@ -263,7 +263,7 @@ export function AdminGradeReportPage({
 
       {/* Print-only Header */}
       <div className="hidden print:block pb-2 border-b border-slate-300">
-        <h2 className="font-display text-lg font-bold text-slate-900">
+        <h2 className="font-display text-lg font-bold text-navy-900 print:text-black">
           Laporan Capaian Pembelajaran Matematika (PPA Edisi Revisi 2025) — Kelas {className}
         </h2>
         <p className="text-xs text-slate-600">
@@ -276,7 +276,7 @@ export function AdminGradeReportPage({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="glass-panel rounded-xl p-4 space-y-1">
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Rata-Rata Sumatif</p>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {loading ? '—' : avgScore}
           </p>
           <p className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
@@ -302,7 +302,7 @@ export function AdminGradeReportPage({
         </div>
         <div className="glass-panel rounded-xl p-4 space-y-1">
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Skor Terendah</p>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {loading ? '—' : lowest}
           </p>
         </div>
@@ -311,7 +311,7 @@ export function AdminGradeReportPage({
       {/* Distribution Chart */}
       <div className="glass-panel rounded-xl p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
+          <h2 className="font-display text-sm font-semibold text-navy-900 dark:text-slate-100">
             Distribusi Ketercapaian Tujuan Pembelajaran ({approachLabel})
           </h2>
           <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -329,7 +329,7 @@ export function AdminGradeReportPage({
             const heightPct = Math.round((count / maxBar) * 100);
             return (
               <div key={item.id} className="flex flex-col items-center gap-1.5 h-full justify-end">
-                <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
+                <span className="text-xs font-semibold text-navy-700 dark:text-slate-200 tabular-nums">
                   {count} murid
                 </span>
                 <div className="w-full max-w-[64px] bg-slate-200/55 dark:bg-slate-800/55 rounded-t-md h-20 flex items-end overflow-hidden">
@@ -339,7 +339,7 @@ export function AdminGradeReportPage({
                   />
                 </div>
                 <div className="text-center">
-                  <span className="block text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+                  <span className="block text-[11px] font-semibold text-navy-700 dark:text-slate-200">
                     {item.label}
                   </span>
                   <span className="block text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
@@ -412,7 +412,7 @@ export function AdminGradeReportPage({
                       <td className="py-3 px-4 tabular-nums text-slate-500 dark:text-slate-400">
                         {st.absenNumber}
                       </td>
-                      <td className="py-3 px-4 font-medium text-slate-900 dark:text-slate-100">
+                      <td className="py-3 px-4 font-medium text-navy-900 dark:text-slate-100">
                         {st.displayName}
                       </td>
                       <td className="py-3 px-2.5 text-right tabular-nums text-slate-500 dark:text-slate-400">
@@ -421,15 +421,15 @@ export function AdminGradeReportPage({
                       <td className="py-3 px-2.5 text-right tabular-nums text-slate-500 dark:text-slate-400">
                         {norm.formatif || '—'}
                       </td>
-                      <td className="py-3 px-2.5 text-right tabular-nums text-slate-700 dark:text-slate-200">
+                      <td className="py-3 px-2.5 text-right tabular-nums text-navy-700 dark:text-slate-200">
                         {norm.pts}
                       </td>
-                      <td className="py-3 px-2.5 text-right tabular-nums text-slate-700 dark:text-slate-200">
+                      <td className="py-3 px-2.5 text-right tabular-nums text-navy-700 dark:text-slate-200">
                         {norm.pas}
                       </td>
                       <td
                         className={`py-3 px-3 text-right tabular-nums font-bold ${
-                          tier.isAchieved ? 'text-slate-900 dark:text-slate-100' : tier.textClass
+                          tier.isAchieved ? 'text-navy-900 dark:text-slate-100' : tier.textClass
                         }`}
                       >
                         {val}

@@ -49,7 +49,7 @@ export function UserAvatar({ photoUrl, name, size = 'md' }: UserAvatarProps) {
 
   return (
     <div
-      className={`${sizeClass} bg-gradient-to-br from-amber-300 via-amber-400 to-amber-500 text-zinc-950 font-display font-bold flex items-center justify-center shrink-0 shadow-sm`}
+      className={`${sizeClass} bg-gradient-to-br from-amber-300 via-amber-400 to-amber-500 text-navy-950 dark:text-zinc-950 font-display font-bold flex items-center justify-center shrink-0 shadow-sm`}
     >
       {initials}
     </div>

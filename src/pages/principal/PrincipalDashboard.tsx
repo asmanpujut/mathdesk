@@ -129,7 +129,7 @@ export function PrincipalDashboard({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
             Ringkasan Pemantauan Sekolah
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -150,7 +150,7 @@ export function PrincipalDashboard({
               <Users className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {classes.length} Kelas
           </p>
           <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -171,7 +171,7 @@ export function PrincipalDashboard({
               <CalendarCheck className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {loading ? '—' : attendanceStats.pct !== null ? `${attendanceStats.pct}%` : '—'}
           </p>
           <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -193,7 +193,7 @@ export function PrincipalDashboard({
               <BookOpen className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {loading ? '—' : journals.length}
           </p>
           <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -214,7 +214,7 @@ export function PrincipalDashboard({
               <FolderOpen className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {loading ? '—' : documents.length}
           </p>
           <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -237,7 +237,7 @@ export function PrincipalDashboard({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="glass-panel rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
               Jurnal Kelas Terbaru
             </h2>
             <button
@@ -268,7 +268,7 @@ export function PrincipalDashboard({
               {latestJournals.map((j) => (
                 <div key={j.id} className="py-3 first:pt-0 last:pb-0 space-y-1">
                   <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    <span className="font-semibold text-slate-700 dark:text-slate-200">
+                    <span className="font-semibold text-navy-700 dark:text-slate-200">
                       {j.className}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -276,7 +276,7 @@ export function PrincipalDashboard({
                     <span aria-hidden="true">·</span>
                     <span>Jam {j.lessonHours}</span>
                   </div>
-                  <p className="text-sm font-medium text-slate-900 dark:text-slate-100 line-clamp-2">
+                  <p className="text-sm font-medium text-navy-900 dark:text-slate-100 line-clamp-2">
                     <MathText content={j.topic} />
                   </p>
                 </div>
@@ -287,7 +287,7 @@ export function PrincipalDashboard({
 
         <div className="glass-panel rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
               Sesi Absensi Terbaru
             </h2>
             <button
@@ -328,7 +328,7 @@ export function PrincipalDashboard({
                     className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                      <p className="text-sm font-medium text-navy-900 dark:text-slate-100 truncate">
                         {s.className} · Pertemuan {s.meetingNumber}
                       </p>
                       <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">

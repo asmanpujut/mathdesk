@@ -118,12 +118,12 @@ export function StudentGradesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+        <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
           Capaian Nilai Matematika
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
           PPA Edisi Revisi 2025 (BSKAP Kemendikdasmen RI) · Pendekatan KKTP:{' '}
-          <strong className="text-slate-800 dark:text-slate-200">{approachLabel}</strong>.
+          <strong className="text-navy-800 dark:text-slate-200">{approachLabel}</strong>.
         </p>
       </div>
 
@@ -132,25 +132,25 @@ export function StudentGradesPage() {
           <div className="grid grid-cols-2 sm:grid-cols-6 gap-4 items-center">
             <div>
               <p className="text-xs text-slate-500 dark:text-slate-400">Asesmen Awal</p>
-              <p className="text-lg font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+              <p className="text-lg font-semibold text-navy-900 dark:text-slate-100 tabular-nums">
                 {norm.awal || '—'}
               </p>
             </div>
             <div>
               <p className="text-xs text-slate-500 dark:text-slate-400">Formatif (Proses)</p>
-              <p className="text-lg font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+              <p className="text-lg font-semibold text-navy-900 dark:text-slate-100 tabular-nums">
                 {norm.formatif || '—'}
               </p>
             </div>
             <div>
               <p className="text-xs text-slate-500 dark:text-slate-400">Sumatif LM</p>
-              <p className="text-lg font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+              <p className="text-lg font-semibold text-navy-900 dark:text-slate-100 tabular-nums">
                 {norm.pts}
               </p>
             </div>
             <div>
               <p className="text-xs text-slate-500 dark:text-slate-400">Sumatif AS</p>
-              <p className="text-lg font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+              <p className="text-lg font-semibold text-navy-900 dark:text-slate-100 tabular-nums">
                 {norm.pas}
               </p>
             </div>
@@ -172,15 +172,15 @@ export function StudentGradesPage() {
           {competencyDesc && (
             <div className={`p-4 rounded-lg border space-y-2 ${kktp.softBgClass}`}>
               <div>
-                <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                <p className="text-xs font-semibold text-navy-900 dark:text-slate-100">
                   Deskripsi Capaian &amp; Refleksi Belajar (PPA 2025)
                 </p>
-                <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed mt-0.5">
+                <p className="text-xs text-navy-700 dark:text-slate-200 leading-relaxed mt-0.5">
                   {competencyDesc}
                 </p>
               </div>
               {finalGrade.teacherFeedback && (
-                <p className="pt-2 border-t border-slate-300/45 dark:border-slate-700/45 text-xs text-slate-800 dark:text-slate-100 leading-relaxed">
+                <p className="pt-2 border-t border-slate-300/45 dark:border-slate-700/45 text-xs text-navy-800 dark:text-slate-100 leading-relaxed">
                   <strong>Umpan Balik &amp; Tindak Lanjut Guru:</strong> {finalGrade.teacherFeedback}
                 </p>
               )}
@@ -235,7 +235,7 @@ export function StudentGradesPage() {
                   return (
                     <tr key={i} className="hover:bg-white/45 dark:hover:bg-slate-800/40 align-top">
                       <td className="py-3 px-4 space-y-0.5">
-                        <p className="font-medium text-slate-900 dark:text-slate-100">
+                        <p className="font-medium text-navy-900 dark:text-slate-100">
                           {meta?.title || getStoredCategoryLabel(sc.category)}
                         </p>
                         {(meta?.materialScope || meta?.technique || meta?.instrument) && (
@@ -258,7 +258,7 @@ export function StudentGradesPage() {
                       <td className={`py-3 px-4 text-xs font-semibold ${tier.textClass}`}>
                         {tier.label}
                       </td>
-                      <td className="py-3 px-4 text-right font-bold tabular-nums text-slate-900 dark:text-slate-100">
+                      <td className="py-3 px-4 text-right font-bold tabular-nums text-navy-900 dark:text-slate-100">
                         {sc.score}
                       </td>
                     </tr>

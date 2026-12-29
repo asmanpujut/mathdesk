@@ -189,7 +189,7 @@ export function MonthlyAttendanceChart({
     <section className="glass-panel rounded-xl p-6 space-y-5">
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div className="space-y-1">
-          <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+          <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
             Grafik Rekapitulasi Kehadiran Bulanan
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -205,7 +205,7 @@ export function MonthlyAttendanceChart({
             aria-label="Filter kelas untuk grafik kehadiran"
             value={classFilter}
             onChange={(e) => setClassFilter(e.target.value)}
-            className="px-3 py-1.5 text-xs font-medium glass-input text-slate-800 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+            className="px-3 py-1.5 text-xs font-medium glass-input text-navy-800 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
           >
             <option value="all">Semua Kelas</option>
             {classes.map((c) => (
@@ -222,7 +222,7 @@ export function MonthlyAttendanceChart({
               className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 chartMode === 'rate'
                   ? 'glass-tab-active'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-navy-900 dark:hover:text-slate-200'
               }`}
             >
               Persentase (%)
@@ -233,7 +233,7 @@ export function MonthlyAttendanceChart({
               className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 chartMode === 'stacked'
                   ? 'glass-tab-active'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-navy-900 dark:hover:text-slate-200'
               }`}
             >
               Jumlah Status
@@ -283,7 +283,7 @@ export function MonthlyAttendanceChart({
                         : 'hover:bg-white/35 dark:hover:bg-slate-800/25'
                     }`}
                   >
-                    <span className="text-xs font-semibold tabular-nums text-slate-700 dark:text-slate-200 mb-1.5">
+                    <span className="text-xs font-semibold tabular-nums text-navy-700 dark:text-slate-200 mb-1.5">
                       {chartMode === 'rate'
                         ? hasData
                           ? `${b.attendancePct}%`
@@ -392,8 +392,8 @@ export function MonthlyAttendanceChart({
               </div>
             ) : (
               activeBucket && (
-                <div className="text-slate-700 dark:text-slate-300 tabular-nums">
-                  <span className="font-semibold text-slate-900 dark:text-slate-100">
+                <div className="text-navy-700 dark:text-slate-300 tabular-nums">
+                  <span className="font-semibold text-navy-900 dark:text-slate-100">
                     {activeBucket.fullLabel}
                   </span>
                   {' · '}

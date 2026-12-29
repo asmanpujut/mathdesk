@@ -586,7 +586,7 @@ export function BulkUserImportPanel({
       <div className="glass-panel rounded-xl p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
               Tambah Siswa atau Wali Kelas Secara Masal
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -597,12 +597,12 @@ export function BulkUserImportPanel({
             <button
               type="button"
               onClick={handleDownloadTemplate}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input text-slate-700 dark:text-slate-200 border border-slate-300/55 dark:border-slate-700/55 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input text-navy-700 dark:text-slate-200 border border-slate-300/55 dark:border-slate-700/55 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Unduh Template CSV</span>
             </button>
-            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input text-slate-700 dark:text-slate-200 border border-slate-300/55 dark:border-slate-700/55 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg cursor-pointer whitespace-nowrap">
+            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input text-navy-700 dark:text-slate-200 border border-slate-300/55 dark:border-slate-700/55 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg cursor-pointer whitespace-nowrap">
               <Upload className="w-3.5 h-3.5" />
               <span>Unggah CSV / TXT</span>
               <input
@@ -618,7 +618,7 @@ export function BulkUserImportPanel({
         {/* Role & Options Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <span className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+            <span className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1.5">
               Peran yang Ditambahkan
             </span>
             <div className="grid grid-cols-2 p-1 glass-track rounded-lg">
@@ -633,7 +633,7 @@ export function BulkUserImportPanel({
                 className={`py-1.5 px-2.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                   role === 'siswa'
                     ? 'glass-tab-active'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-navy-900 dark:hover:text-slate-100'
                 }`}
               >
                 Siswa
@@ -649,7 +649,7 @@ export function BulkUserImportPanel({
                 className={`py-1.5 px-2.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                   role === 'wali_kelas'
                     ? 'glass-tab-active'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-navy-900 dark:hover:text-slate-100'
                 }`}
               >
                 Wali Kelas
@@ -659,7 +659,7 @@ export function BulkUserImportPanel({
 
           {role === 'siswa' && (
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1.5">
                 Jenis Penambahan Siswa
               </label>
               <select
@@ -669,7 +669,7 @@ export function BulkUserImportPanel({
                   setRows([]);
                   setSummaryNotice(null);
                 }}
-                className="w-full px-3 py-2 text-xs glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                className="w-full px-3 py-2 text-xs glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
               >
                 <option value="account_and_roster">Buat Akun Login + Daftar Kelas</option>
                 <option value="roster_only">Daftar Kelas Saja (Absensi &amp; Nilai)</option>
@@ -678,13 +678,13 @@ export function BulkUserImportPanel({
           )}
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+            <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1.5">
               Kelas Default
             </label>
             <select
               value={defaultClassId}
               onChange={(e) => setDefaultClassId(e.target.value)}
-              className="w-full px-3 py-2 text-xs glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+              className="w-full px-3 py-2 text-xs glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
             >
               {classes.length === 0 ? (
                 <option value="">Belum ada kelas</option>
@@ -700,7 +700,7 @@ export function BulkUserImportPanel({
 
           {requiresAccount && (
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1.5">
                 Password Default (jika kolom kosong)
               </label>
               <input
@@ -709,7 +709,7 @@ export function BulkUserImportPanel({
                 value={defaultPassword}
                 onChange={(e) => setDefaultPassword(e.target.value)}
                 placeholder="Minimal 6 karakter"
-                className="w-full px-3 py-2 text-xs font-mono glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                className="w-full px-3 py-2 text-xs font-mono glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
               />
             </div>
           )}
@@ -720,7 +720,7 @@ export function BulkUserImportPanel({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label
               htmlFor="bulk-import-textarea"
-              className="text-xs font-medium text-slate-700 dark:text-slate-300"
+              className="text-xs font-medium text-navy-700 dark:text-slate-300"
             >
               Daftar {role === 'siswa' ? 'Siswa' : 'Wali Kelas'} (1 baris per orang · pemisah koma, titik koma, atau Tab Excel)
             </label>
@@ -745,7 +745,7 @@ export function BulkUserImportPanel({
                 ? 'Contoh (Nama saja, atau Nama;Username;Password;NIS):\nAlya Putri Ramadhani;alya.xi1;siswa123;20261101\nBagas Pratama Wijaya;bagas.xi1;siswa123;20261102'
                 : 'Contoh (Nama;Username;Password;Nama Kelas;NIP):\nBudi Santoso, S.Pd.;wali.budi;wali1234;XI IPA 1;198504122010011002'
             }
-            className="w-full px-3.5 py-2.5 text-xs font-mono glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+            className="w-full px-3.5 py-2.5 text-xs font-mono glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -758,7 +758,7 @@ export function BulkUserImportPanel({
               <button
                 type="button"
                 onClick={addEmptyRow}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium glass-input text-slate-700 dark:text-slate-200 border border-slate-300/55 dark:border-slate-700/55 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium glass-input text-navy-700 dark:text-slate-200 border border-slate-300/55 dark:border-slate-700/55 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Tambah Baris Manual</span>
@@ -801,7 +801,7 @@ export function BulkUserImportPanel({
         <div className="glass-panel rounded-xl overflow-hidden">
           <div className="px-6 py-4 border-b border-slate-300/45 dark:border-slate-700/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+              <h3 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
                 Pratinjau Data Masal ({rows.length} baris)
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums mt-0.5">
@@ -816,7 +816,7 @@ export function BulkUserImportPanel({
                 type="button"
                 disabled={processing}
                 onClick={() => setRows([])}
-                className="px-3 py-2 text-xs font-medium border border-slate-300/55 dark:border-slate-700/55 text-slate-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg whitespace-nowrap"
+                className="px-3 py-2 text-xs font-medium border border-slate-300/55 dark:border-slate-700/55 text-navy-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg whitespace-nowrap"
               >
                 Bersihkan Daftar
               </button>
@@ -871,7 +871,7 @@ export function BulkUserImportPanel({
                             placeholder="Auto"
                             value={row.absenNumber}
                             onChange={(e) => updateRow(row.rowKey, { absenNumber: e.target.value })}
-                            className="w-16 px-2 py-1 glass-input border border-slate-300/55 dark:border-slate-700/55 text-slate-900 dark:text-slate-100 rounded tabular-nums"
+                            className="w-16 px-2 py-1 glass-input border border-slate-300/55 dark:border-slate-700/55 text-navy-900 dark:text-slate-100 rounded tabular-nums"
                           />
                         </td>
                       )}
@@ -881,7 +881,7 @@ export function BulkUserImportPanel({
                           value={row.displayName}
                           onChange={(e) => updateRow(row.rowKey, { displayName: e.target.value })}
                           placeholder="Nama lengkap"
-                          className="w-full px-2 py-1 glass-input border border-slate-300/55 dark:border-slate-700/55 text-slate-900 dark:text-slate-100 rounded"
+                          className="w-full px-2 py-1 glass-input border border-slate-300/55 dark:border-slate-700/55 text-navy-900 dark:text-slate-100 rounded"
                         />
                       </td>
                       {requiresAccount && (
@@ -892,7 +892,7 @@ export function BulkUserImportPanel({
                               value={row.username}
                               onChange={(e) => updateRow(row.rowKey, { username: e.target.value })}
                               placeholder="username"
-                              className="w-full px-2 py-1 font-mono glass-input border border-slate-300/55 dark:border-slate-700/55 text-slate-900 dark:text-slate-100 rounded"
+                              className="w-full px-2 py-1 font-mono glass-input border border-slate-300/55 dark:border-slate-700/55 text-navy-900 dark:text-slate-100 rounded"
                             />
                           </td>
                           <td className="py-2 px-3">
@@ -901,7 +901,7 @@ export function BulkUserImportPanel({
                               value={row.password}
                               onChange={(e) => updateRow(row.rowKey, { password: e.target.value })}
                               placeholder="min 6 char"
-                              className="w-full px-2 py-1 font-mono glass-input border border-slate-300/55 dark:border-slate-700/55 text-slate-900 dark:text-slate-100 rounded"
+                              className="w-full px-2 py-1 font-mono glass-input border border-slate-300/55 dark:border-slate-700/55 text-navy-900 dark:text-slate-100 rounded"
                             />
                           </td>
                         </>
@@ -914,14 +914,14 @@ export function BulkUserImportPanel({
                             updateRow(row.rowKey, { identityNumber: e.target.value })
                           }
                           placeholder="Opsional"
-                          className="w-full px-2 py-1 glass-input border border-slate-300/55 dark:border-slate-700/55 text-slate-900 dark:text-slate-100 rounded tabular-nums"
+                          className="w-full px-2 py-1 glass-input border border-slate-300/55 dark:border-slate-700/55 text-navy-900 dark:text-slate-100 rounded tabular-nums"
                         />
                       </td>
                       <td className="py-2 px-3">
                         <select
                           value={row.classId}
                           onChange={(e) => updateRow(row.rowKey, { classId: e.target.value })}
-                          className="w-full px-2 py-1 glass-input border border-slate-300/55 dark:border-slate-700/55 text-slate-900 dark:text-slate-100 rounded"
+                          className="w-full px-2 py-1 glass-input border border-slate-300/55 dark:border-slate-700/55 text-navy-900 dark:text-slate-100 rounded"
                         >
                           <option value="">Pilih Kelas</option>
                           {classes.map((c) => (

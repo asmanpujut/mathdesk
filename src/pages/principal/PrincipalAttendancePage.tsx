@@ -105,7 +105,7 @@ export function PrincipalAttendancePage({
     <div className="space-y-6">
       <div className="no-print flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
             {headingPrefix} — {className}
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -117,7 +117,7 @@ export function PrincipalAttendancePage({
           aria-label="Pilih kelas"
           value={selectedClassId}
           onChange={(e) => setSelectedClassId(e.target.value)}
-          className="px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg font-medium"
+          className="px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg font-medium"
         >
           {classes.length === 0 ? (
             <option value="">Belum ada kelas</option>
@@ -154,7 +154,7 @@ export function PrincipalAttendancePage({
       {!loading && sessions.length > 0 && (
         <div className="no-print glass-panel rounded-xl overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-300/45 dark:border-slate-700/45">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
               Riwayat Sesi Pertemuan — {className}
             </h2>
           </div>
@@ -177,10 +177,10 @@ export function PrincipalAttendancePage({
                     <td className="py-2.5 px-4 tabular-nums text-slate-600 dark:text-slate-300 whitespace-nowrap">
                       {s.date}
                     </td>
-                    <td className="py-2.5 px-4 tabular-nums text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                    <td className="py-2.5 px-4 tabular-nums text-navy-900 dark:text-slate-100 whitespace-nowrap">
                       Ke-{s.meetingNumber}
                     </td>
-                    <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300">
+                    <td className="py-2.5 px-4 text-navy-700 dark:text-slate-300">
                       {s.topicSummary || '—'}
                     </td>
                     <td className="py-2.5 px-4 text-right tabular-nums text-emerald-700 dark:text-emerald-400">

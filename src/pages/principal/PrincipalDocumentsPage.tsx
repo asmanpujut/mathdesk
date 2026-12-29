@@ -150,7 +150,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+        <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
           Berkas Administrasi Guru
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -187,12 +187,12 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
                 >
                   <Icon className="w-4 h-4" />
                 </div>
-                <span className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                <span className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
                   {countsByCategory[cat.id]}
                 </span>
               </div>
               <div>
-                <p className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <p className="font-display text-sm font-semibold text-navy-900 dark:text-slate-100">
                   {cat.label}
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -213,7 +213,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari judul atau keterangan berkas..."
-            className="w-full pl-8 pr-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+            className="w-full pl-8 pr-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
           />
         </div>
 
@@ -221,7 +221,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
           aria-label="Filter kategori berkas"
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value as 'all' | AdminDocumentCategory)}
-          className="px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+          className="px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
         >
           <option value="all">Semua Kategori ({docs.length})</option>
           {CATEGORIES.map((c) => (
@@ -235,7 +235,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
           aria-label="Filter tingkat kelas"
           value={gradeFilter}
           onChange={(e) => setGradeFilter(e.target.value as 'all' | AdminDocumentGrade)}
-          className="px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+          className="px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
         >
           <option value="all">Semua Tingkat</option>
           {GRADE_OPTIONS.map((g) => (
@@ -249,7 +249,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
           aria-label="Filter semester berkas"
           value={semesterFilter}
           onChange={(e) => setSemesterFilter(e.target.value as 'all' | AdminDocumentSemester)}
-          className="px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+          className="px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
         >
           <option value="all">Semua Semester</option>
           {SEMESTER_OPTIONS.map((s) => (
@@ -274,7 +274,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
         ) : filtered.length === 0 ? (
           <div className="p-12 text-center space-y-2">
             <FolderOpen className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto" />
-            <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+            <p className="text-sm font-medium text-navy-700 dark:text-slate-300">
               {docs.length === 0
                 ? 'Belum ada berkas administrasi yang dibagikan guru.'
                 : 'Tidak ada berkas yang sesuai dengan filter.'}
@@ -298,7 +298,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
                     className="hover:bg-white/45 dark:hover:bg-slate-800/35 align-top"
                   >
                     <td className="py-3.5 px-4 space-y-1">
-                      <p className="font-semibold text-slate-900 dark:text-slate-100">
+                      <p className="font-semibold text-navy-900 dark:text-slate-100">
                         {item.title}
                       </p>
                       {item.description && (
@@ -315,7 +315,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
                     </td>
 
                     <td className="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300 tabular-nums space-y-0.5">
-                      <p className="font-medium text-slate-800 dark:text-slate-200">
+                      <p className="font-medium text-navy-800 dark:text-slate-200">
                         {item.gradeLevel === 'Semua'
                           ? 'Semua Kelas'
                           : `Kelas ${item.gradeLevel}`}
@@ -345,7 +345,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
                           onClick={() => handleCopyUrl(item)}
                           title="Salin link Google Drive"
                           aria-label={`Salin link ${item.title}`}
-                          className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 rounded border border-slate-300/60 dark:border-slate-700/60 hover:bg-white/60 dark:hover:bg-slate-800/60"
+                          className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:text-navy-900 dark:hover:text-slate-100 rounded border border-slate-300/60 dark:border-slate-700/60 hover:bg-white/60 dark:hover:bg-slate-800/60"
                         >
                           {copiedId === item.id ? (
                             <>

@@ -837,13 +837,13 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
       {/* Header */}
       <div className="no-print flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
             Pengelolaan Nilai &amp; Asesmen (PPA 2025)
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
             Semester {config?.semester || academicSettings.activeSemester} · TA{' '}
             {config?.academicYear || academicSettings.academicYear} · Pendekatan KKTP:{' '}
-            <strong className="text-slate-800 dark:text-slate-200">{approachLabel}</strong> (Ambang {effectiveKkm}).
+            <strong className="text-navy-800 dark:text-slate-200">{approachLabel}</strong> (Ambang {effectiveKkm}).
           </p>
         </div>
 
@@ -852,7 +852,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
             aria-label="Pilih Kelas"
             value={selectedClassId}
             onChange={(e) => setSelectedClassId(e.target.value)}
-            className="px-3 py-2 text-sm glass-input border text-slate-900 dark:text-slate-100 rounded-lg font-medium"
+            className="px-3 py-2 text-sm glass-input border text-navy-900 dark:text-slate-100 rounded-lg font-medium"
           >
             {classes.map((c) => (
               <option key={c.id} value={c.id}>
@@ -864,7 +864,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
           <button
             type="button"
             onClick={() => setShowConfig((p) => !p)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium glass-input border text-slate-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium glass-input border text-navy-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg whitespace-nowrap"
           >
             <Sliders className="w-3.5 h-3.5" />
             <span>Bobot Sumatif &amp; KKTP</span>
@@ -893,7 +893,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
         <form onSubmit={handleSaveConfig} className="no-print glass-panel rounded-xl p-6 space-y-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+              <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
                 Pengaturan Bobot Sumatif &amp; Pendekatan KKTP — {activeClassName}
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -913,20 +913,20 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pb-4 border-b border-slate-300/45 dark:border-slate-700/45">
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                 Semester Kelas
               </label>
               <select
                 value={configSemester}
                 onChange={(e) => setConfigSemester(e.target.value as SemesterType)}
-                className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 glass-input text-slate-900 dark:text-slate-100 rounded-lg"
+                className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 glass-input text-navy-900 dark:text-slate-100 rounded-lg"
               >
                 <option value="Ganjil">Semester Ganjil</option>
                 <option value="Genap">Semester Genap</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                 Tahun Ajaran
               </label>
               <input
@@ -936,11 +936,11 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                 required
                 value={configAcademicYear}
                 onChange={(e) => setConfigAcademicYear(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 glass-input text-slate-900 dark:text-slate-100 rounded-lg tabular-nums"
+                className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 glass-input text-navy-900 dark:text-slate-100 rounded-lg tabular-nums"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                 Bobot Sumatif LM (%)
               </label>
               <input
@@ -949,11 +949,11 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                 max={100}
                 value={weights.pts}
                 onChange={(e) => setWeights((prev) => ({ ...prev, pts: Number(e.target.value) }))}
-                className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 glass-input text-slate-900 dark:text-slate-100 rounded-lg tabular-nums"
+                className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 glass-input text-navy-900 dark:text-slate-100 rounded-lg tabular-nums"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                 Bobot Sumatif AS (%)
               </label>
               <input
@@ -962,7 +962,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                 max={100}
                 value={weights.pas}
                 onChange={(e) => setWeights((prev) => ({ ...prev, pas: Number(e.target.value) }))}
-                className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 glass-input text-slate-900 dark:text-slate-100 rounded-lg tabular-nums"
+                className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 glass-input text-navy-900 dark:text-slate-100 rounded-lg tabular-nums"
               />
             </div>
           </div>
@@ -973,7 +973,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
 
           {/* Pilih Pendekatan KKTP */}
           <div className="space-y-2.5">
-            <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200">
+            <label className="block text-xs font-semibold text-navy-800 dark:text-slate-200">
               Pendekatan Pengukuran KKTP (Resmi PPA Edisi Revisi 2025)
             </label>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -991,7 +991,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                         : 'glass-subtle border-slate-300/55 dark:border-slate-700/55 hover:bg-white/60 dark:hover:bg-slate-800/45'
                     }`}
                   >
-                    <p className="text-xs font-bold text-slate-900 dark:text-slate-100">
+                    <p className="text-xs font-bold text-navy-900 dark:text-slate-100">
                       {info.label}
                     </p>
                     <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
@@ -1006,7 +1006,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
           {/* Preset & Rentang Batas Nilai */}
           <div className="space-y-3 pt-1">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+              <label className="text-xs font-semibold text-navy-800 dark:text-slate-200">
                 {kktpApproach === 'deskripsi'
                   ? 'Batas Ketuntasan & Daftar Kriteria TP'
                   : 'Rentang Batas Nilai KKTP Sekolah (0–100)'}
@@ -1025,14 +1025,14 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                 <button
                   type="button"
                   onClick={() => setIntervalRanges({ tier1Max: 40, tier2Max: 60, tier3Max: 80 })}
-                  className="px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-300 glass-input border rounded-md whitespace-nowrap"
+                  className="px-2.5 py-1 text-[11px] font-medium text-navy-700 dark:text-slate-300 glass-input border rounded-md whitespace-nowrap"
                 >
                   Ambang 61
                 </button>
                 <button
                   type="button"
                   onClick={() => setIntervalRanges({ tier1Max: 40, tier2Max: 74, tier3Max: 85 })}
-                  className="px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-300 glass-input border rounded-md whitespace-nowrap"
+                  className="px-2.5 py-1 text-[11px] font-medium text-navy-700 dark:text-slate-300 glass-input border rounded-md whitespace-nowrap"
                 >
                   Ambang 75
                 </button>
@@ -1108,7 +1108,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
 
             {kktpApproach === 'deskripsi' && (
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                   Daftar Kriteria Tujuan Pembelajaran (opsional, 1 kriteria per baris, maks. 10)
                 </label>
                 <textarea
@@ -1126,7 +1126,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
             <button
               type="button"
               onClick={() => setShowConfig(false)}
-              className="px-4 py-2 text-xs font-medium border border-slate-300/55 dark:border-slate-700/55 text-slate-700 dark:text-slate-200 rounded-lg hover:bg-white/60 dark:hover:bg-slate-800/50"
+              className="px-4 py-2 text-xs font-medium border border-slate-300/55 dark:border-slate-700/55 text-navy-700 dark:text-slate-200 rounded-lg hover:bg-white/60 dark:hover:bg-slate-800/50"
             >
               Tutup
             </button>
@@ -1145,13 +1145,13 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
       {showNewAssess && (
         <form onSubmit={handleCreateAssessment} className="no-print glass-panel rounded-xl p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
               Tambah Instrumen Asesmen Baru
             </h2>
             <button
               type="button"
               onClick={() => setShowNewAssess(false)}
-              className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+              className="p-1 text-slate-400 hover:text-navy-700 dark:hover:text-slate-200"
             >
               <X className="w-4 h-4" />
             </button>
@@ -1159,7 +1159,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div className="sm:col-span-2 lg:col-span-2">
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                 Judul Asesmen *
               </label>
               <input
@@ -1169,12 +1169,12 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                 placeholder="Contoh: Formatif 1 Turunan Fungsi Aljabar"
                 value={assessTitle}
                 onChange={(e) => setAssessTitle(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 glass-input text-slate-900 dark:text-slate-100 rounded-lg"
+                className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 glass-input text-navy-900 dark:text-slate-100 rounded-lg"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                 Tanggal Pelaksanaan *
               </label>
               <input
@@ -1182,18 +1182,18 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                 required
                 value={assessDate}
                 onChange={(e) => setAssessDate(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 glass-input text-slate-900 dark:text-slate-100 rounded-lg"
+                className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 glass-input text-navy-900 dark:text-slate-100 rounded-lg"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                 Jenis Asesmen (PPA 2025) *
               </label>
               <select
                 value={assessCategory}
                 onChange={(e) => handleAssessCategoryChange(e.target.value as GradeCategory)}
-                className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 rounded-lg glass-input text-slate-900 dark:text-slate-100"
+                className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 rounded-lg glass-input text-navy-900 dark:text-slate-100"
               >
                 {PPA_CATEGORY_ORDER.map((cat) => (
                   <option key={cat} value={cat}>
@@ -1202,7 +1202,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                 ))}
               </select>
               <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
-                <strong className="text-slate-700 dark:text-slate-300">
+                <strong className="text-navy-700 dark:text-slate-300">
                   {PPA_ASSESSMENT_SPEC_BY_CATEGORY[assessCategory].functionTag}:
                 </strong>{' '}
                 {PPA_ASSESSMENT_SPEC_BY_CATEGORY[assessCategory].hint}
@@ -1210,7 +1210,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                 Lingkup Materi
               </label>
               <input
@@ -1219,13 +1219,13 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                 placeholder="Contoh: Matriks Ordo 2×2 & Invers"
                 value={assessScope}
                 onChange={(e) => setAssessScope(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 glass-input text-slate-900 dark:text-slate-100 rounded-lg"
+                className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 glass-input text-navy-900 dark:text-slate-100 rounded-lg"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label className="block text-xs font-medium text-navy-700 dark:text-slate-300">
                   Teknik Asesmen
                 </label>
                 {customTechnique && (
@@ -1248,7 +1248,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                   placeholder="Tulis teknik asesmen..."
                   value={assessTechnique}
                   onChange={(e) => setAssessTechnique(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 glass-input text-slate-900 dark:text-slate-100 rounded-lg"
+                  className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 glass-input text-navy-900 dark:text-slate-100 rounded-lg"
                 />
               ) : (
                 <select
@@ -1262,7 +1262,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                       setAssessTechnique(e.target.value);
                     }
                   }}
-                  className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 rounded-lg glass-input text-slate-900 dark:text-slate-100"
+                  className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 rounded-lg glass-input text-navy-900 dark:text-slate-100"
                 >
                   {PPA_ASSESSMENT_SPEC_BY_CATEGORY[assessCategory].techniques.map((t) => (
                     <option key={t} value={t}>
@@ -1276,7 +1276,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
 
             <div className="sm:col-span-2 lg:col-span-2">
               <div className="flex items-center justify-between mb-1">
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label className="block text-xs font-medium text-navy-700 dark:text-slate-300">
                   Instrumen Asesmen
                 </label>
                 {customInstrument && (
@@ -1299,7 +1299,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                   placeholder="Tulis instrumen asesmen..."
                   value={assessInstrument}
                   onChange={(e) => setAssessInstrument(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 glass-input text-slate-900 dark:text-slate-100 rounded-lg"
+                  className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 glass-input text-navy-900 dark:text-slate-100 rounded-lg"
                 />
               ) : (
                 <select
@@ -1313,7 +1313,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                       setAssessInstrument(e.target.value);
                     }
                   }}
-                  className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 rounded-lg glass-input text-slate-900 dark:text-slate-100"
+                  className="w-full px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 rounded-lg glass-input text-navy-900 dark:text-slate-100"
                 >
                   {PPA_ASSESSMENT_SPEC_BY_CATEGORY[assessCategory].instruments.map((ins) => (
                     <option key={ins} value={ins}>
@@ -1329,7 +1329,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
               <button
                 type="button"
                 onClick={() => setShowNewAssess(false)}
-                className="px-4 py-2 text-xs font-medium border border-slate-300/55 dark:border-slate-700/55 text-slate-700 dark:text-slate-200 rounded-lg"
+                className="px-4 py-2 text-xs font-medium border border-slate-300/55 dark:border-slate-700/55 text-navy-700 dark:text-slate-200 rounded-lg"
               >
                 Batal
               </button>
@@ -1384,7 +1384,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
               <button
                 type="button"
                 onClick={handleExportInstrumentsListExcel}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium glass-input border text-slate-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium glass-input border text-navy-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5" />
                 <span>Excel Daftar Instrumen</span>
@@ -1397,7 +1397,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                   aria-label="Pilih Instrumen Asesmen"
                   value={selectedAssessmentId}
                   onChange={(e) => setSelectedAssessmentId(e.target.value)}
-                  className="px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 rounded-lg glass-input text-slate-900 dark:text-slate-100 font-medium max-w-full"
+                  className="px-3 py-2 text-sm border border-slate-300/55 dark:border-slate-700/55 rounded-lg glass-input text-navy-900 dark:text-slate-100 font-medium max-w-full"
                 >
                   {(filteredAssessments.length > 0 ? filteredAssessments : assessments).map((ass) => (
                     <option key={ass.id} value={ass.id}>
@@ -1411,7 +1411,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                       type="button"
                       onClick={() => openEditAssessment(activeAssessment)}
                       aria-label="Ubah instrumen asesmen"
-                      className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium border border-slate-300/55 dark:border-slate-700/55 text-slate-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg"
+                      className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium border border-slate-300/55 dark:border-slate-700/55 text-navy-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                       <span>Ubah Instrumen</span>
@@ -1451,25 +1451,25 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
               <div className="px-3.5 py-2.5 rounded-lg glass-subtle border border-slate-300/45 dark:border-slate-700/45 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[11px]">
                 <div>
                   <span className="text-slate-500 dark:text-slate-400">Jenis: </span>
-                  <span className="font-semibold text-slate-800 dark:text-slate-100">
+                  <span className="font-semibold text-navy-800 dark:text-slate-100">
                     {getStoredCategoryLabel(activeAssessment.category)}
                   </span>
                 </div>
                 <div>
                   <span className="text-slate-500 dark:text-slate-400">Lingkup Materi: </span>
-                  <span className="font-medium text-slate-800 dark:text-slate-100">
+                  <span className="font-medium text-navy-800 dark:text-slate-100">
                     {activeAssessment.materialScope || '—'}
                   </span>
                 </div>
                 <div>
                   <span className="text-slate-500 dark:text-slate-400">Teknik: </span>
-                  <span className="font-medium text-slate-800 dark:text-slate-100">
+                  <span className="font-medium text-navy-800 dark:text-slate-100">
                     {activeAssessment.technique || '—'}
                   </span>
                 </div>
                 <div>
                   <span className="text-slate-500 dark:text-slate-400">Instrumen: </span>
-                  <span className="font-medium text-slate-800 dark:text-slate-100">
+                  <span className="font-medium text-navy-800 dark:text-slate-100">
                     {activeAssessment.instrument || '—'}
                   </span>
                 </div>
@@ -1512,7 +1512,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                       <td className="py-2 px-3 tabular-nums text-xs text-slate-500 dark:text-slate-400">
                         {st.absenNumber}
                       </td>
-                      <td className="py-2 px-3 text-xs font-medium text-slate-800 dark:text-slate-200">
+                      <td className="py-2 px-3 text-xs font-medium text-navy-800 dark:text-slate-200">
                         {st.displayName}
                       </td>
 
@@ -1593,7 +1593,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                             }
                           }}
                           placeholder="0-100"
-                          className="w-24 px-2.5 py-1 text-xs text-right font-mono glass-input border border-slate-300/55 dark:border-slate-700/55 text-slate-900 dark:text-slate-100 rounded-md tabular-nums"
+                          className="w-24 px-2.5 py-1 text-xs text-right font-mono glass-input border border-slate-300/55 dark:border-slate-700/55 text-navy-900 dark:text-slate-100 rounded-md tabular-nums"
                         />
                       </td>
                       <td className="py-2 px-3 text-[11px] font-medium whitespace-nowrap">
@@ -1612,7 +1612,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                             setDraftNotes((p) => ({ ...p, [st.uid]: e.target.value }))
                           }
                           placeholder="Umpan balik / rencana tindak lanjut..."
-                          className="w-full px-2.5 py-1 text-xs glass-input border border-slate-300/55 dark:border-slate-700/55 text-slate-900 dark:text-slate-100 rounded-md"
+                          className="w-full px-2.5 py-1 text-xs glass-input border border-slate-300/55 dark:border-slate-700/55 text-navy-900 dark:text-slate-100 rounded-md"
                         />
                       </td>
                       <td className="py-2 px-3 text-right">
@@ -1655,7 +1655,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
             <button
               type="button"
               onClick={handleExportCSV}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-slate-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-navy-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg"
             >
               <Download className="w-3.5 h-3.5" />
               <span>CSV</span>
@@ -1663,7 +1663,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
             <button
               type="button"
               onClick={handleExportExcel}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-slate-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-navy-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg"
             >
               <FileSpreadsheet className="w-3.5 h-3.5" />
               <span>Excel Rekap</span>
@@ -1681,7 +1681,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
 
         <div className="glass-panel rounded-xl overflow-hidden">
           <div className="px-6 py-4 border-b border-slate-300/45 dark:border-slate-700/45 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+            <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
               Rekap Capaian Belajar (PPA 2025) — {activeClassName}
             </h2>
             <span className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -1724,7 +1724,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                       <td className="py-3 px-4 tabular-nums text-slate-500 dark:text-slate-400">
                         {st.absenNumber}
                       </td>
-                      <td className="py-3 px-4 font-medium text-slate-900 dark:text-slate-100">
+                      <td className="py-3 px-4 font-medium text-navy-900 dark:text-slate-100">
                         {st.displayName}
                       </td>
                       <td className="py-3 px-2.5 text-right tabular-nums text-slate-500 dark:text-slate-400">
@@ -1733,15 +1733,15 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                       <td className="py-3 px-2.5 text-right tabular-nums text-slate-500 dark:text-slate-400">
                         {norm.formatif || '—'}
                       </td>
-                      <td className="py-3 px-2.5 text-right tabular-nums text-slate-700 dark:text-slate-200">
+                      <td className="py-3 px-2.5 text-right tabular-nums text-navy-700 dark:text-slate-200">
                         {norm.pts}
                       </td>
-                      <td className="py-3 px-2.5 text-right tabular-nums text-slate-700 dark:text-slate-200">
+                      <td className="py-3 px-2.5 text-right tabular-nums text-navy-700 dark:text-slate-200">
                         {norm.pas}
                       </td>
                       <td
                         className={`py-3 px-3 text-right tabular-nums font-bold ${
-                          tier.isAchieved ? 'text-slate-900 dark:text-slate-100' : tier.textClass
+                          tier.isAchieved ? 'text-navy-900 dark:text-slate-100' : tier.textClass
                         }`}
                       >
                         {finalVal}
@@ -1797,13 +1797,13 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
             className="w-full max-w-lg glass-modal rounded-2xl p-6 space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+              <h3 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
                 Ubah Instrumen Asesmen
               </h3>
               <button
                 type="button"
                 onClick={() => setEditingAssess(null)}
-                className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                className="p-1 text-slate-400 hover:text-navy-700 dark:hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1811,7 +1811,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
 
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                   Judul Asesmen *
                 </label>
                 <input
@@ -1820,19 +1820,19 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                   maxLength={160}
                   value={editAssessTitle}
                   onChange={(e) => setEditAssessTitle(e.target.value)}
-                  className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                  className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                     Jenis Asesmen *
                   </label>
                   <select
                     value={editAssessCategory}
                     onChange={(e) => handleEditAssessCategoryChange(e.target.value as GradeCategory)}
-                    className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                    className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                   >
                     {PPA_CATEGORY_ORDER.map((cat) => (
                       <option key={cat} value={cat}>
@@ -1843,7 +1843,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                     Tanggal Pelaksanaan *
                   </label>
                   <input
@@ -1851,20 +1851,20 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                     required
                     value={editAssessDate}
                     onChange={(e) => setEditAssessDate(e.target.value)}
-                    className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                    className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                   />
                 </div>
               </div>
 
               <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-snug -mt-1">
-                <strong className="text-slate-700 dark:text-slate-300">
+                <strong className="text-navy-700 dark:text-slate-300">
                   {PPA_ASSESSMENT_SPEC_BY_CATEGORY[editAssessCategory].functionTag}:
                 </strong>{' '}
                 {PPA_ASSESSMENT_SPEC_BY_CATEGORY[editAssessCategory].hint}
               </p>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                   Lingkup Materi
                 </label>
                 <input
@@ -1872,14 +1872,14 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                   maxLength={FIELD_LIMITS.MATERIAL_SCOPE_MAX}
                   value={editAssessScope}
                   onChange={(e) => setEditAssessScope(e.target.value)}
-                  className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                  className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <label className="block text-xs font-medium text-navy-700 dark:text-slate-300">
                       Teknik Asesmen
                     </label>
                     {editCustomTechnique && (
@@ -1903,7 +1903,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                       maxLength={FIELD_LIMITS.TECHNIQUE_MAX}
                       value={editAssessTechnique}
                       onChange={(e) => setEditAssessTechnique(e.target.value)}
-                      className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                      className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                     />
                   ) : (
                     <select
@@ -1917,7 +1917,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                           setEditAssessTechnique(e.target.value);
                         }
                       }}
-                      className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                      className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                     >
                       {PPA_ASSESSMENT_SPEC_BY_CATEGORY[editAssessCategory].techniques.map((t) => (
                         <option key={t} value={t}>
@@ -1930,7 +1930,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                 </div>
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <label className="block text-xs font-medium text-navy-700 dark:text-slate-300">
                       Instrumen Asesmen
                     </label>
                     {editCustomInstrument && (
@@ -1954,7 +1954,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                       maxLength={FIELD_LIMITS.INSTRUMENT_MAX}
                       value={editAssessInstrument}
                       onChange={(e) => setEditAssessInstrument(e.target.value)}
-                      className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                      className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                     />
                   ) : (
                     <select
@@ -1968,7 +1968,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                           setEditAssessInstrument(e.target.value);
                         }
                       }}
-                      className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                      className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
                     >
                       {PPA_ASSESSMENT_SPEC_BY_CATEGORY[editAssessCategory].instruments.map((ins) => (
                         <option key={ins} value={ins}>
@@ -1986,7 +1986,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
               <button
                 type="button"
                 onClick={() => setEditingAssess(null)}
-                className="px-4 py-2 text-xs font-medium border border-slate-300/55 dark:border-slate-700/55 text-slate-700 dark:text-slate-200 rounded-lg"
+                className="px-4 py-2 text-xs font-medium border border-slate-300/55 dark:border-slate-700/55 text-navy-700 dark:text-slate-200 rounded-lg"
               >
                 Batal
               </button>
@@ -2014,20 +2014,20 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
             className="w-full max-w-md glass-modal rounded-2xl p-6 space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+              <h3 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
                 Umpan Balik — {editingFeedbackFor.studentName}
               </h3>
               <button
                 type="button"
                 onClick={() => setEditingFeedbackFor(null)}
-                className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                className="p-1 text-slate-400 hover:text-navy-700 dark:hover:text-slate-200"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1">
                 Umpan Balik / Rencana Tindak Lanjut Guru (maks. 500 karakter)
               </label>
               <textarea
@@ -2038,7 +2038,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                   setEditingFeedbackFor((prev) => (prev ? { ...prev, text: e.target.value } : null))
                 }
                 placeholder="Contoh: Sudah menguasai operasi matriks dasar; perlu pendampingan tambahan pada soal kontekstual invers matriks."
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
+                className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg"
               />
             </div>
 
@@ -2046,7 +2046,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
               <button
                 type="button"
                 onClick={() => setEditingFeedbackFor(null)}
-                className="px-4 py-2 text-xs font-medium border border-slate-300/55 dark:border-slate-700/55 text-slate-700 dark:text-slate-200 rounded-lg"
+                className="px-4 py-2 text-xs font-medium border border-slate-300/55 dark:border-slate-700/55 text-navy-700 dark:text-slate-200 rounded-lg"
               >
                 Batal
               </button>

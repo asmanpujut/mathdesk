@@ -190,7 +190,7 @@ export function AdminSettingsPage({
     return (
       <div className="space-y-6">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
             Semester Aktif
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -205,7 +205,7 @@ export function AdminSettingsPage({
                 <CalendarRange className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+                <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
                   Pengaturan Semester Aktif
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -213,7 +213,7 @@ export function AdminSettingsPage({
                 </p>
               </div>
             </div>
-            <p className="text-xs font-medium text-slate-700 dark:text-slate-300 tabular-nums shrink-0">
+            <p className="text-xs font-medium text-navy-700 dark:text-slate-300 tabular-nums shrink-0">
               Aktif saat ini: Semester {academicSettings.activeSemester} · TA {academicSettings.academicYear}
             </p>
           </div>
@@ -233,7 +233,7 @@ export function AdminSettingsPage({
 
           <form onSubmit={handleSaveAcademicSettings} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
             <div className="md:col-span-4">
-              <span className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              <span className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1.5">
                 Semester Aktif
               </span>
               <div className="grid grid-cols-2 p-1 glass-track rounded-lg">
@@ -245,7 +245,7 @@ export function AdminSettingsPage({
                     className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                       semesterDraft === sem
                         ? 'glass-tab-active'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-navy-900 dark:hover:text-slate-100'
                     }`}
                   >
                     Semester {sem}
@@ -257,7 +257,7 @@ export function AdminSettingsPage({
             <div className="md:col-span-3">
               <label
                 htmlFor="active-academic-year"
-                className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+                className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1.5"
               >
                 Tahun Ajaran
               </label>
@@ -270,7 +270,7 @@ export function AdminSettingsPage({
                 placeholder="2026/2027"
                 value={academicYearDraft}
                 onChange={(e) => setAcademicYearDraft(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+                className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400/70"
               />
             </div>
 
@@ -304,7 +304,7 @@ export function AdminSettingsPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+        <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
           Identitas Aplikasi
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -319,7 +319,7 @@ export function AdminSettingsPage({
               <Palette className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+              <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
                 Nama &amp; Logo Aplikasi
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -335,7 +335,7 @@ export function AdminSettingsPage({
               size="sm"
             />
             <div className="min-w-0">
-              <span className="block text-xs font-bold font-display text-slate-900 dark:text-slate-100 truncate max-w-[160px]">
+              <span className="block text-xs font-bold font-display text-navy-900 dark:text-slate-100 truncate max-w-[160px]">
                 {appNameDraft.trim() || 'MathDesk'}
               </span>
               <span className="block text-[11px] text-slate-500 dark:text-slate-400">
@@ -362,7 +362,7 @@ export function AdminSettingsPage({
           <div className="md:col-span-4">
             <label
               htmlFor="app-identity-name"
-              className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+              className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1.5"
             >
               Nama Aplikasi
             </label>
@@ -375,14 +375,14 @@ export function AdminSettingsPage({
               placeholder="Contoh: MathDesk"
               value={appNameDraft}
               onChange={(e) => setAppNameDraft(e.target.value)}
-              className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+              className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
             />
           </div>
 
           <div className="md:col-span-5">
             <label
               htmlFor="app-identity-logo-url"
-              className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+              className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1.5"
             >
               Link Logo (URL Gambar)
             </label>
@@ -393,7 +393,7 @@ export function AdminSettingsPage({
               placeholder="https://contoh.com/logo.png (kosongkan untuk logo default)"
               value={logoUrlDraft}
               onChange={(e) => setLogoUrlDraft(e.target.value)}
-              className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+              className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
             />
           </div>
 
@@ -402,7 +402,7 @@ export function AdminSettingsPage({
               type="button"
               onClick={handleResetIdentityDraft}
               title="Kembalikan ke default MathDesk"
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium glass-input border text-slate-700 dark:text-slate-200 hover:bg-white/75 dark:hover:bg-slate-800/60 rounded-lg transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium glass-input border text-navy-700 dark:text-slate-200 hover:bg-white/75 dark:hover:bg-slate-800/60 rounded-lg transition-colors whitespace-nowrap"
             >
               <RotateCcw className="w-3.5 h-3.5 shrink-0" />
               <span>Default</span>

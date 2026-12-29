@@ -126,7 +126,7 @@ export function HomeroomAssessmentsPage({ classes }: HomeroomAssessmentsPageProp
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
             Asesmen Siswa — {className}
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -147,7 +147,7 @@ export function HomeroomAssessmentsPage({ classes }: HomeroomAssessmentsPageProp
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 statusFilter === tab.id
                   ? 'glass-tab-active'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-navy-900 dark:hover:text-slate-100'
               }`}
             >
               {tab.label}
@@ -160,7 +160,7 @@ export function HomeroomAssessmentsPage({ classes }: HomeroomAssessmentsPageProp
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="glass-panel rounded-xl p-4 space-y-1">
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Total Asesmen</p>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {loading ? '—' : stats.total}
           </p>
         </div>
@@ -226,7 +226,7 @@ export function HomeroomAssessmentsPage({ classes }: HomeroomAssessmentsPageProp
                     </span>
                   </div>
 
-                  <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+                  <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
                     {item.title}
                   </h2>
 
@@ -250,7 +250,7 @@ export function HomeroomAssessmentsPage({ classes }: HomeroomAssessmentsPageProp
                       <span className="text-slate-600 dark:text-slate-400 tabular-nums">
                         {completed} selesai · {opened} dibuka · {Math.max(0, students.length - completed - opened)} belum
                       </span>
-                      <span className="font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+                      <span className="font-semibold text-navy-900 dark:text-slate-100 tabular-nums">
                         {pct}%
                       </span>
                     </div>
@@ -275,7 +275,7 @@ export function HomeroomAssessmentsPage({ classes }: HomeroomAssessmentsPageProp
                     <button
                       type="button"
                       onClick={() => setDetailTarget(item)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-slate-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-navy-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>Detail Progres</span>
@@ -298,7 +298,7 @@ export function HomeroomAssessmentsPage({ classes }: HomeroomAssessmentsPageProp
           <div className="w-full max-w-lg glass-modal rounded-2xl p-6 space-y-4 max-h-[85vh] flex flex-col">
             <div className="flex items-start justify-between gap-3 border-b border-slate-300/45 dark:border-slate-700/45 pb-3">
               <div className="min-w-0">
-                <h3 className="font-display text-base font-bold text-slate-900 dark:text-slate-100 truncate">
+                <h3 className="font-display text-base font-bold text-navy-900 dark:text-slate-100 truncate">
                   Progres Kelas {className}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
@@ -309,7 +309,7 @@ export function HomeroomAssessmentsPage({ classes }: HomeroomAssessmentsPageProp
                 type="button"
                 onClick={() => setDetailTarget(null)}
                 aria-label="Tutup modal"
-                className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                className="p-1 text-slate-400 hover:text-navy-700 dark:hover:text-slate-200"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -328,7 +328,7 @@ export function HomeroomAssessmentsPage({ classes }: HomeroomAssessmentsPageProp
                   return (
                     <div key={st.uid} className="py-2.5 flex items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                        <p className="text-sm font-medium text-navy-900 dark:text-slate-100 truncate">
                           {st.absenNumber}. {st.displayName}
                         </p>
                         {prog && (

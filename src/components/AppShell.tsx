@@ -283,7 +283,7 @@ export function AppShell({
                     } rounded-xl text-sm font-medium transition-all text-left ${
                       active
                         ? 'glass-tab-active text-amber-700 dark:text-amber-300'
-                        : 'text-zinc-700 dark:text-zinc-300 border border-transparent hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200/50 dark:hover:bg-white/[0.06]'
+                        : 'text-navy-700 dark:text-zinc-300 border border-transparent hover:text-navy-950 dark:hover:text-white hover:bg-zinc-200/50 dark:hover:bg-white/[0.06]'
                     }`}
                   >
                     <Icon className="w-4 h-4 shrink-0" />
@@ -301,7 +301,7 @@ export function AppShell({
               type="button"
               onClick={() => toggleGroup(group.key)}
               aria-expanded={!isCollapsed}
-              className="w-full flex items-center justify-between gap-2 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
+              className="w-full flex items-center justify-between gap-2 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 hover:text-navy-800 dark:hover:text-slate-200 transition-colors"
             >
               <span className={hasActiveChild ? 'text-amber-700 dark:text-amber-400' : ''}>
                 {group.label}
@@ -329,7 +329,7 @@ export function AppShell({
                       } rounded-xl text-[13px] font-medium transition-all text-left ${
                         active
                           ? 'glass-tab-active text-amber-700 dark:text-amber-300'
-                          : 'text-zinc-700 dark:text-zinc-300 border border-transparent hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200/50 dark:hover:bg-white/[0.06]'
+                          : 'text-navy-700 dark:text-zinc-300 border border-transparent hover:text-navy-950 dark:hover:text-white hover:bg-zinc-200/50 dark:hover:bg-white/[0.06]'
                       }`}
                     >
                       <Icon className="w-4 h-4 shrink-0" />
@@ -346,7 +346,7 @@ export function AppShell({
   );
 
   return (
-    <div className="min-h-screen text-slate-900 dark:text-slate-100 flex flex-col lg:flex-row relative isolate">
+    <div className="min-h-screen text-navy-900 dark:text-slate-100 flex flex-col lg:flex-row relative isolate">
       {/* Subtle monochrome satin wave backdrop matching the login screen */}
       <div aria-hidden="true" className="no-print pointer-events-none fixed inset-0 -z-10 overflow-hidden">
         <svg
@@ -392,7 +392,7 @@ export function AppShell({
         <div className="px-6 py-5 border-b border-zinc-200/80 dark:border-white/[0.08] flex items-center gap-2.5">
           <AppLogo logoUrl={appIdentity.logoUrl} appName={appIdentity.appName} size="sm" />
           <div className="min-w-0">
-            <span className="block font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 truncate leading-tight">
+            <span className="block font-display text-lg font-bold tracking-tight text-navy-900 dark:text-slate-100 truncate leading-tight">
               {appIdentity.appName}
             </span>
             {academicSettings && (
@@ -430,7 +430,7 @@ export function AppShell({
                 }
                 onNavigate('dashboard');
               }}
-              className="w-full px-2.5 py-1.5 text-xs glass-input border rounded-lg text-zinc-700 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+              className="w-full px-2.5 py-1.5 text-xs glass-input border rounded-lg text-navy-700 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-amber-400/70"
             >
               <option value="admin">Mode Admin (Asli)</option>
               <option value="kepala_sekolah:">Pratinjau Kepala Sekolah</option>
@@ -457,7 +457,7 @@ export function AppShell({
               size="sm"
             />
             <div className="min-w-0">
-              <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+              <p className="text-sm font-medium text-navy-900 dark:text-slate-100 truncate">
                 {profile?.displayName}
               </p>
               <p className="text-xs text-slate-600 dark:text-slate-400 truncate">
@@ -468,7 +468,7 @@ export function AppShell({
           <button
             type="button"
             onClick={signOut}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 glass-input border hover:bg-white/80 dark:hover:bg-slate-800/80 rounded-lg transition-colors whitespace-nowrap"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-navy-700 dark:text-slate-200 glass-input border hover:bg-white/80 dark:hover:bg-slate-800/80 rounded-lg transition-colors whitespace-nowrap"
           >
             <LogOut className="w-3.5 h-3.5 shrink-0" />
             <span>Keluar</span>
@@ -485,16 +485,16 @@ export function AppShell({
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Buka menu navigasi"
-              className="lg:hidden p-2 -ml-2 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 rounded-xl hover:bg-white/40 dark:hover:bg-white/10 transition-colors"
+              className="lg:hidden p-2 -ml-2 text-navy-700 dark:text-slate-300 hover:text-navy-900 dark:hover:text-slate-100 rounded-xl hover:bg-white/40 dark:hover:bg-white/10 transition-colors"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 min-w-0">
-              <span className="lg:hidden font-display font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap truncate max-w-[140px]">
+              <span className="lg:hidden font-display font-bold text-navy-900 dark:text-slate-100 whitespace-nowrap truncate max-w-[140px]">
                 {appIdentity.appName}
               </span>
               <span className="lg:hidden text-slate-400/70 dark:text-slate-600" aria-hidden="true">/</span>
-              <span className="font-semibold text-slate-900 dark:text-slate-100 truncate">
+              <span className="font-semibold text-navy-900 dark:text-slate-100 truncate">
                 {activeNavLabel}
               </span>
               {academicSettings && (
@@ -508,7 +508,7 @@ export function AppShell({
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0 text-xs text-slate-700 dark:text-slate-300">
+          <div className="flex items-center gap-3 shrink-0 text-xs text-navy-700 dark:text-slate-300">
             <span className="hidden sm:inline whitespace-nowrap">
               {profile?.displayName ? `${profile.displayName} · ` : ''}
               {effectiveRole ? ROLE_LABELS[effectiveRole] : ''}
@@ -517,7 +517,7 @@ export function AppShell({
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-slate-700 dark:text-slate-200 rounded-xl transition-all whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-navy-700 dark:text-slate-200 rounded-xl transition-all whitespace-nowrap"
             >
               {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
               <span className="hidden sm:inline">{theme === 'dark' ? 'Terang' : 'Gelap'}</span>
@@ -579,7 +579,7 @@ export function AppShell({
               <div className="flex items-center gap-2.5 min-w-0">
                 <AppLogo logoUrl={appIdentity.logoUrl} appName={appIdentity.appName} size="sm" />
                 <div className="min-w-0">
-                  <span className="block font-display font-bold text-slate-900 dark:text-slate-100 leading-tight truncate">
+                  <span className="block font-display font-bold text-navy-900 dark:text-slate-100 leading-tight truncate">
                     {appIdentity.appName}
                   </span>
                   {academicSettings && (
@@ -593,7 +593,7 @@ export function AppShell({
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Tutup menu"
-                className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
+                className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-navy-900 dark:hover:text-slate-100"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -609,7 +609,7 @@ export function AppShell({
                   size="sm"
                 />
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
+                  <p className="text-sm font-medium text-navy-900 dark:text-slate-100 truncate">
                     {profile?.displayName}
                   </p>
                   <p className="text-xs text-slate-600 dark:text-slate-400 truncate">
@@ -620,7 +620,7 @@ export function AppShell({
               <button
                 type="button"
                 onClick={signOut}
-                className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 glass-input border rounded-xl"
+                className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-navy-700 dark:text-slate-200 glass-input border rounded-xl"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Keluar</span>
@@ -646,7 +646,7 @@ export function AppShell({
               className={`flex flex-col items-center justify-center gap-1 h-[54px] px-1 rounded-xl min-w-0 flex-1 basis-0 border transition-all ${
                 active
                   ? 'glass-tab-active text-amber-700 dark:text-amber-300'
-                  : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
+                  : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-navy-900 dark:hover:text-zinc-100'
               }`}
             >
               <Icon className="w-[18px] h-[18px] shrink-0" strokeWidth={active ? 2.2 : 1.85} />
@@ -663,7 +663,7 @@ export function AppShell({
             className={`flex flex-col items-center justify-center gap-1 h-[54px] px-1 rounded-xl min-w-0 flex-1 basis-0 border transition-all ${
               !mobileQuickItems.some((n) => n.id === activeRoute)
                 ? 'glass-tab-active text-amber-700 dark:text-amber-300'
-                : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
+                : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-navy-900 dark:hover:text-zinc-100'
             }`}
           >
             <Menu

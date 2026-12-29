@@ -81,7 +81,7 @@ export function PrincipalJournalsPage({
     <div className="space-y-6">
       <div className="no-print flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
             {headingPrefix} — {activeFilterLabel}
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -137,7 +137,7 @@ export function PrincipalJournalsPage({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari topik, ringkasan, atau metode..."
-            className="w-full pl-8 pr-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+            className="w-full pl-8 pr-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
           />
         </div>
 
@@ -145,7 +145,7 @@ export function PrincipalJournalsPage({
           aria-label="Filter kelas jurnal"
           value={classFilter}
           onChange={(e) => setClassFilter(e.target.value)}
-          className="px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+          className="px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
         >
           <option value="all">Semua Kelas ({journals.length})</option>
           {classes.map((cls) => (
@@ -168,7 +168,7 @@ export function PrincipalJournalsPage({
         <>
           {/* Print-only heading */}
           <div className="hidden print:block pb-2 border-b border-slate-300">
-            <h2 className="font-display text-lg font-bold text-slate-900">
+            <h2 className="font-display text-lg font-bold text-navy-900 print:text-black">
               Laporan Jurnal Kelas — {activeFilterLabel}
             </h2>
             <p className="text-xs text-slate-600">Total {filtered.length} jurnal ditampilkan</p>
@@ -197,7 +197,7 @@ export function PrincipalJournalsPage({
                     <span className="font-semibold px-2 py-0.5 rounded bg-amber-500/12 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300">
                       {j.className}
                     </span>
-                    <span className="tabular-nums font-medium text-slate-700 dark:text-slate-200">
+                    <span className="tabular-nums font-medium text-navy-700 dark:text-slate-200">
                       {j.date}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -205,17 +205,17 @@ export function PrincipalJournalsPage({
                     <span aria-hidden="true">·</span>
                     <span>{j.learningMethod}</span>
                   </div>
-                  <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100">
+                  <h2 className="font-display text-lg font-semibold text-navy-900 dark:text-slate-100">
                     <MathText content={j.topic} />
                   </h2>
                   {j.materialSummary && (
-                    <div className="text-sm text-slate-700 dark:text-slate-300">
+                    <div className="text-sm text-navy-700 dark:text-slate-300">
                       <MathText content={j.materialSummary} />
                     </div>
                   )}
                   {j.classNotes && (
                     <div className="p-3 glass-subtle border border-slate-300/45 dark:border-slate-700/45 rounded-lg text-xs text-slate-600 dark:text-slate-300">
-                      <span className="font-semibold text-slate-700 dark:text-slate-200">
+                      <span className="font-semibold text-navy-700 dark:text-slate-200">
                         Catatan Kelas:{' '}
                       </span>
                       {j.classNotes}

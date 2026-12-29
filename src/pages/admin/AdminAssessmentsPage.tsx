@@ -326,7 +326,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
             Kelola Asesmen Siswa
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -348,7 +348,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="glass-panel rounded-xl p-5 space-y-1">
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Total Asesmen</p>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {assessments.length}
           </p>
         </div>
@@ -356,7 +356,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
           <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
             Aktif (Tampil di Siswa)
           </p>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {activeCount}
           </p>
         </div>
@@ -364,7 +364,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
             Nonaktif (Disembunyikan)
           </p>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {inactiveCount}
           </p>
         </div>
@@ -372,7 +372,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
           <p className="text-xs font-medium text-amber-700 dark:text-amber-400">
             Total Ditandai Selesai
           </p>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {totalCompletions}
           </p>
         </div>
@@ -394,7 +394,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari judul asesmen..."
-            className="w-full pl-8 pr-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+            className="w-full pl-8 pr-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
           />
         </div>
 
@@ -402,7 +402,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
           aria-label="Filter kelas asesmen"
           value={classFilter}
           onChange={(e) => setClassFilter(e.target.value)}
-          className="px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+          className="px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
         >
           <option value="all">Semua Kelas</option>
           {classes.map((c) => (
@@ -427,7 +427,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
               className={`px-3 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 statusFilter === val
                   ? 'glass-tab-active'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-navy-900 dark:hover:text-slate-100'
               }`}
             >
               {label}
@@ -447,7 +447,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
         ) : filtered.length === 0 ? (
           <div className="p-12 text-center space-y-2">
             <ClipboardCheck className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto" />
-            <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+            <p className="text-sm font-medium text-navy-700 dark:text-slate-300">
               {assessments.length === 0
                 ? 'Belum ada asesmen dibuat.'
                 : 'Tidak ada asesmen yang cocok dengan filter.'}
@@ -490,7 +490,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                     <tr key={item.id} className="hover:bg-white/45 dark:hover:bg-slate-800/35 align-top">
                       <td className="py-3.5 px-4 space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-semibold text-slate-900 dark:text-slate-100">
+                          <span className="font-semibold text-navy-900 dark:text-slate-100">
                             {item.title}
                           </span>
                           <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-amber-500/12 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300">
@@ -510,7 +510,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                       </td>
 
                       <td className="py-3.5 px-4">
-                        <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <p className="text-xs text-navy-700 dark:text-slate-300 leading-relaxed">
                           {classNames.join(', ')}
                         </p>
                       </td>
@@ -532,7 +532,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                             onClick={() => handleCopyUrl(item)}
                             title="Salin link asesmen"
                             aria-label="Salin link asesmen"
-                            className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded"
+                            className="p-1 text-slate-400 hover:text-navy-700 dark:hover:text-slate-200 rounded"
                           >
                             {copiedId === item.id ? (
                               <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -544,7 +544,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                       </td>
 
                       <td className="py-3.5 px-4 space-y-1">
-                        <p className="text-xs font-medium text-slate-800 dark:text-slate-200 tabular-nums">
+                        <p className="text-xs font-medium text-navy-800 dark:text-slate-200 tabular-nums">
                           {completedCount} selesai · {openedCount} dibuka
                         </p>
                         {targetStudentTotal > 0 && (
@@ -636,14 +636,14 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
             className="w-full max-w-lg glass-modal rounded-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between border-b border-slate-300/45 dark:border-slate-700/45 pb-3">
-              <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
+              <h2 className="font-display text-lg font-bold text-navy-900 print:text-black dark:text-slate-100">
                 {editing ? 'Edit Asesmen' : 'Tambah Asesmen Baru'}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="Tutup modal"
-                className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                className="p-1 text-slate-400 hover:text-navy-700 dark:hover:text-slate-200"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -658,7 +658,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
             <div>
               <label
                 htmlFor="ass-title"
-                className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1"
+                className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1"
               >
                 Judul Asesmen
               </label>
@@ -670,7 +670,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                 placeholder="Contoh: UH 1 — Fungsi Kuadrat & Grafik"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+                className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
               />
             </div>
 
@@ -678,7 +678,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
               <div>
                 <label
                   htmlFor="ass-category"
-                  className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1"
+                  className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1"
                 >
                   Kategori
                 </label>
@@ -686,7 +686,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                   id="ass-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value as AssessmentCategory)}
-                  className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+                  className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
                 >
                   {CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -698,7 +698,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
               <div>
                 <label
                   htmlFor="ass-due"
-                  className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1"
+                  className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1"
                 >
                   Tenggat Waktu (Opsional)
                 </label>
@@ -707,7 +707,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                   type="date"
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
-                  className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg tabular-nums"
+                  className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg tabular-nums"
                 />
               </div>
             </div>
@@ -715,7 +715,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
             <div>
               <label
                 htmlFor="ass-url"
-                className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1"
+                className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1"
               >
                 Link Asesmen (URL)
               </label>
@@ -727,13 +727,13 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                 placeholder="https://forms.gle/... atau https://quizizz.com/..."
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+                className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                <span className="text-xs font-medium text-navy-700 dark:text-slate-300">
                   Kelas Tujuan
                 </span>
                 {classes.length > 0 && (
@@ -765,7 +765,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                     return (
                       <label
                         key={cls.id}
-                        className="inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200 cursor-pointer"
+                        className="inline-flex items-center gap-2 text-xs text-navy-700 dark:text-slate-200 cursor-pointer"
                       >
                         <input
                           type="checkbox"
@@ -784,7 +784,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
             <div>
               <label
                 htmlFor="ass-desc"
-                className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1"
+                className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1"
               >
                 Petunjuk / Deskripsi (Opsional)
               </label>
@@ -795,13 +795,13 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                 placeholder="Contoh: Kerjakan mandiri dalam waktu 45 menit, lalu klik Tandai Selesai."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+                className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
               />
             </div>
 
             <label className="flex items-center justify-between gap-3 p-3 glass-subtle border rounded-lg cursor-pointer">
               <div>
-                <p className="text-xs font-medium text-slate-900 dark:text-slate-100">
+                <p className="text-xs font-medium text-navy-900 dark:text-slate-100">
                   Aktifkan Asesmen
                 </p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -821,7 +821,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                 type="button"
                 disabled={saving}
                 onClick={() => setModalOpen(false)}
-                className="px-4 py-2 text-xs font-medium glass-input border text-slate-700 dark:text-slate-200 rounded-lg"
+                className="px-4 py-2 text-xs font-medium glass-input border text-navy-700 dark:text-slate-200 rounded-lg"
               >
                 Batal
               </button>
@@ -847,7 +847,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
           <div className="w-full max-w-2xl glass-modal rounded-2xl p-6 space-y-4 max-h-[85vh] flex flex-col">
             <div className="flex items-start justify-between gap-3 border-b border-slate-300/45 dark:border-slate-700/45 pb-3">
               <div>
-                <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
+                <h2 className="font-display text-lg font-bold text-navy-900 print:text-black dark:text-slate-100">
                   Progres Siswa
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -858,7 +858,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                 type="button"
                 onClick={() => setProgressModalItem(null)}
                 aria-label="Tutup progres"
-                className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                className="p-1 text-slate-400 hover:text-navy-700 dark:hover:text-slate-200"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -882,7 +882,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                   <tbody className="divide-y divide-slate-300/45 dark:divide-slate-700/45">
                     {modalProgressList.map((p) => (
                       <tr key={p.studentUid}>
-                        <td className="py-2.5 px-3 font-medium text-slate-900 dark:text-slate-100">
+                        <td className="py-2.5 px-3 font-medium text-navy-900 dark:text-slate-100">
                           {p.studentName}
                         </td>
                         <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300">

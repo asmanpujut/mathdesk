@@ -315,7 +315,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
             Berkas Administrasi Guru
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -362,12 +362,12 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                 >
                   <Icon className="w-4 h-4" />
                 </div>
-                <span className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                <span className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
                   {countsByCategory[cat.id]}
                 </span>
               </div>
               <div>
-                <p className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <p className="font-display text-sm font-semibold text-navy-900 dark:text-slate-100">
                   {cat.label}
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -395,7 +395,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari judul atau keterangan berkas..."
-            className="w-full pl-8 pr-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+            className="w-full pl-8 pr-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
           />
         </div>
 
@@ -403,7 +403,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
           aria-label="Filter kategori berkas"
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value as 'all' | AdminDocumentCategory)}
-          className="px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+          className="px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
         >
           <option value="all">Semua Kategori ({docs.length})</option>
           {CATEGORIES.map((c) => (
@@ -417,7 +417,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
           aria-label="Filter tingkat kelas"
           value={gradeFilter}
           onChange={(e) => setGradeFilter(e.target.value as 'all' | AdminDocumentGrade)}
-          className="px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+          className="px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
         >
           <option value="all">Semua Tingkat</option>
           {GRADE_OPTIONS.map((g) => (
@@ -431,7 +431,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
           aria-label="Filter semester berkas"
           value={semesterFilter}
           onChange={(e) => setSemesterFilter(e.target.value as 'all' | AdminDocumentSemester)}
-          className="px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+          className="px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
         >
           <option value="all">Semua Semester</option>
           {SEMESTER_OPTIONS.map((s) => (
@@ -456,7 +456,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
         ) : filtered.length === 0 ? (
           <div className="p-12 text-center space-y-2">
             <FolderOpen className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto" />
-            <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+            <p className="text-sm font-medium text-navy-700 dark:text-slate-300">
               {docs.length === 0
                 ? 'Belum ada berkas administrasi yang disimpan.'
                 : 'Tidak ada berkas yang sesuai dengan filter.'}
@@ -488,7 +488,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                     className="hover:bg-white/45 dark:hover:bg-slate-800/35 align-top"
                   >
                     <td className="py-3.5 px-4 space-y-1">
-                      <p className="font-semibold text-slate-900 dark:text-slate-100">
+                      <p className="font-semibold text-navy-900 dark:text-slate-100">
                         {item.title}
                       </p>
                       {item.description && (
@@ -505,7 +505,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                     </td>
 
                     <td className="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300 tabular-nums space-y-0.5">
-                      <p className="font-medium text-slate-800 dark:text-slate-200">
+                      <p className="font-medium text-navy-800 dark:text-slate-200">
                         {item.gradeLevel === 'Semua'
                           ? 'Semua Kelas'
                           : `Kelas ${item.gradeLevel}`}
@@ -535,7 +535,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                           onClick={() => handleCopyUrl(item)}
                           title="Salin link Google Drive"
                           aria-label="Salin link Google Drive"
-                          className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded"
+                          className="p-1 text-slate-400 hover:text-navy-700 dark:hover:text-slate-200 rounded"
                         >
                           {copiedId === item.id ? (
                             <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -588,14 +588,14 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
             className="w-full max-w-lg glass-modal rounded-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between border-b border-slate-300/45 dark:border-slate-700/45 pb-3">
-              <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
+              <h2 className="font-display text-lg font-bold text-navy-900 print:text-black dark:text-slate-100">
                 {editing ? 'Edit Berkas Administrasi' : 'Tambah Berkas Administrasi'}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="Tutup modal"
-                className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                className="p-1 text-slate-400 hover:text-navy-700 dark:hover:text-slate-200"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -610,7 +610,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
             <div>
               <label
                 htmlFor="doc-title"
-                className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1"
+                className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1"
               >
                 Judul Berkas
               </label>
@@ -622,14 +622,14 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                 placeholder="Contoh: Modul Ajar Fungsi Kuadrat Kelas X"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+                className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
               />
             </div>
 
             <div>
               <label
                 htmlFor="doc-category"
-                className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1"
+                className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1"
               >
                 Kategori Berkas
               </label>
@@ -637,7 +637,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                 id="doc-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as AdminDocumentCategory)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+                className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
               >
                 {CATEGORIES.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -650,7 +650,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
             <div>
               <label
                 htmlFor="doc-url"
-                className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1"
+                className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1"
               >
                 Link Google Drive
               </label>
@@ -662,7 +662,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                 placeholder="https://drive.google.com/file/d/... atau https://docs.google.com/..."
                 value={driveUrl}
                 onChange={(e) => setDriveUrl(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+                className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
               />
               {showDriveHint && (
                 <p className="text-[11px] text-amber-700 dark:text-amber-400 mt-1">
@@ -675,7 +675,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
               <div>
                 <label
                   htmlFor="doc-grade"
-                  className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1"
+                  className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1"
                 >
                   Tingkat / Kelas
                 </label>
@@ -683,7 +683,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                   id="doc-grade"
                   value={gradeLevel}
                   onChange={(e) => setGradeLevel(e.target.value as AdminDocumentGrade)}
-                  className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+                  className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
                 >
                   {GRADE_OPTIONS.map((g) => (
                     <option key={g} value={g}>
@@ -696,7 +696,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
               <div>
                 <label
                   htmlFor="doc-semester"
-                  className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1"
+                  className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1"
                 >
                   Semester
                 </label>
@@ -704,7 +704,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                   id="doc-semester"
                   value={semester}
                   onChange={(e) => setSemester(e.target.value as AdminDocumentSemester)}
-                  className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg"
+                  className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
                 >
                   {SEMESTER_OPTIONS.map((s) => (
                     <option key={s} value={s}>
@@ -717,7 +717,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
               <div>
                 <label
                   htmlFor="doc-year"
-                  className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1"
+                  className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1"
                 >
                   Tahun Ajaran
                 </label>
@@ -728,7 +728,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                   placeholder="2026/2027"
                   value={academicYear}
                   onChange={(e) => setAcademicYear(e.target.value)}
-                  className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg tabular-nums"
+                  className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg tabular-nums"
                 />
               </div>
             </div>
@@ -736,7 +736,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
             <div>
               <label
                 htmlFor="doc-desc"
-                className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1"
+                className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1"
               >
                 Keterangan / Catatan (Opsional)
               </label>
@@ -747,7 +747,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                 placeholder="Contoh: Kurikulum Merdeka edisi revisi, folder lengkap PDF & DOCX."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+                className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
               />
             </div>
 
@@ -756,7 +756,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                 type="button"
                 disabled={saving}
                 onClick={() => setModalOpen(false)}
-                className="px-4 py-2 text-xs font-medium glass-input border text-slate-700 dark:text-slate-200 rounded-lg"
+                className="px-4 py-2 text-xs font-medium glass-input border text-navy-700 dark:text-slate-200 rounded-lg"
               >
                 Batal
               </button>

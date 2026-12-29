@@ -5,6 +5,10 @@
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-navy-950: #0a1d44;
+  --color-navy-900: #102a5c;
+  --color-navy-800: #1e3a6e;
+  --color-navy-700: #2d4a7c;
 }
 
 @layer base {
@@ -12,7 +16,7 @@
   body {
     font-family: var(--font-sans);
     background-color: #f3f4f6;
-    color: #111315;
+    color: #102a5c;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     min-height: 100%;
@@ -249,12 +253,16 @@
   /* Signature warm golden amber primary button matching the reference "Masuk" CTA */
   .btn-gold {
     background: linear-gradient(135deg, #fde047 0%, #fbbf24 54%, #f59e0b 100%);
-    color: #111315;
+    color: #0a1d44;
     border: 1px solid rgba(217, 119, 6, 0.28);
     box-shadow:
       0 8px 22px -10px rgba(245, 158, 11, 0.55),
       0 1px 0 rgba(255, 255, 255, 0.45) inset;
     transition: filter 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  html.dark .btn-gold {
+    color: #111315;
   }
 
   .btn-gold:hover {
@@ -323,7 +331,7 @@
 /* Native select option readability across browsers & themes */
 select option {
   background-color: #ffffff;
-  color: #111315;
+  color: #102a5c;
 }
 html.dark select option {
   background-color: #1a1d21;

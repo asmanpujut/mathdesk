@@ -205,7 +205,7 @@ export function StudentAssessmentsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+        <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
           Daftar Asesmen Aktif
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -217,7 +217,7 @@ export function StudentAssessmentsPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="glass-panel rounded-xl p-5 space-y-1">
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Total Aktif</p>
-          <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+          <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
             {stats.total}
           </p>
         </div>
@@ -244,10 +244,10 @@ export function StudentAssessmentsPage() {
       {/* Completion Progress Bar */}
       <div className="glass-panel rounded-xl p-5 space-y-2.5">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-medium text-slate-700 dark:text-slate-300">
+          <span className="font-medium text-navy-700 dark:text-slate-300">
             Progres Penyelesaian Asesmen
           </span>
-          <span className="font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+          <span className="font-semibold text-navy-900 dark:text-slate-100 tabular-nums">
             {stats.pct}% ({stats.completed} / {stats.total})
           </span>
         </div>
@@ -276,7 +276,7 @@ export function StudentAssessmentsPage() {
             className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap tabular-nums ${
               filter === val
                 ? 'glass-tab-active'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                : 'text-slate-600 dark:text-slate-400 hover:text-navy-900 dark:hover:text-slate-100'
             }`}
           >
             {label}
@@ -336,7 +336,7 @@ export function StudentAssessmentsPage() {
                     )}
                   </div>
 
-                  <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+                  <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
                     {item.title}
                   </h2>
 
@@ -367,7 +367,7 @@ export function StudentAssessmentsPage() {
                     onClick={() => toggleCompleted(item)}
                     className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap disabled:opacity-60 ${
                       isCompleted
-                        ? 'glass-input border text-slate-700 dark:text-slate-200 hover:bg-white/75 dark:hover:bg-slate-800/60'
+                        ? 'glass-input border text-navy-700 dark:text-slate-200 hover:bg-white/75 dark:hover:bg-slate-800/60'
                         : 'bg-emerald-700 hover:bg-emerald-800 text-white'
                     }`}
                   >

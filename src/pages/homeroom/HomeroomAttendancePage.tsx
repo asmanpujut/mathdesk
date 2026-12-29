@@ -90,7 +90,7 @@ export function HomeroomAttendancePage({
   return (
     <div className="space-y-6">
       <div className="no-print">
-        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">
+        <h1 className="font-display text-2xl font-bold text-navy-900 dark:text-slate-100">
           Rekap Absensi — {className}
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
