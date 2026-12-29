@@ -155,7 +155,7 @@ export function AdminProfilePage({
                 {profile?.displayName || 'Guru Matematika'}
               </h2>
               <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                <span className="inline-flex items-center gap-1 text-blue-700 dark:text-blue-400 font-medium">
+                <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-400 font-medium">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>Guru Matematika (Admin)</span>
                 </span>
@@ -196,7 +196,7 @@ export function AdminProfilePage({
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
                 placeholder="Contoh: Adi Stiawan, S.Si"
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
               />
             </div>
 
@@ -214,7 +214,7 @@ export function AdminProfilePage({
                 value={identityNumber}
                 onChange={(e) => setIdentityNumber(e.target.value)}
                 placeholder="Contoh: 19900101 201501 1 001"
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400/70"
               />
             </div>
 
@@ -233,7 +233,7 @@ export function AdminProfilePage({
                   value={photoUrl}
                   onChange={(e) => setPhotoUrl(e.target.value)}
                   placeholder="https://contoh.com/foto-guru.jpg (kosongkan untuk foto Google)"
-                  className="flex-1 px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="flex-1 px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
                 />
                 {photoUrl.trim() && (
                   <button
@@ -269,7 +269,7 @@ export function AdminProfilePage({
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 text-sm font-medium bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-lg transition-colors disabled:opacity-60"
+              className="px-5 py-2 text-sm btn-gold font-semibold rounded-lg transition-colors disabled:opacity-60"
             >
               {saving ? 'Menyimpan...' : 'Simpan Profil'}
             </button>
@@ -280,7 +280,7 @@ export function AdminProfilePage({
         <div className="lg:col-span-5 space-y-6">
           <div className="glass-panel rounded-xl p-6 space-y-4">
             <div className="flex items-center gap-2">
-              <UserCheck className="w-4 h-4 text-blue-700 dark:text-blue-400" />
+              <UserCheck className="w-4 h-4 text-amber-700 dark:text-amber-400" />
               <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
                 Ringkasan Mengajar
               </h2>
@@ -292,7 +292,7 @@ export function AdminProfilePage({
                 onClick={() => onNavigate('master_classes')}
                 className="text-left p-3.5 glass-subtle border border-slate-300/45 dark:border-slate-700/45 rounded-lg hover:bg-white/60 dark:hover:bg-slate-800/50 transition-colors"
               >
-                <Users className="w-4 h-4 text-blue-700 dark:text-blue-400 mb-1.5" />
+                <Users className="w-4 h-4 text-amber-700 dark:text-amber-400 mb-1.5" />
                 <p className="text-xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
                   {classes.length}
                 </p>
@@ -341,7 +341,7 @@ export function AdminProfilePage({
 
           <div className="glass-panel rounded-xl p-6 space-y-3">
             <div className="flex items-center gap-2">
-              <Palette className="w-4 h-4 text-blue-700 dark:text-blue-400" />
+              <Palette className="w-4 h-4 text-amber-700 dark:text-amber-400" />
               <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Identitas &amp; Semester Aplikasi
               </h2>
@@ -357,7 +357,7 @@ export function AdminProfilePage({
               <button
                 type="button"
                 onClick={() => onNavigate('master_semester')}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline"
               >
                 <span>Semester Aktif</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -365,7 +365,7 @@ export function AdminProfilePage({
               <button
                 type="button"
                 onClick={() => onNavigate('master_identity')}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline"
               >
                 <span>Identitas Aplikasi</span>
                 <ArrowRight className="w-3.5 h-3.5" />

@@ -305,7 +305,7 @@ export function AdminJournalsPage({
                   setShowForm(true);
                 }
               }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium rounded-lg transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2 btn-gold font-semibold text-sm rounded-lg transition-colors whitespace-nowrap"
             >
               <Plus className="w-4 h-4" />
               <span>{showForm ? 'Tutup Form' : 'Tulis Jurnal'}</span>
@@ -531,7 +531,7 @@ export function AdminJournalsPage({
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg"
+              className="px-5 py-2 text-sm btn-gold font-semibold rounded-lg"
             >
               {saving ? 'Menyimpan...' : editingId ? 'Simpan Perubahan' : 'Simpan Jurnal'}
             </button>
@@ -567,7 +567,7 @@ export function AdminJournalsPage({
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    <span className="font-semibold text-blue-700 dark:text-blue-400">
+                    <span className="font-semibold text-amber-700 dark:text-amber-400">
                       {j.className}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -625,7 +625,7 @@ export function AdminJournalsPage({
                       href={att.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>{att.title}</span>

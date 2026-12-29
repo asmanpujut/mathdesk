@@ -727,7 +727,7 @@ export function BulkUserImportPanel({
             <button
               type="button"
               onClick={handleLoadExample}
-              className="text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
+              className="text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap"
             >
               Isi Contoh Format
             </button>
@@ -745,7 +745,7 @@ export function BulkUserImportPanel({
                 ? 'Contoh (Nama saja, atau Nama;Username;Password;NIS):\nAlya Putri Ramadhani;alya.xi1;siswa123;20261101\nBagas Pratama Wijaya;bagas.xi1;siswa123;20261102'
                 : 'Contoh (Nama;Username;Password;Nama Kelas;NIP):\nBudi Santoso, S.Pd.;wali.budi;wali1234;XI IPA 1;198504122010011002'
             }
-            className="w-full px-3.5 py-2.5 text-xs font-mono glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full px-3.5 py-2.5 text-xs font-mono glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -824,7 +824,7 @@ export function BulkUserImportPanel({
                 type="button"
                 disabled={processing || invalidCount > 0 || classes.length === 0}
                 onClick={handleExecuteImport}
-                className="px-4 py-2 text-xs font-medium bg-blue-700 hover:bg-blue-800 text-white rounded-lg transition-colors whitespace-nowrap disabled:opacity-50"
+                className="px-4 py-2 text-xs btn-gold font-semibold rounded-lg transition-colors whitespace-nowrap disabled:opacity-50"
               >
                 {processing && progress
                   ? `Menyimpan ${progress.current} / ${progress.total}...`

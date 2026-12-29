@@ -165,7 +165,7 @@ export function HomeroomDashboard({ classes, onNavigate }: HomeroomDashboardProp
           <button
             type="button"
             onClick={() => onNavigate('grades')}
-            className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline"
           >
             <span>Lihat Rekap Lengkap</span>
             <ArrowRight className="w-3.5 h-3.5" />

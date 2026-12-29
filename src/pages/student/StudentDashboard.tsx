@@ -214,7 +214,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
           <button
             type="button"
             onClick={() => onNavigate('assessments')}
-            className="text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+            className="text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline"
           >
             {assessmentStats.total > 0 ? `${assessmentStats.pct}% selesai · Buka` : 'Lihat Asesmen'}
           </button>
@@ -231,7 +231,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
           <button
             type="button"
             onClick={() => onNavigate('attendance')}
-            className="text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+            className="text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline"
           >
             Lihat Riwayat
           </button>
@@ -248,7 +248,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
           <button
             type="button"
             onClick={() => onNavigate('journals')}
-            className="text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+            className="text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline"
           >
             Buka Jurnal Materi
           </button>
@@ -265,7 +265,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
           <button
             type="button"
             onClick={() => onNavigate('grades')}
-            className="text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+            className="text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline"
           >
             Rincian Nilai
           </button>
@@ -288,7 +288,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
           <button
             type="button"
             onClick={() => onNavigate('assessments')}
-            className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap shrink-0"
           >
             <span>Lihat Semua Asesmen</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -316,7 +316,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
                       <span className="font-medium text-sm text-slate-900 dark:text-slate-100">
                         {item.title}
                       </span>
-                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-blue-600/10 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300">
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-amber-500/12 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300">
                         {item.category}
                       </span>
                       {isCompleted && (
@@ -337,7 +337,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => handleOpenAssessment(item)}
-                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 text-xs btn-gold font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>Kerjakan</span>
@@ -358,7 +358,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
             <button
               type="button"
               onClick={() => onNavigate('grades')}
-              className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline"
             >
               <span>Detail Nilai</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -412,7 +412,7 @@ export function StudentDashboard({ classes, onNavigate }: StudentDashboardProps)
             <button
               type="button"
               onClick={() => onNavigate('journals')}
-              className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline"
             >
               <span>Lihat Jurnal</span>
               <ArrowRight className="w-3.5 h-3.5" />

@@ -46,7 +46,7 @@ export function PendingApprovalPage() {
           <button
             type="button"
             onClick={refreshProfile}
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium rounded-lg transition-colors whitespace-nowrap"
+            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 btn-gold text-sm font-semibold rounded-lg whitespace-nowrap"
           >
             <RefreshCw className="w-4 h-4" />
             <span>Periksa Status</span>

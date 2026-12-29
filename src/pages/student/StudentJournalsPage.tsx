@@ -87,7 +87,7 @@ export function StudentJournalsPage() {
                       href={att.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>{att.title}</span>

@@ -759,7 +759,7 @@ export function AdminClassesPage({
                     placeholder="Contoh: XI IPA 1"
                     value={className}
                     onChange={(e) => setClassName(e.target.value)}
-                    className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
                   />
                 </div>
                 <div>
@@ -795,7 +795,7 @@ export function AdminClassesPage({
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium rounded-lg transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 btn-gold font-semibold text-sm rounded-lg transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 <span>Simpan Kelas</span>
@@ -871,7 +871,7 @@ export function AdminClassesPage({
               <button
                 type="button"
                 onClick={() => setActiveTab('bulk')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg transition-colors whitespace-nowrap"
               >
                 <Users className="w-3.5 h-3.5" />
                 <span>Tambah Masal</span>
@@ -1044,7 +1044,7 @@ export function AdminClassesPage({
             className="lg:col-span-6 glass-panel rounded-xl p-6 space-y-4 self-start"
           >
             <div className="flex items-center gap-2">
-              <UserPlus className="w-4 h-4 text-blue-700 dark:text-blue-400" />
+              <UserPlus className="w-4 h-4 text-amber-700 dark:text-amber-400" />
               <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
                 Buat Akun Username &amp; Password
               </h2>
@@ -1169,7 +1169,7 @@ export function AdminClassesPage({
             <button
               type="submit"
               disabled={saving}
-              className="w-full px-4 py-2.5 bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium rounded-lg transition-colors disabled:opacity-60"
+              className="w-full px-4 py-2.5 btn-gold font-semibold text-sm rounded-lg transition-colors disabled:opacity-60"
             >
               {saving ? 'Membuat Akun...' : 'Buat Akun & Aktifkan'}
             </button>
@@ -1458,7 +1458,7 @@ export function AdminClassesPage({
               <button
                 type="submit"
                 disabled={saving}
-                className="px-4 py-2 text-xs font-medium bg-blue-700 hover:bg-blue-800 text-white rounded-lg"
+                className="px-4 py-2 text-xs btn-gold font-semibold rounded-lg"
               >
                 {saving ? 'Menyimpan...' : 'Simpan Perubahan'}
               </button>
@@ -1583,7 +1583,7 @@ export function AdminClassesPage({
               <button
                 type="submit"
                 disabled={saving}
-                className="px-4 py-2 text-xs font-medium bg-blue-700 hover:bg-blue-800 text-white rounded-lg"
+                className="px-4 py-2 text-xs btn-gold font-semibold rounded-lg"
               >
                 {saving ? 'Menyimpan...' : 'Simpan Perubahan'}
               </button>

@@ -181,8 +181,8 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
                 <div
                   className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                     active
-                      ? 'bg-blue-700 text-white'
-                      : 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400'
+                      ? 'btn-gold font-semibold'
+                      : 'bg-blue-50 dark:bg-blue-950/60 text-amber-700 dark:text-amber-400'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -213,7 +213,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari judul atau keterangan berkas..."
-            className="w-full pl-8 pr-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full pl-8 pr-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
           />
         </div>
 
@@ -309,7 +309,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
                     </td>
 
                     <td className="py-3.5 px-4">
-                      <span className="inline-block text-xs font-medium px-2.5 py-0.5 rounded-md bg-blue-600/10 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 whitespace-nowrap">
+                      <span className="inline-block text-xs font-medium px-2.5 py-0.5 rounded-md bg-amber-500/12 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300 whitespace-nowrap">
                         {item.category}
                       </span>
                     </td>
@@ -332,7 +332,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
                           href={item.driveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap"
                           title={item.driveUrl}
                         >
                           <ExternalLink className="w-3.5 h-3.5 shrink-0" />

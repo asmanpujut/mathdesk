@@ -139,7 +139,7 @@ export function OverallExportPanel({
             type="button"
             disabled={classes.length === 0 || busyFormat !== null}
             onClick={handleExportPdf}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs btn-gold font-semibold rounded-lg transition-colors whitespace-nowrap disabled:opacity-50"
           >
             {busyFormat === 'pdf' ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />

@@ -296,7 +296,7 @@ export function AdminGradeReportPage({
         </div>
         <div className="glass-panel rounded-xl p-4 space-y-1">
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Skor Tertinggi</p>
-          <p className="text-2xl font-bold text-blue-700 dark:text-blue-400 tabular-nums">
+          <p className="text-2xl font-bold text-amber-700 dark:text-amber-400 tabular-nums">
             {loading ? '—' : highest}
           </p>
         </div>
@@ -445,7 +445,7 @@ export function AdminGradeReportPage({
                       <td className="py-3 px-4 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed space-y-1">
                         <p>{desc}</p>
                         {fg?.teacherFeedback && (
-                          <p className="px-2 py-1 rounded bg-blue-600/10 dark:bg-blue-500/15 text-blue-900 dark:text-blue-200">
+                          <p className="px-2 py-1 rounded bg-amber-500/10 dark:bg-amber-400/12 text-amber-950 dark:text-amber-200">
                             <strong>Catatan Guru:</strong> {fg.teacherFeedback}
                           </p>
                         )}

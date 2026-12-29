@@ -362,8 +362,8 @@ export function MonthlyAttendanceChart({
                     <span
                       className={`text-xs tabular-nums ${
                         isSelected
-                          ? 'font-semibold text-blue-700 dark:text-blue-400'
-                          : 'text-slate-500 dark:text-slate-400'
+                          ? 'font-semibold text-amber-700 dark:text-amber-400'
+                          : 'text-zinc-500 dark:text-zinc-400'
                       }`}
                     >
                       {b.shortLabel}
@@ -385,7 +385,7 @@ export function MonthlyAttendanceChart({
                 <button
                   type="button"
                   onClick={onNavigateAttendance}
-                  className="font-medium text-blue-700 dark:text-blue-400 hover:underline"
+                  className="font-medium text-amber-700 dark:text-amber-400 hover:underline"
                 >
                   Catat Absensi
                 </button>

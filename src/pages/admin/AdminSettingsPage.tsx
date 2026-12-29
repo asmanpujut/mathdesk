@@ -201,7 +201,7 @@ export function AdminSettingsPage({
         <section className="glass-panel rounded-xl p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
                 <CalendarRange className="w-4 h-4" />
               </div>
               <div>
@@ -270,7 +270,7 @@ export function AdminSettingsPage({
                 placeholder="2026/2027"
                 value={academicYearDraft}
                 onChange={(e) => setAcademicYearDraft(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border border-slate-300/55 dark:border-slate-700/55 rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400/70"
               />
             </div>
 
@@ -280,7 +280,7 @@ export function AdminSettingsPage({
                   type="checkbox"
                   checked={syncToClasses}
                   onChange={(e) => setSyncToClasses(e.target.checked)}
-                  className="w-4 h-4 rounded border-slate-300 text-blue-700 focus:ring-blue-600"
+                  className="w-4 h-4 rounded border-slate-300 text-amber-500 focus:ring-amber-400/70"
                 />
                 <span>Terapkan ke semua kelas &amp; konfigurasi nilai</span>
               </label>
@@ -290,7 +290,7 @@ export function AdminSettingsPage({
               <button
                 type="submit"
                 disabled={savingSemester}
-                className="w-full px-4 py-2 text-xs font-medium bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-lg transition-colors whitespace-nowrap disabled:opacity-60"
+                className="w-full px-4 py-2 text-xs btn-gold font-semibold rounded-lg transition-colors whitespace-nowrap disabled:opacity-60"
               >
                 {savingSemester ? 'Menyimpan...' : 'Simpan Semester'}
               </button>
@@ -315,7 +315,7 @@ export function AdminSettingsPage({
       <section className="glass-panel rounded-xl p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
               <Palette className="w-4 h-4" />
             </div>
             <div>
@@ -375,7 +375,7 @@ export function AdminSettingsPage({
               placeholder="Contoh: MathDesk"
               value={appNameDraft}
               onChange={(e) => setAppNameDraft(e.target.value)}
-              className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
             />
           </div>
 
@@ -393,7 +393,7 @@ export function AdminSettingsPage({
               placeholder="https://contoh.com/logo.png (kosongkan untuk logo default)"
               value={logoUrlDraft}
               onChange={(e) => setLogoUrlDraft(e.target.value)}
-              className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
             />
           </div>
 
@@ -410,7 +410,7 @@ export function AdminSettingsPage({
             <button
               type="submit"
               disabled={savingIdentity}
-              className="flex-1 px-4 py-2 text-xs font-medium bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-lg transition-colors whitespace-nowrap disabled:opacity-60"
+              className="flex-1 px-4 py-2 text-xs btn-gold font-semibold rounded-lg transition-colors whitespace-nowrap disabled:opacity-60"
             >
               {savingIdentity ? 'Menyimpan...' : 'Simpan'}
             </button>

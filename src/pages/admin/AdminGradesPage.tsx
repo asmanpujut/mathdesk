@@ -873,7 +873,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
           <button
             type="button"
             onClick={() => setShowNewAssess((p) => !p)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-lg whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs btn-gold font-semibold rounded-lg whitespace-nowrap"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Tambah Instrumen</span>
@@ -987,7 +987,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                     onClick={() => setKktpApproach(key)}
                     className={`p-3.5 rounded-xl border text-left transition-colors ${
                       active
-                        ? 'bg-blue-600/10 dark:bg-blue-500/20 border-blue-500 dark:border-blue-400'
+                        ? 'bg-amber-500/10 dark:bg-amber-400/15 border-amber-500 dark:border-amber-400'
                         : 'glass-subtle border-slate-300/55 dark:border-slate-700/55 hover:bg-white/60 dark:hover:bg-slate-800/45'
                     }`}
                   >
@@ -1018,7 +1018,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                     setIntervalRanges({ tier1Max: 40, tier2Max: 65, tier3Max: 85 });
                     setWeights({ ...PPA_2025_DEFAULT_WEIGHTS });
                   }}
-                  className="px-2.5 py-1 text-[11px] font-medium text-blue-700 dark:text-blue-300 bg-blue-600/10 dark:bg-blue-500/20 hover:bg-blue-600/20 rounded-md whitespace-nowrap"
+                  className="px-2.5 py-1 text-[11px] font-medium text-amber-800 dark:text-amber-300 bg-amber-500/12 dark:bg-amber-400/15 hover:bg-amber-500/20 rounded-md whitespace-nowrap"
                 >
                   Preset Bawaan (0–40 / 41–65 / 66–85 / 86–100)
                 </button>
@@ -1133,7 +1133,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 text-xs font-medium bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-lg"
+              className="px-4 py-2 text-xs btn-gold font-semibold rounded-lg"
             >
               Simpan &amp; Hitung Ulang
             </button>
@@ -1235,7 +1235,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                       setCustomTechnique(false);
                       setAssessTechnique(PPA_ASSESSMENT_SPEC_BY_CATEGORY[assessCategory].techniques[0]);
                     }}
-                    className="text-[10px] text-blue-700 dark:text-blue-400 hover:underline"
+                    className="text-[10px] text-amber-700 dark:text-amber-400 hover:underline"
                   >
                     Pilih rekomendasi
                   </button>
@@ -1286,7 +1286,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                       setCustomInstrument(false);
                       setAssessInstrument(PPA_ASSESSMENT_SPEC_BY_CATEGORY[assessCategory].instruments[0]);
                     }}
-                    className="text-[10px] text-blue-700 dark:text-blue-400 hover:underline"
+                    className="text-[10px] text-amber-700 dark:text-amber-400 hover:underline"
                   >
                     Pilih rekomendasi
                   </button>
@@ -1336,7 +1336,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
               <button
                 type="submit"
                 disabled={saving}
-                className="px-4 py-2 text-xs font-medium bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-lg whitespace-nowrap"
+                className="px-4 py-2 text-xs btn-gold font-semibold rounded-lg whitespace-nowrap"
               >
                 Buat Instrumen
               </button>
@@ -1371,7 +1371,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                       onClick={() => setCategoryFilter(cat)}
                       className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors ${
                         categoryFilter === cat
-                          ? 'bg-blue-700 dark:bg-blue-600 text-white'
+                          ? 'btn-gold font-semibold'
                           : 'glass-input border text-slate-600 dark:text-slate-300'
                       }`}
                     >
@@ -1757,7 +1757,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                       <td className="py-3 px-4 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed space-y-1.5">
                         <p>{desc}</p>
                         {fg?.teacherFeedback && (
-                          <p className="px-2.5 py-1.5 rounded-md bg-blue-600/10 dark:bg-blue-500/15 text-blue-900 dark:text-blue-200">
+                          <p className="px-2.5 py-1.5 rounded-md bg-amber-500/10 dark:bg-amber-400/12 text-amber-950 dark:text-amber-200">
                             <strong>Catatan Guru:</strong> {fg.teacherFeedback}
                           </p>
                         )}
@@ -1770,7 +1770,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                               text: fg?.teacherFeedback || '',
                             })
                           }
-                          className="no-print inline-flex items-center gap-1 text-[11px] font-medium text-blue-700 dark:text-blue-400 hover:underline"
+                          className="no-print inline-flex items-center gap-1 text-[11px] font-medium text-amber-700 dark:text-amber-400 hover:underline"
                         >
                           <Pencil className="w-3 h-3" />
                           <span>{fg?.teacherFeedback ? 'Ubah Umpan Balik' : 'Tulis Umpan Balik / Tindak Lanjut'}</span>
@@ -1891,7 +1891,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                             PPA_ASSESSMENT_SPEC_BY_CATEGORY[editAssessCategory].techniques[0]
                           );
                         }}
-                        className="text-[10px] text-blue-700 dark:text-blue-400 hover:underline"
+                        className="text-[10px] text-amber-700 dark:text-amber-400 hover:underline"
                       >
                         Pilih rekomendasi
                       </button>
@@ -1942,7 +1942,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
                             PPA_ASSESSMENT_SPEC_BY_CATEGORY[editAssessCategory].instruments[0]
                           );
                         }}
-                        className="text-[10px] text-blue-700 dark:text-blue-400 hover:underline"
+                        className="text-[10px] text-amber-700 dark:text-amber-400 hover:underline"
                       >
                         Pilih rekomendasi
                       </button>
@@ -1993,7 +1993,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
               <button
                 type="submit"
                 disabled={saving}
-                className="px-4 py-2 text-xs font-medium bg-blue-700 hover:bg-blue-800 text-white rounded-lg"
+                className="px-4 py-2 text-xs btn-gold font-semibold rounded-lg"
               >
                 {saving ? 'Menyimpan...' : 'Simpan Perubahan'}
               </button>
@@ -2053,7 +2053,7 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
               <button
                 type="submit"
                 disabled={saving}
-                className="px-4 py-2 text-xs font-medium bg-blue-700 hover:bg-blue-800 text-white rounded-lg"
+                className="px-4 py-2 text-xs btn-gold font-semibold rounded-lg"
               >
                 {saving ? 'Menyimpan...' : 'Simpan Umpan Balik'}
               </button>

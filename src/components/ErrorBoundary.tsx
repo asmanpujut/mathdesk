@@ -60,7 +60,7 @@ export class ErrorBoundary extends Component<Props, State> {
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap"
+                className="px-4 py-2 text-sm font-semibold btn-gold rounded-lg whitespace-nowrap"
               >
                 Muat Ulang Halaman
               </button>

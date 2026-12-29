@@ -409,7 +409,7 @@ export function AdminAttendancePage({
                   });
                   setStatuses(allHadir);
                 }}
-                className="text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
+                className="text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap"
               >
                 Tandai Semua Hadir
               </button>
@@ -497,7 +497,7 @@ export function AdminAttendancePage({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium rounded-lg transition-colors whitespace-nowrap disabled:opacity-60"
+                  className="px-5 py-2.5 btn-gold font-semibold text-sm rounded-lg transition-colors whitespace-nowrap disabled:opacity-60"
                 >
                   {saving
                     ? 'Menyimpan...'

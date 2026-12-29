@@ -327,7 +327,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
         <button
           type="button"
           onClick={() => openCreateModal()}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm btn-gold font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Tambah Berkas</span>
@@ -356,8 +356,8 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                 <div
                   className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                     active
-                      ? 'bg-blue-700 text-white'
-                      : 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400'
+                      ? 'btn-gold font-semibold'
+                      : 'bg-blue-50 dark:bg-blue-950/60 text-amber-700 dark:text-amber-400'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -395,7 +395,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari judul atau keterangan berkas..."
-            className="w-full pl-8 pr-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full pl-8 pr-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
           />
         </div>
 
@@ -464,7 +464,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
             <button
               type="button"
               onClick={() => openCreateModal()}
-              className="text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+              className="text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline"
             >
               Tambah Link Google Drive Pertama
             </button>
@@ -499,7 +499,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                     </td>
 
                     <td className="py-3.5 px-4">
-                      <span className="inline-block text-xs font-medium px-2.5 py-0.5 rounded-md bg-blue-600/10 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 whitespace-nowrap">
+                      <span className="inline-block text-xs font-medium px-2.5 py-0.5 rounded-md bg-amber-500/12 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300 whitespace-nowrap">
                         {item.category}
                       </span>
                     </td>
@@ -522,7 +522,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                           href={item.driveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap"
                           title={item.driveUrl}
                         >
                           <ExternalLink className="w-3.5 h-3.5 shrink-0" />
@@ -622,7 +622,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                 placeholder="Contoh: Modul Ajar Fungsi Kuadrat Kelas X"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
               />
             </div>
 
@@ -662,7 +662,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                 placeholder="https://drive.google.com/file/d/... atau https://docs.google.com/..."
                 value={driveUrl}
                 onChange={(e) => setDriveUrl(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
               />
               {showDriveHint && (
                 <p className="text-[11px] text-amber-700 dark:text-amber-400 mt-1">
@@ -747,7 +747,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                 placeholder="Contoh: Kurikulum Merdeka edisi revisi, folder lengkap PDF & DOCX."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
               />
             </div>
 
@@ -763,7 +763,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
               <button
                 type="submit"
                 disabled={saving}
-                className="px-4 py-2 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-lg disabled:opacity-60"
+                className="px-4 py-2 text-xs btn-gold font-semibold rounded-lg disabled:opacity-60"
               >
                 {saving ? 'Menyimpan...' : editing ? 'Simpan Perubahan' : 'Simpan Berkas'}
               </button>

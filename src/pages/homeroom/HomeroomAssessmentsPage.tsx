@@ -180,7 +180,7 @@ export function HomeroomAssessmentsPage({ classes }: HomeroomAssessmentsPageProp
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
             Rata-Rata Selesai
           </p>
-          <p className="text-2xl font-bold text-blue-700 dark:text-blue-400 tabular-nums">
+          <p className="text-2xl font-bold text-amber-700 dark:text-amber-400 tabular-nums">
             {loading ? '—' : `${stats.completionPct}%`}
           </p>
         </div>
@@ -212,7 +212,7 @@ export function HomeroomAssessmentsPage({ classes }: HomeroomAssessmentsPageProp
               <div key={item.id} className="glass-panel rounded-xl p-5 flex flex-col justify-between gap-4">
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-medium px-2 py-0.5 rounded bg-blue-600/10 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300">
+                    <span className="text-xs font-medium px-2 py-0.5 rounded bg-amber-500/12 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300">
                       {item.category}
                     </span>
                     <span
@@ -267,7 +267,7 @@ export function HomeroomAssessmentsPage({ classes }: HomeroomAssessmentsPageProp
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>Buka Tautan</span>

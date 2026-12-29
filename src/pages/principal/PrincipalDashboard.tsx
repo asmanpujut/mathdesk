@@ -146,7 +146,7 @@ export function PrincipalDashboard({
             <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Kelas &amp; Siswa
             </span>
-            <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-amber-700 dark:text-amber-400 flex items-center justify-center">
               <Users className="w-4 h-4" />
             </div>
           </div>
@@ -243,7 +243,7 @@ export function PrincipalDashboard({
             <button
               type="button"
               onClick={() => onNavigate('journals')}
-              className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
+              className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap"
             >
               <span>Lihat Semua</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -293,7 +293,7 @@ export function PrincipalDashboard({
             <button
               type="button"
               onClick={() => onNavigate('attendance')}
-              className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
+              className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap"
             >
               <span>Lihat Rekap</span>
               <ArrowRight className="w-3.5 h-3.5" />

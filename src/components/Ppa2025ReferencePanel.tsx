@@ -39,7 +39,7 @@ export function Ppa2025ReferencePanel({
         className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-white/40 dark:hover:bg-slate-800/35 transition-colors"
       >
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-7 h-7 rounded-lg bg-blue-600/10 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-amber-500/12 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300 flex items-center justify-center shrink-0">
             <Sparkles className="w-3.5 h-3.5" />
           </div>
           <div className="min-w-0">
@@ -112,14 +112,14 @@ export function Ppa2025ReferencePanel({
                   key={key}
                   className={`p-3 rounded-lg border ${
                     active
-                      ? 'bg-blue-600/10 dark:bg-blue-500/15 border-blue-400/60 dark:border-blue-500/50'
+                      ? 'bg-amber-500/10 dark:bg-amber-400/15 border-amber-500/50 dark:border-amber-400/50'
                       : 'glass-subtle border-slate-300/45 dark:border-slate-700/45'
                   }`}
                 >
                   <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                     {info.label}
                     {active && (
-                      <span className="ml-1.5 text-[10px] font-bold text-blue-700 dark:text-blue-300">
+                      <span className="ml-1.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">
                         (Aktif)
                       </span>
                     )}

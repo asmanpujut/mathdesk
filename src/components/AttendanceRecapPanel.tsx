@@ -175,7 +175,7 @@ export function AttendanceRecapPanel({
                       type="checkbox"
                       checked={showMeetingMatrix}
                       onChange={(e) => setShowMeetingMatrix(e.target.checked)}
-                      className="rounded border-slate-300 text-blue-700 focus:ring-blue-600"
+                      className="rounded border-slate-300 text-amber-500 focus:ring-amber-400/70"
                     />
                     <span>Rincian pertemuan</span>
                   </label>
@@ -288,7 +288,7 @@ export function AttendanceRecapPanel({
               {recap.periodLabel}
             </p>
           </div>
-          <CalendarDays className="w-5 h-5 text-blue-700 dark:text-blue-400 shrink-0 mt-0.5" />
+          <CalendarDays className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
         </div>
 
         <div className="glass-panel rounded-xl p-4 flex items-start justify-between gap-2">
@@ -348,7 +348,7 @@ export function AttendanceRecapPanel({
         <div className="no-print space-y-2">
           <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 px-0.5">
             <span className="inline-flex items-center gap-1.5 font-medium">
-              <CalendarRange className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" />
+              <CalendarRange className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
               Ringkasan 6 Bulan — Klik bulan untuk melihat rincian pertemuan
             </span>
           </div>
@@ -361,7 +361,7 @@ export function AttendanceRecapPanel({
                   setSelectedMonth(ms.monthKey);
                   setMode('monthly');
                 }}
-                className="glass-panel rounded-xl p-3 text-left transition-transform hover:-translate-y-0.5 hover:border-blue-400/60 dark:hover:border-blue-500/50"
+                className="glass-panel rounded-xl p-3 text-left transition-transform hover:-translate-y-0.5 hover:border-amber-500/50 dark:hover:border-amber-400/50"
               >
                 <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">
                   {ms.fullLabel}

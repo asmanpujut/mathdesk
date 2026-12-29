@@ -137,7 +137,7 @@ export function PrincipalJournalsPage({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari topik, ringkasan, atau metode..."
-            className="w-full pl-8 pr-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full pl-8 pr-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
           />
         </div>
 
@@ -194,7 +194,7 @@ export function PrincipalJournalsPage({
               {filtered.map((j) => (
                 <article key={j.id} className="glass-panel rounded-xl p-6 space-y-3">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    <span className="font-semibold px-2 py-0.5 rounded bg-blue-600/10 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300">
+                    <span className="font-semibold px-2 py-0.5 rounded bg-amber-500/12 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300">
                       {j.className}
                     </span>
                     <span className="tabular-nums font-medium text-slate-700 dark:text-slate-200">
@@ -229,7 +229,7 @@ export function PrincipalJournalsPage({
                           href={att.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                           <span>{att.title}</span>

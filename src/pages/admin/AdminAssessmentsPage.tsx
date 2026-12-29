@@ -337,7 +337,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm btn-gold font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Tambah Asesmen</span>
@@ -369,7 +369,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
           </p>
         </div>
         <div className="glass-panel rounded-xl p-5 space-y-1">
-          <p className="text-xs font-medium text-blue-700 dark:text-blue-400">
+          <p className="text-xs font-medium text-amber-700 dark:text-amber-400">
             Total Ditandai Selesai
           </p>
           <p className="text-2xl font-bold text-slate-900 dark:text-slate-100 tabular-nums">
@@ -394,7 +394,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari judul asesmen..."
-            className="w-full pl-8 pr-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full pl-8 pr-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
           />
         </div>
 
@@ -456,7 +456,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
               <button
                 type="button"
                 onClick={openCreateModal}
-                className="text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+                className="text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline"
               >
                 Buat Asesmen Pertama
               </button>
@@ -493,7 +493,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                           <span className="font-semibold text-slate-900 dark:text-slate-100">
                             {item.title}
                           </span>
-                          <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-blue-600/10 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300">
+                          <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-amber-500/12 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300">
                             {item.category}
                           </span>
                         </div>
@@ -521,7 +521,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                             href={item.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline max-w-[170px]"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline max-w-[170px]"
                             title={item.url}
                           >
                             <ExternalLink className="w-3.5 h-3.5 shrink-0" />
@@ -555,7 +555,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                         <button
                           type="button"
                           onClick={() => setProgressModalItem(item)}
-                          className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-700 dark:text-blue-400 hover:underline"
+                          className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-700 dark:text-amber-400 hover:underline"
                         >
                           <Users className="w-3 h-3" />
                           <span>Lihat Detail</span>
@@ -670,7 +670,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                 placeholder="Contoh: UH 1 — Fungsi Kuadrat & Grafik"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
               />
             </div>
 
@@ -727,7 +727,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                 placeholder="https://forms.gle/... atau https://quizizz.com/..."
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
               />
             </div>
 
@@ -746,7 +746,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                           : classes.map((c) => c.id)
                       )
                     }
-                    className="text-[11px] font-medium text-blue-700 dark:text-blue-400 hover:underline"
+                    className="text-[11px] font-medium text-amber-700 dark:text-amber-400 hover:underline"
                   >
                     {selectedClassIds.length === classes.length
                       ? 'Kosongkan'
@@ -771,7 +771,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleClassSelection(cls.id)}
-                          className="w-3.5 h-3.5 rounded border-slate-300 text-blue-700 focus:ring-blue-600"
+                          className="w-3.5 h-3.5 rounded border-slate-300 text-amber-500 focus:ring-amber-400/70"
                         />
                         <span className="truncate">{cls.name}</span>
                       </label>
@@ -795,7 +795,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                 placeholder="Contoh: Kerjakan mandiri dalam waktu 45 menit, lalu klik Tandai Selesai."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3 py-2 text-sm glass-input text-slate-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
               />
             </div>
 
@@ -828,7 +828,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-4 py-2 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-lg disabled:opacity-60"
+                className="px-4 py-2 text-xs btn-gold font-semibold rounded-lg disabled:opacity-60"
               >
                 {saving ? 'Menyimpan...' : editing ? 'Simpan Perubahan' : 'Simpan Asesmen'}
               </button>
@@ -893,7 +893,7 @@ export function AdminAssessmentsPage({ classes }: AdminAssessmentsPageProps) {
                             className={`font-medium ${
                               p.status === 'completed'
                                 ? 'text-emerald-700 dark:text-emerald-400'
-                                : 'text-blue-700 dark:text-blue-400'
+                                : 'text-amber-700 dark:text-amber-400'
                             }`}
                           >
                             {p.status === 'completed' ? 'Selesai' : 'Sudah Dibuka'}

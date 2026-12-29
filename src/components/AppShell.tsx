@@ -282,8 +282,8 @@ export function AppShell({
                       compact ? 'py-2' : 'py-2.5'
                     } rounded-xl text-sm font-medium transition-all text-left ${
                       active
-                        ? 'glass-tab-active text-blue-700 dark:text-blue-200'
-                        : 'text-slate-700 dark:text-slate-300 border border-transparent hover:text-slate-900 dark:hover:text-slate-100 hover:bg-white/40 dark:hover:bg-white/8'
+                        ? 'glass-tab-active text-amber-700 dark:text-amber-300'
+                        : 'text-zinc-700 dark:text-zinc-300 border border-transparent hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200/50 dark:hover:bg-white/[0.06]'
                     }`}
                   >
                     <Icon className="w-4 h-4 shrink-0" />
@@ -303,7 +303,7 @@ export function AppShell({
               aria-expanded={!isCollapsed}
               className="w-full flex items-center justify-between gap-2 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
             >
-              <span className={hasActiveChild ? 'text-blue-700 dark:text-blue-400' : ''}>
+              <span className={hasActiveChild ? 'text-amber-700 dark:text-amber-400' : ''}>
                 {group.label}
               </span>
               <ChevronDown
@@ -328,8 +328,8 @@ export function AppShell({
                         compact ? 'py-2' : 'py-2'
                       } rounded-xl text-[13px] font-medium transition-all text-left ${
                         active
-                          ? 'glass-tab-active text-blue-700 dark:text-blue-200'
-                          : 'text-slate-700 dark:text-slate-300 border border-transparent hover:text-slate-900 dark:hover:text-slate-100 hover:bg-white/40 dark:hover:bg-white/8'
+                          ? 'glass-tab-active text-amber-700 dark:text-amber-300'
+                          : 'text-zinc-700 dark:text-zinc-300 border border-transparent hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200/50 dark:hover:bg-white/[0.06]'
                       }`}
                     >
                       <Icon className="w-4 h-4 shrink-0" />
@@ -347,17 +347,49 @@ export function AppShell({
 
   return (
     <div className="min-h-screen text-slate-900 dark:text-slate-100 flex flex-col lg:flex-row relative isolate">
-      {/* Ambient refractive light orbs behind frosted glass panes */}
+      {/* Subtle monochrome satin wave backdrop matching the login screen */}
       <div aria-hidden="true" className="no-print pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="glass-orb-sky absolute -top-28 -left-24 w-[420px] h-[420px] sm:w-[540px] sm:h-[540px] rounded-full blur-3xl opacity-85" />
-        <div className="glass-orb-indigo absolute top-10 -right-28 w-[400px] h-[400px] sm:w-[520px] sm:h-[520px] rounded-full blur-3xl opacity-80" />
-        <div className="glass-orb-violet absolute -bottom-32 left-1/4 w-[420px] h-[420px] sm:w-[560px] sm:h-[560px] rounded-full blur-3xl opacity-75" />
-        <div className="glass-orb-teal absolute bottom-12 right-12 w-[320px] h-[320px] sm:w-[440px] sm:h-[440px] rounded-full blur-3xl opacity-70" />
+        <svg
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="xMidYMid slice"
+          className="w-full h-full opacity-55 dark:opacity-75"
+        >
+          <path
+            d="M -40 580 C 260 510, 480 730, 820 800 C 1080 855, 1280 820, 1480 710 L 1480 940 L -40 940 Z"
+            fill="currentColor"
+            className="text-zinc-200/50 dark:text-black/35"
+          />
+          <path
+            d="M -40 580 C 260 510, 480 730, 820 800 C 1080 855, 1280 820, 1480 710"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            className="text-zinc-300/70 dark:text-white/[0.06]"
+          />
+          <circle
+            cx="1380"
+            cy="240"
+            r="260"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+            className="text-zinc-300/50 dark:text-white/[0.04]"
+          />
+          <circle
+            cx="1380"
+            cy="240"
+            r="170"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+            className="text-zinc-300/40 dark:text-white/[0.03]"
+          />
+        </svg>
       </div>
 
-      {/* Desktop Floating Glass Sidebar */}
+      {/* Desktop Floating Sidebar */}
       <aside className="no-print hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 glass-nav border rounded-2xl sticky top-4 m-4 mr-0 h-[calc(100vh-2rem)] overflow-hidden">
-        <div className="px-6 py-5 border-b border-white/45 dark:border-white/10 flex items-center gap-2.5">
+        <div className="px-6 py-5 border-b border-zinc-200/80 dark:border-white/[0.08] flex items-center gap-2.5">
           <AppLogo logoUrl={appIdentity.logoUrl} appName={appIdentity.appName} size="sm" />
           <div className="min-w-0">
             <span className="block font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 truncate leading-tight">
@@ -398,7 +430,7 @@ export function AppShell({
                 }
                 onNavigate('dashboard');
               }}
-              className="w-full px-2.5 py-1.5 text-xs glass-input border rounded-lg text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full px-2.5 py-1.5 text-xs glass-input border rounded-lg text-zinc-700 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-amber-400/70"
             >
               <option value="admin">Mode Admin (Asli)</option>
               <option value="kepala_sekolah:">Pratinjau Kepala Sekolah</option>
@@ -613,8 +645,8 @@ export function AppShell({
               onClick={() => handleNavClick(item.id)}
               className={`flex flex-col items-center justify-center gap-1 h-[54px] px-1 rounded-xl min-w-0 flex-1 basis-0 border transition-all ${
                 active
-                  ? 'glass-tab-active text-blue-700 dark:text-blue-200'
-                  : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                  ? 'glass-tab-active text-amber-700 dark:text-amber-300'
+                  : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
               }`}
             >
               <Icon className="w-[18px] h-[18px] shrink-0" strokeWidth={active ? 2.2 : 1.85} />
@@ -630,8 +662,8 @@ export function AppShell({
             onClick={() => setMobileMenuOpen(true)}
             className={`flex flex-col items-center justify-center gap-1 h-[54px] px-1 rounded-xl min-w-0 flex-1 basis-0 border transition-all ${
               !mobileQuickItems.some((n) => n.id === activeRoute)
-                ? 'glass-tab-active text-blue-700 dark:text-blue-200'
-                : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                ? 'glass-tab-active text-amber-700 dark:text-amber-300'
+                : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
             }`}
           >
             <Menu

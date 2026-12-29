@@ -151,7 +151,7 @@ export function AdminDashboard({
               type="button"
               disabled={seeding}
               onClick={handleSeedDemo}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg transition-colors whitespace-nowrap disabled:opacity-60"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-amber-700 dark:text-amber-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg transition-colors whitespace-nowrap disabled:opacity-60"
             >
               <Database className="w-4 h-4" />
               <span>{seeding ? 'Menyiapkan Data...' : 'Muat Data Contoh'}</span>
@@ -160,7 +160,7 @@ export function AdminDashboard({
           <button
             type="button"
             onClick={() => onNavigate('grades')}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm btn-gold font-semibold rounded-lg transition-colors whitespace-nowrap"
           >
             <Award className="w-4 h-4" />
             <span>Kelola Nilai</span>
@@ -248,7 +248,7 @@ export function AdminDashboard({
             <button
               type="button"
               onClick={() => onNavigate('journals')}
-              className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
+              className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap"
             >
               <span>Lihat Semua</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -270,7 +270,7 @@ export function AdminDashboard({
               <button
                 type="button"
                 onClick={() => onNavigate('journals')}
-                className="text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline"
+                className="text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline"
               >
                 Buat Jurnal Pertama
               </button>
@@ -306,7 +306,7 @@ export function AdminDashboard({
             <button
               type="button"
               onClick={() => onNavigate('attendance')}
-              className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline whitespace-nowrap"
+              className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline whitespace-nowrap"
             >
               <span>Catat Absensi</span>
               <ArrowRight className="w-3.5 h-3.5" />

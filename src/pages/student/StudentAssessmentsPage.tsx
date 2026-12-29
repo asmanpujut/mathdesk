@@ -229,7 +229,7 @@ export function StudentAssessmentsPage() {
         </div>
         <div className="glass-panel rounded-xl p-5 space-y-1">
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Sudah Dibuka</p>
-          <p className="text-2xl font-bold text-blue-700 dark:text-blue-400 tabular-nums">
+          <p className="text-2xl font-bold text-amber-700 dark:text-amber-400 tabular-nums">
             {stats.opened}
           </p>
         </div>
@@ -315,7 +315,7 @@ export function StudentAssessmentsPage() {
               >
                 <div className="space-y-2 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-blue-600/12 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300">
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-500/12 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300">
                       {item.category}
                     </span>
                     <span
@@ -323,7 +323,7 @@ export function StudentAssessmentsPage() {
                         isCompleted
                           ? 'bg-emerald-600/12 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
                           : isOpened
-                          ? 'bg-blue-600/10 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300'
+                          ? 'bg-amber-500/10 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300'
                           : 'bg-amber-500/15 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300'
                       }`}
                     >
@@ -389,7 +389,7 @@ export function StudentAssessmentsPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => recordOpen(item)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs btn-gold font-semibold rounded-lg transition-colors whitespace-nowrap"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>Kerjakan</span>

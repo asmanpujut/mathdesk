@@ -190,7 +190,7 @@ export function JournalRecapPanel({
                   type="checkbox"
                   checked={showSummaryExcerpt}
                   onChange={(e) => setShowSummaryExcerpt(e.target.checked)}
-                  className="rounded border-slate-300 text-blue-700 focus:ring-blue-600"
+                  className="rounded border-slate-300 text-amber-500 focus:ring-amber-400/70"
                 />
                 <span>Ringkasan materi</span>
               </label>
@@ -262,7 +262,7 @@ export function JournalRecapPanel({
               {recap.periodLabel}
             </p>
           </div>
-          <BookOpen className="w-5 h-5 text-blue-700 dark:text-blue-400 shrink-0 mt-0.5" />
+          <BookOpen className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
         </div>
 
         <div className="glass-panel rounded-xl p-4 flex items-start justify-between gap-2">
@@ -310,7 +310,7 @@ export function JournalRecapPanel({
         <div className="no-print space-y-2">
           <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 px-0.5">
             <span className="inline-flex items-center gap-1.5 font-medium">
-              <CalendarRange className="w-3.5 h-3.5 text-blue-700 dark:text-blue-400" />
+              <CalendarRange className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
               Ringkasan 6 Bulan — Klik bulan untuk melihat rincian jurnal
             </span>
           </div>
@@ -323,7 +323,7 @@ export function JournalRecapPanel({
                   setSelectedMonth(ms.monthKey);
                   setMode('monthly');
                 }}
-                className="glass-panel rounded-xl p-3 text-left transition-transform hover:-translate-y-0.5 hover:border-blue-400/60 dark:hover:border-blue-500/50"
+                className="glass-panel rounded-xl p-3 text-left transition-transform hover:-translate-y-0.5 hover:border-amber-500/50 dark:hover:border-amber-400/50"
               >
                 <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">
                   {ms.fullLabel}
@@ -332,7 +332,7 @@ export function JournalRecapPanel({
                   className={`font-display text-lg font-bold tabular-nums mt-1 ${
                     ms.entryCount === 0
                       ? 'text-slate-400 dark:text-slate-500'
-                      : 'text-blue-700 dark:text-blue-400'
+                      : 'text-amber-700 dark:text-amber-400'
                   }`}
                 >
                   {ms.entryCount} <span className="text-xs font-normal">jurnal</span>
@@ -373,7 +373,7 @@ export function JournalRecapPanel({
                     <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
                       {cs.className}
                     </td>
-                    <td className="py-2.5 px-4 text-right tabular-nums text-blue-700 dark:text-blue-400 font-medium">
+                    <td className="py-2.5 px-4 text-right tabular-nums text-amber-700 dark:text-amber-400 font-medium">
                       {cs.entryCount}
                     </td>
                     <td className="py-2.5 px-4 text-right tabular-nums text-slate-700 dark:text-slate-200">
@@ -443,7 +443,7 @@ export function JournalRecapPanel({
                       <td className="py-3 px-3 tabular-nums text-xs font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap">
                         {j.date}
                       </td>
-                      <td className="py-3 px-3 text-xs font-semibold text-blue-700 dark:text-blue-400 whitespace-nowrap">
+                      <td className="py-3 px-3 text-xs font-semibold text-amber-700 dark:text-amber-400 whitespace-nowrap">
                         {j.className}
                       </td>
                       <td className="py-3 px-3 text-center text-xs tabular-nums whitespace-nowrap text-slate-700 dark:text-slate-200">
@@ -475,7 +475,7 @@ export function JournalRecapPanel({
                                 href={att.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-700 dark:text-blue-400 hover:underline"
+                                className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-700 dark:text-amber-400 hover:underline"
                               >
                                 <ExternalLink className="w-3 h-3 shrink-0" />
                                 <span>{att.title}</span>
