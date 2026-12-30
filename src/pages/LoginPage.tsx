@@ -82,64 +82,7 @@ export function LoginPage({ appIdentity }: LoginPageProps) {
               <stop offset="50%" stopColor="rgba(17,19,21,0.05)" />
               <stop offset="100%" stopColor="rgba(17,19,21,0.09)" />
             </linearGradient>
-
-            {/* Embossed geometric relief gradients (right edge) */}
-            <linearGradient id="relief-dark" x1="15%" y1="10%" x2="85%" y2="90%">
-              <stop offset="0%" stopColor="#26292f" stopOpacity="0.88" />
-              <stop offset="48%" stopColor="#171a1e" stopOpacity="0.92" />
-              <stop offset="100%" stopColor="#0f1113" stopOpacity="0.98" />
-            </linearGradient>
-            <linearGradient id="relief-light" x1="15%" y1="10%" x2="85%" y2="90%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.92" />
-              <stop offset="100%" stopColor="#d9dde4" stopOpacity="0.72" />
-            </linearGradient>
-            <filter id="relief-shadow-dark" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="-8" dy="-6" stdDeviation="12" floodColor="#ffffff" floodOpacity="0.045" />
-              <feDropShadow dx="12" dy="18" stdDeviation="20" floodColor="#000000" floodOpacity="0.78" />
-            </filter>
-            <filter id="relief-shadow-light" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="-6" dy="-6" stdDeviation="10" floodColor="#ffffff" floodOpacity="0.85" />
-              <feDropShadow dx="10" dy="14" stdDeviation="16" floodColor="#9ca3af" floodOpacity="0.28" />
-            </filter>
           </defs>
-
-          {/* Subtle right-edge embossed circular motif (matches the sculptural relief in the reference) */}
-          <g
-            transform="translate(1365, 445)"
-            filter={isDark ? 'url(#relief-shadow-dark)' : 'url(#relief-shadow-light)'}
-            opacity={isDark ? 0.92 : 0.72}
-          >
-            {/* Outer segmented arc — top */}
-            <path
-              d="M -185 -330 A 380 380 0 0 1 255 -280 L 160 -175 A 240 240 0 0 0 -115 -208 Z"
-              fill={isDark ? 'url(#relief-dark)' : 'url(#relief-light)'}
-              stroke={isDark ? 'rgba(255,255,255,0.08)' : 'rgba(17,19,21,0.06)'}
-              strokeWidth="1.2"
-            />
-            {/* Outer segmented arc — bottom left */}
-            <path
-              d="M -285 55 A 295 295 0 0 0 -120 340 L -50 220 A 175 175 0 0 1 -155 40 Z"
-              fill={isDark ? 'url(#relief-dark)' : 'url(#relief-light)'}
-              stroke={isDark ? 'rgba(255,255,255,0.07)' : 'rgba(17,19,21,0.05)'}
-              strokeWidth="1.2"
-            />
-            {/* Outer segmented arc — left */}
-            <path
-              d="M -335 -165 A 365 365 0 0 0 -325 22 L -200 10 A 230 230 0 0 1 -205 -105 Z"
-              fill={isDark ? 'url(#relief-dark)' : 'url(#relief-light)'}
-              stroke={isDark ? 'rgba(255,255,255,0.08)' : 'rgba(17,19,21,0.06)'}
-              strokeWidth="1.2"
-            />
-            {/* Center embossed disc */}
-            <circle
-              cx="0"
-              cy="0"
-              r="118"
-              fill={isDark ? 'url(#relief-dark)' : 'url(#relief-light)'}
-              stroke={isDark ? 'rgba(255,255,255,0.09)' : 'rgba(17,19,21,0.06)'}
-              strokeWidth="1.2"
-            />
-          </g>
 
           {/* Bottom-left sweeping satin curved waves */}
           <path

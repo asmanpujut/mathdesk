@@ -366,24 +366,6 @@ export function AppShell({
             strokeWidth="1.25"
             className="text-zinc-300/70 dark:text-white/[0.06]"
           />
-          <circle
-            cx="1380"
-            cy="240"
-            r="260"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1"
-            className="text-zinc-300/50 dark:text-white/[0.04]"
-          />
-          <circle
-            cx="1380"
-            cy="240"
-            r="170"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1"
-            className="text-zinc-300/40 dark:text-white/[0.03]"
-          />
         </svg>
       </div>
 
