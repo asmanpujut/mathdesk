@@ -361,7 +361,7 @@ service cloud.firestore {
       return data.keys().hasAll(['title', 'category', 'driveUrl', 'gradeLevel', 'semester', 'createdBy', 'createdAt', 'updatedAt'])
         && data.keys().hasOnly(['title', 'category', 'driveUrl', 'gradeLevel', 'semester', 'academicYear', 'description', 'createdBy', 'createdAt', 'updatedAt'])
         && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
-        && data.category in ['CP, TP, dan ATP', 'Prota dan Prosem', 'Modul Ajar', 'Buku Teks']
+        && data.category in ['CP dan TP', 'ATP', 'Prota', 'Prosem', 'Modul Ajar', 'Buku Teks', 'Lain-lain', 'CP, TP, dan ATP', 'Prota dan Prosem']
         && data.driveUrl is string && data.driveUrl.size() >= 8 && data.driveUrl.size() <= 500 && data.driveUrl.matches('^https?://.+')
         && data.gradeLevel in ['Semua', 'Fase E', 'Fase F', '7', '8', '9', '10', '11', '12']
         && data.semester in ['Ganjil', 'Genap', 'Tahunan']

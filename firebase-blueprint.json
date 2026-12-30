@@ -360,7 +360,7 @@
       "type": "object",
       "properties": {
         "title": { "type": "string", "minLength": 1, "maxLength": 160 },
-        "category": { "type": "string", "enum": ["CP, TP, dan ATP", "Prota dan Prosem", "Modul Ajar", "Buku Teks"] },
+        "category": { "type": "string", "enum": ["CP dan TP", "ATP", "Prota", "Prosem", "Modul Ajar", "Buku Teks", "Lain-lain", "CP, TP, dan ATP", "Prota dan Prosem"] },
         "driveUrl": { "type": "string", "minLength": 8, "maxLength": 500, "pattern": "^https?://.+" },
         "gradeLevel": { "type": "string", "enum": ["Semua", "Fase E", "Fase F", "7", "8", "9", "10", "11", "12"] },
         "semester": { "type": "string", "enum": ["Ganjil", "Genap", "Tahunan"] },

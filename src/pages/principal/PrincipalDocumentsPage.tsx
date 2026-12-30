@@ -1,6 +1,8 @@
 import { collection, getDocs, limit, orderBy, query } from 'firebase/firestore';
 import {
+  Archive,
   BookMarked,
+  CalendarDays,
   CalendarRange,
   Check,
   Copy,
@@ -8,16 +10,18 @@ import {
   FileSpreadsheet,
   FileText,
   FolderOpen,
+  ListOrdered,
   Search,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { auth, db, handleFirestoreError, OperationType } from '../../lib/firebase';
 import {
   formatDocumentPhaseLabel,
+  normalizeDocumentCategory,
   normalizeDocumentPhase,
   type AcademicSettings,
   type AdminDocument,
-  type AdminDocumentCategory,
+  type AdminDocumentActiveCategory,
   type AdminDocumentPhase,
   type AdminDocumentSemester,
 } from '../../types/lms';
@@ -27,27 +31,39 @@ interface PrincipalDocumentsPageProps {
 }
 
 const CATEGORIES: {
-  id: AdminDocumentCategory;
+  id: AdminDocumentActiveCategory;
   label: string;
   shortDesc: string;
   icon: typeof FileText;
 }[] = [
   {
-    id: 'CP, TP, dan ATP',
-    label: 'CP, TP, dan ATP',
-    shortDesc: 'Capaian, Tujuan & Alur Pembelajaran',
+    id: 'CP dan TP',
+    label: 'CP dan TP',
+    shortDesc: 'Capaian & Tujuan Pembelajaran',
     icon: FileText,
   },
   {
-    id: 'Prota dan Prosem',
-    label: 'Prota dan Prosem',
-    shortDesc: 'Program Tahunan & Semester',
+    id: 'ATP',
+    label: 'ATP',
+    shortDesc: 'Alur Tujuan Pembelajaran',
+    icon: ListOrdered,
+  },
+  {
+    id: 'Prota',
+    label: 'Prota',
+    shortDesc: 'Program Tahunan',
     icon: CalendarRange,
+  },
+  {
+    id: 'Prosem',
+    label: 'Prosem',
+    shortDesc: 'Program Semester',
+    icon: CalendarDays,
   },
   {
     id: 'Modul Ajar',
     label: 'Modul Ajar',
-    shortDesc: 'Perangkat & Rencana Pembelajaran',
+    shortDesc: 'Perangkat & Rencana Ajar',
     icon: FileSpreadsheet,
   },
   {
@@ -55,6 +71,12 @@ const CATEGORIES: {
     label: 'Buku Teks',
     shortDesc: 'Buku Guru, Siswa & Referensi',
     icon: BookMarked,
+  },
+  {
+    id: 'Lain-lain',
+    label: 'Lain-lain',
+    shortDesc: 'Berkas & Dokumen Lainnya',
+    icon: Archive,
   },
 ];
 
@@ -79,7 +101,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
   const [docs, setDocs] = useState<AdminDocument[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState<'all' | AdminDocumentCategory>('all');
+  const [categoryFilter, setCategoryFilter] = useState<'all' | AdminDocumentActiveCategory>('all');
   const [gradeFilter, setGradeFilter] = useState<'all' | AdminDocumentPhase>('all');
   const [semesterFilter, setSemesterFilter] = useState<'all' | AdminDocumentSemester>('all');
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -123,14 +145,18 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
   };
 
   const countsByCategory = useMemo(() => {
-    const counts: Record<AdminDocumentCategory, number> = {
-      'CP, TP, dan ATP': 0,
-      'Prota dan Prosem': 0,
+    const counts: Record<AdminDocumentActiveCategory, number> = {
+      'CP dan TP': 0,
+      ATP: 0,
+      Prota: 0,
+      Prosem: 0,
       'Modul Ajar': 0,
       'Buku Teks': 0,
+      'Lain-lain': 0,
     };
     docs.forEach((d) => {
-      if (d.category in counts) counts[d.category] += 1;
+      const key = normalizeDocumentCategory(d.category);
+      if (key in counts) counts[key] += 1;
     });
     return counts;
   }, [docs]);
@@ -138,7 +164,9 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return docs.filter((item) => {
-      if (categoryFilter !== 'all' && item.category !== categoryFilter) return false;
+      if (categoryFilter !== 'all' && normalizeDocumentCategory(item.category) !== categoryFilter) {
+        return false;
+      }
       if (gradeFilter !== 'all' && normalizeDocumentPhase(item.gradeLevel) !== gradeFilter) return false;
       if (semesterFilter !== 'all' && item.semester !== semesterFilter) return false;
       if (q) {
@@ -161,8 +189,8 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
         </p>
       </div>
 
-      {/* 4 Interactive Category Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Interactive Category Summary Cards */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
         {CATEGORIES.map((cat) => {
           const Icon = cat.icon;
           const active = categoryFilter === cat.id;
@@ -173,10 +201,10 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
               onClick={() =>
                 setCategoryFilter((prev) => (prev === cat.id ? 'all' : cat.id))
               }
-              className={`text-left glass-panel rounded-xl p-5 space-y-2 transition-all cursor-pointer ${
+              className={`text-left glass-panel rounded-xl p-4 space-y-2 transition-all cursor-pointer ${
                 active
-                  ? 'ring-2 ring-blue-600 dark:ring-blue-400'
-                  : 'hover:bg-white/75 dark:hover:bg-slate-900/70'
+                  ? 'ring-2 ring-navy-800 dark:ring-amber-400'
+                  : 'hover:bg-white/75 dark:hover:bg-white/[0.04]'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
@@ -184,7 +212,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
                   className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                     active
                       ? 'btn-gold font-semibold'
-                      : 'bg-blue-50 dark:bg-blue-950/60 text-amber-700 dark:text-amber-400'
+                      : 'bg-amber-500/12 dark:bg-amber-400/15 text-amber-700 dark:text-amber-400'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -222,7 +250,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
         <select
           aria-label="Filter kategori berkas"
           value={categoryFilter}
-          onChange={(e) => setCategoryFilter(e.target.value as 'all' | AdminDocumentCategory)}
+          onChange={(e) => setCategoryFilter(e.target.value as 'all' | AdminDocumentActiveCategory)}
           className="px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
         >
           <option value="all">Semua Kategori ({docs.length})</option>
@@ -316,7 +344,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
 
                     <td className="py-3.5 px-4">
                       <span className="inline-block text-xs font-medium px-2.5 py-0.5 rounded-md bg-amber-500/12 dark:bg-amber-400/15 text-amber-800 dark:text-amber-300 whitespace-nowrap">
-                        {item.category}
+                        {normalizeDocumentCategory(item.category)}
                       </span>
                     </td>
 

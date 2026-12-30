@@ -245,11 +245,25 @@ export interface StudentAssessmentProgress {
   updatedAt?: Timestamp;
 }
 
-export type AdminDocumentCategory =
-  | 'CP, TP, dan ATP'
-  | 'Prota dan Prosem'
+export type AdminDocumentActiveCategory =
+  | 'CP dan TP'
+  | 'ATP'
+  | 'Prota'
+  | 'Prosem'
   | 'Modul Ajar'
-  | 'Buku Teks';
+  | 'Buku Teks'
+  | 'Lain-lain';
+
+export type AdminDocumentCategory =
+  | AdminDocumentActiveCategory
+  | 'CP, TP, dan ATP'
+  | 'Prota dan Prosem';
+
+export function normalizeDocumentCategory(value: AdminDocumentCategory): AdminDocumentActiveCategory {
+  if (value === 'CP, TP, dan ATP') return 'CP dan TP';
+  if (value === 'Prota dan Prosem') return 'Prota';
+  return value;
+}
 
 export type AdminDocumentGrade =
   | 'Semua'
