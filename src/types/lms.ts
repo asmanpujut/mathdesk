@@ -251,8 +251,32 @@ export type AdminDocumentCategory =
   | 'Modul Ajar'
   | 'Buku Teks';
 
-export type AdminDocumentGrade = 'Semua' | '7' | '8' | '9' | '10' | '11' | '12';
+export type AdminDocumentGrade =
+  | 'Semua'
+  | 'Fase E'
+  | 'Fase F'
+  | '7'
+  | '8'
+  | '9'
+  | '10'
+  | '11'
+  | '12';
+export type AdminDocumentPhase = 'Semua' | 'Fase E' | 'Fase F';
 export type AdminDocumentSemester = 'Ganjil' | 'Genap' | 'Tahunan';
+
+export function normalizeDocumentPhase(value: AdminDocumentGrade): AdminDocumentPhase {
+  if (value === 'Fase E' || value === '10') return 'Fase E';
+  if (value === 'Fase F' || value === '11' || value === '12') return 'Fase F';
+  return 'Semua';
+}
+
+export function formatDocumentPhaseLabel(value: AdminDocumentGrade): string {
+  const phase = normalizeDocumentPhase(value);
+  if (phase === 'Fase E') return 'Fase E (Kelas X)';
+  if (phase === 'Fase F') return 'Fase F (Kelas XI–XII)';
+  if (value === '7' || value === '8' || value === '9') return `Kelas ${value}`;
+  return 'Semua Fase';
+}
 
 export interface AdminDocument {
   id: string;

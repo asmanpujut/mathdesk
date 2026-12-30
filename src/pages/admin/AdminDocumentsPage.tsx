@@ -31,10 +31,12 @@ import { useAuth } from '../../contexts/AuthContext';
 import { auth, db, handleFirestoreError, OperationType } from '../../lib/firebase';
 import {
   FIELD_LIMITS,
+  formatDocumentPhaseLabel,
+  normalizeDocumentPhase,
   type AcademicSettings,
   type AdminDocument,
   type AdminDocumentCategory,
-  type AdminDocumentGrade,
+  type AdminDocumentPhase,
   type AdminDocumentSemester,
 } from '../../types/lms';
 
@@ -74,7 +76,7 @@ const CATEGORIES: {
   },
 ];
 
-const GRADE_OPTIONS: AdminDocumentGrade[] = ['Semua', '7', '8', '9', '10', '11', '12'];
+const PHASE_OPTIONS: AdminDocumentPhase[] = ['Semua', 'Fase E', 'Fase F'];
 const SEMESTER_OPTIONS: AdminDocumentSemester[] = ['Tahunan', 'Ganjil', 'Genap'];
 
 function isValidHttpUrl(raw: string): boolean {
@@ -108,7 +110,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<'all' | AdminDocumentCategory>('all');
-  const [gradeFilter, setGradeFilter] = useState<'all' | AdminDocumentGrade>('all');
+  const [gradeFilter, setGradeFilter] = useState<'all' | AdminDocumentPhase>('all');
   const [semesterFilter, setSemesterFilter] = useState<'all' | AdminDocumentSemester>('all');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -119,7 +121,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState<AdminDocumentCategory>('CP, TP, dan ATP');
   const [driveUrl, setDriveUrl] = useState('');
-  const [gradeLevel, setGradeLevel] = useState<AdminDocumentGrade>('Semua');
+  const [gradeLevel, setGradeLevel] = useState<AdminDocumentPhase>('Semua');
   const [semester, setSemester] = useState<AdminDocumentSemester>('Tahunan');
   const [academicYear, setAcademicYear] = useState(academicSettings.academicYear);
   const [description, setDescription] = useState('');
@@ -184,7 +186,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
     setTitle(item.title);
     setCategory(item.category);
     setDriveUrl(item.driveUrl);
-    setGradeLevel(item.gradeLevel);
+    setGradeLevel(normalizeDocumentPhase(item.gradeLevel));
     setSemester(item.semester);
     setAcademicYear(item.academicYear || academicSettings.academicYear);
     setDescription(item.description || '');
@@ -298,7 +300,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
     const q = searchQuery.trim().toLowerCase();
     return docs.filter((item) => {
       if (categoryFilter !== 'all' && item.category !== categoryFilter) return false;
-      if (gradeFilter !== 'all' && item.gradeLevel !== gradeFilter) return false;
+      if (gradeFilter !== 'all' && normalizeDocumentPhase(item.gradeLevel) !== gradeFilter) return false;
       if (semesterFilter !== 'all' && item.semester !== semesterFilter) return false;
       if (q) {
         const hay = `${item.title} ${item.category} ${item.description || ''} ${item.academicYear || ''}`.toLowerCase();
@@ -414,15 +416,19 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
         </select>
 
         <select
-          aria-label="Filter tingkat kelas"
+          aria-label="Filter fase"
           value={gradeFilter}
-          onChange={(e) => setGradeFilter(e.target.value as 'all' | AdminDocumentGrade)}
+          onChange={(e) => setGradeFilter(e.target.value as 'all' | AdminDocumentPhase)}
           className="px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
         >
-          <option value="all">Semua Tingkat</option>
-          {GRADE_OPTIONS.map((g) => (
-            <option key={g} value={g}>
-              {g === 'Semua' ? 'Umum / Semua Kelas' : `Kelas ${g}`}
+          <option value="all">Semua Fase</option>
+          {PHASE_OPTIONS.map((p) => (
+            <option key={p} value={p}>
+              {p === 'Semua'
+                ? 'Umum / Semua Fase'
+                : p === 'Fase E'
+                ? 'Fase E (Kelas X)'
+                : 'Fase F (Kelas XI–XII)'}
             </option>
           ))}
         </select>
@@ -476,7 +482,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                 <tr className="glass-subtle border-b border-slate-300/45 dark:border-slate-700/45 text-xs font-medium text-slate-500 dark:text-slate-400">
                   <th className="py-3 px-4 min-w-[240px]">Judul Berkas</th>
                   <th className="py-3 px-4 min-w-[150px]">Kategori</th>
-                  <th className="py-3 px-4 min-w-[140px]">Kelas &amp; Periode</th>
+                  <th className="py-3 px-4 min-w-[140px]">Fase &amp; Periode</th>
                   <th className="py-3 px-4 min-w-[160px]">Tautan Google Drive</th>
                   <th className="py-3 px-4 text-right min-w-[100px]">Aksi</th>
                 </tr>
@@ -506,9 +512,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
 
                     <td className="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300 tabular-nums space-y-0.5">
                       <p className="font-medium text-navy-800 dark:text-slate-200">
-                        {item.gradeLevel === 'Semua'
-                          ? 'Semua Kelas'
-                          : `Kelas ${item.gradeLevel}`}
+                        {formatDocumentPhaseLabel(item.gradeLevel)}
                       </p>
                       <p className="text-slate-500 dark:text-slate-400">
                         {item.semester === 'Tahunan' ? 'Tahunan' : `Sem. ${item.semester}`}
@@ -585,7 +589,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
         >
           <form
             onSubmit={handleSave}
-            className="w-full max-w-lg glass-modal rounded-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-xl glass-modal rounded-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between border-b border-slate-300/45 dark:border-slate-700/45 pb-3">
               <h2 className="font-display text-lg font-bold text-navy-900 print:text-black dark:text-slate-100">
@@ -619,7 +623,7 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                 type="text"
                 required
                 maxLength={FIELD_LIMITS.ADMIN_DOC_TITLE_MAX}
-                placeholder="Contoh: Modul Ajar Fungsi Kuadrat Kelas X"
+                placeholder="Contoh: Modul Ajar Fungsi Kuadrat Fase E"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400/70"
@@ -677,17 +681,21 @@ export function AdminDocumentsPage({ academicSettings }: AdminDocumentsPageProps
                   htmlFor="doc-grade"
                   className="block text-xs font-medium text-navy-700 dark:text-slate-300 mb-1"
                 >
-                  Tingkat / Kelas
+                  Fase
                 </label>
                 <select
                   id="doc-grade"
                   value={gradeLevel}
-                  onChange={(e) => setGradeLevel(e.target.value as AdminDocumentGrade)}
+                  onChange={(e) => setGradeLevel(e.target.value as AdminDocumentPhase)}
                   className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
                 >
-                  {GRADE_OPTIONS.map((g) => (
-                    <option key={g} value={g}>
-                      {g === 'Semua' ? 'Semua Kelas' : `Kelas ${g}`}
+                  {PHASE_OPTIONS.map((p) => (
+                    <option key={p} value={p}>
+                      {p === 'Semua'
+                        ? 'Semua Fase'
+                        : p === 'Fase E'
+                        ? 'Fase E (Kelas X)'
+                        : 'Fase F (Kelas XI–XII)'}
                     </option>
                   ))}
                 </select>

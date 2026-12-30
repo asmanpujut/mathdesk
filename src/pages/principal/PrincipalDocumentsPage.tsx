@@ -12,12 +12,14 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { auth, db, handleFirestoreError, OperationType } from '../../lib/firebase';
-import type {
-  AcademicSettings,
-  AdminDocument,
-  AdminDocumentCategory,
-  AdminDocumentGrade,
-  AdminDocumentSemester,
+import {
+  formatDocumentPhaseLabel,
+  normalizeDocumentPhase,
+  type AcademicSettings,
+  type AdminDocument,
+  type AdminDocumentCategory,
+  type AdminDocumentPhase,
+  type AdminDocumentSemester,
 } from '../../types/lms';
 
 interface PrincipalDocumentsPageProps {
@@ -56,7 +58,7 @@ const CATEGORIES: {
   },
 ];
 
-const GRADE_OPTIONS: AdminDocumentGrade[] = ['Semua', '7', '8', '9', '10', '11', '12'];
+const PHASE_OPTIONS: AdminDocumentPhase[] = ['Semua', 'Fase E', 'Fase F'];
 const SEMESTER_OPTIONS: AdminDocumentSemester[] = ['Tahunan', 'Ganjil', 'Genap'];
 
 function isGoogleDriveUrl(raw: string): boolean {
@@ -78,7 +80,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<'all' | AdminDocumentCategory>('all');
-  const [gradeFilter, setGradeFilter] = useState<'all' | AdminDocumentGrade>('all');
+  const [gradeFilter, setGradeFilter] = useState<'all' | AdminDocumentPhase>('all');
   const [semesterFilter, setSemesterFilter] = useState<'all' | AdminDocumentSemester>('all');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -137,7 +139,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
     const q = searchQuery.trim().toLowerCase();
     return docs.filter((item) => {
       if (categoryFilter !== 'all' && item.category !== categoryFilter) return false;
-      if (gradeFilter !== 'all' && item.gradeLevel !== gradeFilter) return false;
+      if (gradeFilter !== 'all' && normalizeDocumentPhase(item.gradeLevel) !== gradeFilter) return false;
       if (semesterFilter !== 'all' && item.semester !== semesterFilter) return false;
       if (q) {
         const hay = `${item.title} ${item.category} ${item.description || ''} ${item.academicYear || ''}`.toLowerCase();
@@ -232,15 +234,19 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
         </select>
 
         <select
-          aria-label="Filter tingkat kelas"
+          aria-label="Filter fase"
           value={gradeFilter}
-          onChange={(e) => setGradeFilter(e.target.value as 'all' | AdminDocumentGrade)}
+          onChange={(e) => setGradeFilter(e.target.value as 'all' | AdminDocumentPhase)}
           className="px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg"
         >
-          <option value="all">Semua Tingkat</option>
-          {GRADE_OPTIONS.map((g) => (
-            <option key={g} value={g}>
-              {g === 'Semua' ? 'Umum / Semua Kelas' : `Kelas ${g}`}
+          <option value="all">Semua Fase</option>
+          {PHASE_OPTIONS.map((p) => (
+            <option key={p} value={p}>
+              {p === 'Semua'
+                ? 'Umum / Semua Fase'
+                : p === 'Fase E'
+                ? 'Fase E (Kelas X)'
+                : 'Fase F (Kelas XI–XII)'}
             </option>
           ))}
         </select>
@@ -287,7 +293,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
                 <tr className="glass-subtle border-b border-slate-300/45 dark:border-slate-700/45 text-xs font-medium text-slate-500 dark:text-slate-400">
                   <th className="py-3 px-4 min-w-[240px]">Judul Berkas</th>
                   <th className="py-3 px-4 min-w-[150px]">Kategori</th>
-                  <th className="py-3 px-4 min-w-[140px]">Kelas &amp; Periode</th>
+                  <th className="py-3 px-4 min-w-[140px]">Fase &amp; Periode</th>
                   <th className="py-3 px-4 min-w-[170px]">Tautan Google Drive</th>
                 </tr>
               </thead>
@@ -316,9 +322,7 @@ export function PrincipalDocumentsPage({ academicSettings }: PrincipalDocumentsP
 
                     <td className="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-300 tabular-nums space-y-0.5">
                       <p className="font-medium text-navy-800 dark:text-slate-200">
-                        {item.gradeLevel === 'Semua'
-                          ? 'Semua Kelas'
-                          : `Kelas ${item.gradeLevel}`}
+                        {formatDocumentPhaseLabel(item.gradeLevel)}
                       </p>
                       <p className="text-slate-500 dark:text-slate-400">
                         {item.semester === 'Tahunan' ? 'Tahunan' : `Sem. ${item.semester}`}

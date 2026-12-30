@@ -363,7 +363,7 @@ service cloud.firestore {
         && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
         && data.category in ['CP, TP, dan ATP', 'Prota dan Prosem', 'Modul Ajar', 'Buku Teks']
         && data.driveUrl is string && data.driveUrl.size() >= 8 && data.driveUrl.size() <= 500 && data.driveUrl.matches('^https?://.+')
-        && data.gradeLevel in ['Semua', '7', '8', '9', '10', '11', '12']
+        && data.gradeLevel in ['Semua', 'Fase E', 'Fase F', '7', '8', '9', '10', '11', '12']
         && data.semester in ['Ganjil', 'Genap', 'Tahunan']
         && (!('academicYear' in data) || (data.academicYear is string && data.academicYear.size() <= 20))
         && (!('description' in data) || (data.description is string && data.description.size() <= 1000))
