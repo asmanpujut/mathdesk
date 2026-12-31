@@ -311,9 +311,11 @@ service cloud.firestore {
 
     function isValidAcademicSettings(data) {
       return data.keys().hasAll(['activeSemester', 'academicYear', 'updatedBy', 'updatedAt'])
-        && data.keys().hasOnly(['activeSemester', 'academicYear', 'updatedBy', 'updatedAt'])
+        && data.keys().hasOnly(['activeSemester', 'academicYear', 'teacherName', 'teacherNip', 'updatedBy', 'updatedAt'])
         && data.activeSemester in ['Ganjil', 'Genap']
         && data.academicYear is string && data.academicYear.size() >= 4 && data.academicYear.size() <= 20
+        && (!('teacherName' in data) || (data.teacherName is string && data.teacherName.size() <= 120))
+        && (!('teacherNip' in data) || (data.teacherNip is string && data.teacherNip.size() <= 40))
         && isValidId(data.updatedBy)
         && data.updatedAt is timestamp;
     }

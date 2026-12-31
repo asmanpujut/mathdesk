@@ -81,12 +81,18 @@ export function AdminSettingsPage({
 
     setSavingSemester(true);
     try {
-      await setDoc(doc(db, 'app_settings', 'academic'), {
-        activeSemester: semesterDraft,
-        academicYear: cleanYear,
-        updatedBy: profile.uid,
-        updatedAt: serverTimestamp(),
-      });
+      await setDoc(
+        doc(db, 'app_settings', 'academic'),
+        {
+          activeSemester: semesterDraft,
+          academicYear: cleanYear,
+          teacherName: (academicSettings.teacherName || profile.displayName || '').trim().slice(0, FIELD_LIMITS.DISPLAY_NAME_MAX),
+          teacherNip: (academicSettings.teacherNip || profile.identityNumber || '').trim().slice(0, FIELD_LIMITS.IDENTITY_NUMBER_MAX),
+          updatedBy: profile.uid,
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
 
       if (syncToClasses && classes.length > 0) {
         const batch = writeBatch(db);

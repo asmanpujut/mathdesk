@@ -68,7 +68,7 @@ export function AttendanceRecapPanel({
   lowThreshold = 85,
 }: AttendanceRecapPanelProps) {
   const { profile } = useAuth();
-  const mathTeacher = resolveMathTeacherInfo(profile);
+  const mathTeacher = resolveMathTeacherInfo(profile, academicSettings);
   const [mode, setMode] = useState<AttendanceRecapMode>('monthly');
   const [selectedSemester, setSelectedSemester] = useState<SemesterType>(
     academicSettings.activeSemester

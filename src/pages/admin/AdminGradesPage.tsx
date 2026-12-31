@@ -78,7 +78,7 @@ const DEFAULT_WEIGHTS: GradeWeights = PPA_2025_DEFAULT_WEIGHTS;
 
 export function AdminGradesPage({ classes, academicSettings, appName = 'MathDesk' }: AdminGradesPageProps) {
   const { profile } = useAuth();
-  const mathTeacher = resolveMathTeacherInfo(profile);
+  const mathTeacher = resolveMathTeacherInfo(profile, academicSettings);
   const [selectedClassId, setSelectedClassId] = useState('');
   const [students, setStudents] = useState<ClassStudent[]>([]);
   const [config, setConfig] = useState<GradeConfig | null>(null);

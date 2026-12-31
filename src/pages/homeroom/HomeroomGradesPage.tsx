@@ -45,7 +45,7 @@ export function HomeroomGradesPage({
   appName = 'MathDesk',
 }: HomeroomGradesPageProps) {
   const { effectiveClassId, profile } = useAuth();
-  const mathTeacher = resolveMathTeacherInfo(profile);
+  const mathTeacher = resolveMathTeacherInfo(profile, academicSettings);
   const [students, setStudents] = useState<ClassStudent[]>([]);
   const [finalGrades, setFinalGrades] = useState<FinalGrade[]>([]);
   const [kktpApproach, setKktpApproach] = useState<KktpApproach>('interval');

@@ -1,4 +1,4 @@
-import { collection, doc, getCountFromServer, query, serverTimestamp, updateDoc, where } from 'firebase/firestore';
+import { collection, doc, getCountFromServer, query, serverTimestamp, setDoc, updateDoc, where } from 'firebase/firestore';
 import {
   ArrowRight,
   Award,
@@ -24,6 +24,7 @@ interface AdminProfilePageProps {
   academicSettings: AcademicSettings;
   appIdentity: AppIdentity;
   onNavigate: (route: NavRoute) => void;
+  onRefreshAcademicSettings?: () => Promise<void>;
 }
 
 export function AdminProfilePage({
@@ -31,6 +32,7 @@ export function AdminProfilePage({
   academicSettings,
   appIdentity,
   onNavigate,
+  onRefreshAcademicSettings,
 }: AdminProfilePageProps) {
   const { firebaseUser, profile, refreshProfile } = useAuth();
   const [displayName, setDisplayName] = useState(profile?.displayName || '');
@@ -116,8 +118,21 @@ export function AdminProfilePage({
       } catch {
         // Ignore storage errors
       }
+      await setDoc(
+        doc(db, 'app_settings', 'academic'),
+        {
+          activeSemester: academicSettings.activeSemester,
+          academicYear: academicSettings.academicYear,
+          teacherName: cleanName,
+          teacherNip: cleanIdentity,
+          updatedBy: profile.uid,
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
       await refreshProfile();
-      setFeedback('Profil guru berhasil diperbarui.');
+      await onRefreshAcademicSettings?.();
+      setFeedback('Profil guru berhasil diperbarui & disinkronkan ke cetak PDF.');
       setTimeout(() => setFeedback(null), 4000);
     } catch (err) {
       if (!auth.currentUser) return;
@@ -216,6 +231,9 @@ export function AdminProfilePage({
                 placeholder="Contoh: 19900101 201501 1 001"
                 className="w-full px-3 py-2 text-sm glass-input text-navy-900 dark:text-slate-100 border rounded-lg tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400/70"
               />
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                Otomatis ditampilkan pada tanda tangan cetak/unduh PDF rekap absensi dan rekap nilai.
+              </p>
             </div>
 
             <div>

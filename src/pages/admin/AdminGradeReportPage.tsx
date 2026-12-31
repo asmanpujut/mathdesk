@@ -41,7 +41,7 @@ export function AdminGradeReportPage({
   appName = 'MathDesk',
 }: AdminGradeReportPageProps) {
   const { profile } = useAuth();
-  const mathTeacher = resolveMathTeacherInfo(profile);
+  const mathTeacher = resolveMathTeacherInfo(profile, academicSettings);
   const [selectedClassId, setSelectedClassId] = useState<string>(classes[0]?.id || '');
   const [students, setStudents] = useState<ClassStudent[]>([]);
   const [finalGrades, setFinalGrades] = useState<FinalGrade[]>([]);

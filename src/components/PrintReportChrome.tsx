@@ -2,6 +2,7 @@ import {
   DEFAULT_CITY,
   DEFAULT_SCHOOL_NAME,
   formatIndonesianDate,
+  formatNipLabel,
 } from '../lib/pdfPrintHelpers';
 
 interface PrintHeaderBlockProps {
@@ -66,11 +67,9 @@ export function PrintSignatureBlock({
         <p className="font-bold underline decoration-[#102a5c] underline-offset-2 text-black">
           {teacherName}
         </p>
-        {teacherNip && teacherNip.trim() !== '' && (
-          <p className="text-[10px] text-slate-700 mt-0.5">
-            NIP. {teacherNip.trim()}
-          </p>
-        )}
+        <p className="text-[10px] text-slate-700 mt-0.5 tabular-nums">
+          {formatNipLabel(teacherNip)}
+        </p>
       </div>
     </div>
   );

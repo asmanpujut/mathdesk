@@ -22,7 +22,7 @@ export function OverallExportPanel({
   appName,
 }: OverallExportPanelProps) {
   const { profile } = useAuth();
-  const mathTeacher = resolveMathTeacherInfo(profile);
+  const mathTeacher = resolveMathTeacherInfo(profile, academicSettings);
   const [busyFormat, setBusyFormat] = useState<'excel' | 'pdf' | 'preview' | null>(null);
   const [previewData, setPreviewData] = useState<OverallRecapDataset | null>(null);
   const [showPreview, setShowPreview] = useState(false);

@@ -206,6 +206,8 @@ export type SemesterType = 'Ganjil' | 'Genap';
 export interface AcademicSettings {
   activeSemester: SemesterType;
   academicYear: string;
+  teacherName?: string;
+  teacherNip?: string;
   updatedBy?: string;
   updatedAt?: Timestamp;
 }

@@ -1,4 +1,4 @@
-import { collection, doc, getDoc, getDocs, limit, orderBy, query } from 'firebase/firestore';
+import { collection, doc, getDoc, getDocs, limit, orderBy, query, serverTimestamp, setDoc } from 'firebase/firestore';
 import { useCallback, useEffect, useState } from 'react';
 import { AppShell, type NavRoute } from './components/AppShell';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -130,23 +130,62 @@ function MainRouter() {
       if (!auth.currentUser) return;
       if (snap.exists()) {
         const data = snap.data() as Partial<AcademicSettings>;
-        setAcademicSettings({
+        const nextSettings: AcademicSettings = {
           activeSemester: data.activeSemester === 'Genap' ? 'Genap' : 'Ganjil',
           academicYear:
             typeof data.academicYear === 'string' && data.academicYear.trim().length >= 4
               ? data.academicYear.trim()
               : DEFAULT_ACADEMIC_SETTINGS.academicYear,
+          teacherName:
+            typeof data.teacherName === 'string' ? data.teacherName.trim().slice(0, 120) : '',
+          teacherNip:
+            typeof data.teacherNip === 'string' ? data.teacherNip.trim().slice(0, 40) : '',
           updatedBy: data.updatedBy,
           updatedAt: data.updatedAt,
-        });
+        };
+        setAcademicSettings(nextSettings);
+
+        // One-time silent sync so Admin's existing name/NIP is available to all roles for PDF prints
+        if (profile.role === 'admin' && profile.uid) {
+          const pName = (profile.displayName || '').trim().slice(0, 120);
+          const pNip = (profile.identityNumber || '').trim().slice(0, 40);
+          if ((pName && pName !== nextSettings.teacherName) || (pNip && pNip !== nextSettings.teacherNip)) {
+            setDoc(
+              doc(db, 'app_settings', 'academic'),
+              {
+                activeSemester: nextSettings.activeSemester,
+                academicYear: nextSettings.academicYear,
+                teacherName: pName || nextSettings.teacherName || '',
+                teacherNip: pNip || nextSettings.teacherNip || '',
+                updatedBy: profile.uid,
+                updatedAt: serverTimestamp(),
+              },
+              { merge: true }
+            )
+              .then(() => {
+                setAcademicSettings((prev) => ({
+                  ...prev,
+                  teacherName: pName || prev.teacherName,
+                  teacherNip: pNip || prev.teacherNip,
+                }));
+              })
+              .catch(() => {
+                // Ignore silent sync errors if offline
+              });
+          }
+        }
       } else {
-        setAcademicSettings(DEFAULT_ACADEMIC_SETTINGS);
+        setAcademicSettings({
+          ...DEFAULT_ACADEMIC_SETTINGS,
+          teacherName: profile.role === 'admin' ? (profile.displayName || '').trim() : '',
+          teacherNip: profile.role === 'admin' ? (profile.identityNumber || '').trim() : '',
+        });
       }
     } catch (error) {
       if (!auth.currentUser) return;
       handleFirestoreError(error, OperationType.GET, 'app_settings/academic');
     }
-  }, [authReady, firebaseUser, profile?.isActive]);
+  }, [authReady, firebaseUser, profile?.isActive, profile?.role, profile?.uid, profile?.displayName, profile?.identityNumber]);
 
   const loadClasses = useCallback(async () => {
     if (!authReady || !firebaseUser || !auth.currentUser || !profile?.isActive) {
@@ -338,6 +377,7 @@ function MainRouter() {
               academicSettings={academicSettings}
               appIdentity={appIdentity}
               onNavigate={setActiveRoute}
+              onRefreshAcademicSettings={loadAcademicSettings}
             />
           );
         case 'dashboard':

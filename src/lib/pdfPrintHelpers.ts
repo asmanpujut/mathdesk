@@ -1,5 +1,5 @@
 import type jsPDF from 'jspdf';
-import type { UserProfile } from '../types/lms';
+import type { AcademicSettings, UserProfile } from '../types/lms';
 
 export const DEFAULT_SCHOOL_NAME = 'SMA Negeri 2 Pujut';
 export const DEFAULT_CITY = 'Pujut';
@@ -32,16 +32,29 @@ export function formatIndonesianDate(date: Date = new Date()): string {
   return `${day} ${month} ${year}`;
 }
 
-export function resolveMathTeacherInfo(profile?: UserProfile | null): MathTeacherInfo {
-  if (profile?.role === 'admin' && profile.displayName?.trim()) {
-    return {
-      name: profile.displayName.trim(),
-      nip: (profile.identityNumber || '').trim(),
-    };
+export function formatNipLabel(rawNip?: string): string {
+  const trimmed = (rawNip || '').trim();
+  if (!trimmed) return 'NIP. ..............................';
+  if (/^nuptk[\s.:-]*/i.test(trimmed)) {
+    const cleaned = trimmed.replace(/^nuptk[\s.:-]*/i, '').trim();
+    return cleaned ? `NUPTK. ${cleaned}` : 'NIP. ..............................';
   }
+  const cleaned = trimmed.replace(/^nip[\s.:-]*/i, '').trim();
+  return cleaned ? `NIP. ${cleaned}` : 'NIP. ..............................';
+}
+
+export function resolveMathTeacherInfo(
+  profile?: UserProfile | null,
+  academicSettings?: AcademicSettings | null
+): MathTeacherInfo {
+  const adminName = profile?.role === 'admin' ? (profile.displayName || '').trim() : '';
+  const adminNip = profile?.role === 'admin' ? (profile.identityNumber || '').trim() : '';
+  const settingsName = (academicSettings?.teacherName || '').trim();
+  const settingsNip = (academicSettings?.teacherNip || '').trim();
+
   return {
-    name: DEFAULT_MATH_TEACHER_NAME,
-    nip: '',
+    name: adminName || settingsName || DEFAULT_MATH_TEACHER_NAME,
+    nip: adminNip || settingsNip || '',
   };
 }
 
@@ -145,7 +158,7 @@ export function drawPdfTeacherSignature(
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
 
-  const blockHeight = teacherNip ? 35 : 31;
+  const blockHeight = 35;
   let startY = afterTableY + 8;
 
   if (startY + blockHeight > pageHeight - footerReserve) {
@@ -185,15 +198,11 @@ export function drawPdfTeacherSignature(
   doc.setLineWidth(0.3);
   doc.line(sigX, nameY + 0.8, sigX + Math.max(textWidth, 38), nameY + 0.8);
 
-  if (teacherNip && teacherNip.trim()) {
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.5);
-    doc.setTextColor(51, 65, 85);
-    doc.text(`NIP. ${teacherNip.trim()}`, sigX, nameY + 5);
-    return nameY + 8;
-  }
-
-  return nameY + 4;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.5);
+  doc.setTextColor(51, 65, 85);
+  doc.text(formatNipLabel(teacherNip), sigX, nameY + 5);
+  return nameY + 8;
 }
 
 export function drawPdfPageFooters(
