@@ -5,6 +5,7 @@ import { Ppa2025ReferencePanel } from '../../components/Ppa2025ReferencePanel';
 import { useAuth } from '../../contexts/AuthContext';
 import { exportRowsToCSV, exportRowsToExcel, printReport } from '../../lib/export';
 import { auth, db, handleFirestoreError, OperationType } from '../../lib/firebase';
+import { normalizeStudentsByName } from '../../lib/studentOrder';
 import {
   evaluateKktpResult,
   generateCompetencyDescription,
@@ -63,7 +64,7 @@ export function HomeroomGradesPage({ classes }: HomeroomGradesPageProps) {
         ]);
         if (!auth.currentUser) return;
 
-        setStudents(stSnap.docs.map((d) => d.data() as ClassStudent));
+        setStudents(normalizeStudentsByName(stSnap.docs.map((d) => d.data() as ClassStudent)));
         setFinalGrades(
           fgSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<FinalGrade, 'id'>) }))
         );

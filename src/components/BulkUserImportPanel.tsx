@@ -406,22 +406,52 @@ export function BulkUserImportPanel({
     setParseError(null);
 
     try {
-      // Pre-compute starting absenNumber per target class for Siswa
+      // Pre-compute starting absenNumber and used numbers per target class for Siswa
       const classIdsUsed = Array.from(new Set(rows.map((r) => r.classId).filter(Boolean)));
       const nextAbsenByClass = new Map<string, number>();
+      const usedAbsenByClass = new Map<string, Set<number>>();
       if (role === 'siswa') {
         for (const cid of classIdsUsed) {
           const stSnap = await getDocs(query(collection(db, 'classes', cid, 'students'), limit(500)));
           let maxAbsen = 0;
+          const usedSet = new Set<number>();
           stSnap.docs.forEach((d) => {
             const st = d.data() as ClassStudent;
-            if (typeof st.absenNumber === 'number' && st.absenNumber > maxAbsen) {
-              maxAbsen = st.absenNumber;
+            if (typeof st.absenNumber === 'number' && Number.isInteger(st.absenNumber) && st.absenNumber >= 1) {
+              usedSet.add(st.absenNumber);
+              if (st.absenNumber > maxAbsen) {
+                maxAbsen = st.absenNumber;
+              }
             }
           });
+          usedAbsenByClass.set(cid, usedSet);
           nextAbsenByClass.set(cid, Math.max(maxAbsen, stSnap.size) + 1);
         }
       }
+
+      const allocateAbsen = (classId: string, preferred?: number): number => {
+        let usedSet = usedAbsenByClass.get(classId);
+        if (!usedSet) {
+          usedSet = new Set<number>();
+          usedAbsenByClass.set(classId, usedSet);
+        }
+        if (typeof preferred === 'number' && Number.isFinite(preferred) && preferred >= 1) {
+          const rounded = Math.min(500, Math.round(preferred));
+          if (!usedSet.has(rounded)) {
+            usedSet.add(rounded);
+            const curNext = nextAbsenByClass.get(classId) || 1;
+            if (rounded >= curNext) nextAbsenByClass.set(classId, rounded + 1);
+            return rounded;
+          }
+        }
+        let candidate = nextAbsenByClass.get(classId) || 1;
+        while (usedSet.has(candidate) && candidate < 500) {
+          candidate += 1;
+        }
+        usedSet.add(candidate);
+        nextAbsenByClass.set(classId, candidate + 1);
+        return Math.min(500, candidate);
+      };
 
       // Fast batch path for Roster-Only Siswa
       if (role === 'siswa' && studentMode === 'roster_only') {
@@ -437,14 +467,10 @@ export function BulkUserImportPanel({
               `manual_${Date.now()}_${i + idx}_${cleanName.slice(0, 12)}`
             );
             const parsedAbsen = Number(r.absenNumber);
-            const nextDefaultAbsen = nextAbsenByClass.get(r.classId) || 1;
-            const absenVal =
-              Number.isFinite(parsedAbsen) && parsedAbsen >= 1
-                ? Math.min(500, Math.round(parsedAbsen))
-                : nextDefaultAbsen;
-            if (!(Number.isFinite(parsedAbsen) && parsedAbsen >= 1)) {
-              nextAbsenByClass.set(r.classId, nextDefaultAbsen + 1);
-            }
+            const absenVal = allocateAbsen(
+              r.classId,
+              Number.isFinite(parsedAbsen) && parsedAbsen >= 1 ? parsedAbsen : undefined
+            );
 
             batch.set(doc(db, 'classes', r.classId, 'students', studentUid), {
               uid: studentUid,
@@ -506,14 +532,13 @@ export function BulkUserImportPanel({
           });
 
           if (role === 'siswa') {
-            const absenVal = nextAbsenByClass.get(row.classId) || 1;
-            nextAbsenByClass.set(row.classId, absenVal + 1);
+            const absenVal = allocateAbsen(row.classId);
 
             await setDoc(doc(db, 'classes', row.classId, 'students', created.uid), {
               uid: created.uid,
               displayName: cleanName,
               nis: cleanIdNum,
-              absenNumber: Math.min(500, absenVal),
+              absenNumber: absenVal,
             });
             affectedClasses.add(row.classId);
           } else {

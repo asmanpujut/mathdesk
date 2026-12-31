@@ -11,6 +11,7 @@ import { CalendarCheck } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { AttendanceRecapPanel } from '../../components/AttendanceRecapPanel';
 import { auth, db, handleFirestoreError, OperationType } from '../../lib/firebase';
+import { normalizeStudentsByName } from '../../lib/studentOrder';
 import type {
   AcademicSettings,
   AttendanceRecord,
@@ -84,7 +85,7 @@ export function PrincipalAttendancePage({
           ),
         ]);
         if (!auth.currentUser) return;
-        setStudents(stSnap.docs.map((d) => d.data() as ClassStudent));
+        setStudents(normalizeStudentsByName(stSnap.docs.map((d) => d.data() as ClassStudent)));
         setRecords(recSnap.docs.map((d) => d.data() as AttendanceRecord));
         setSessions(
           sessSnap.docs

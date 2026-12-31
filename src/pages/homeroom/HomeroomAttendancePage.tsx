@@ -11,6 +11,7 @@ import { useEffect, useState } from 'react';
 import { AttendanceRecapPanel } from '../../components/AttendanceRecapPanel';
 import { useAuth } from '../../contexts/AuthContext';
 import { auth, db, handleFirestoreError, OperationType } from '../../lib/firebase';
+import { normalizeStudentsByName } from '../../lib/studentOrder';
 import type {
   AcademicSettings,
   AttendanceRecord,
@@ -70,7 +71,7 @@ export function HomeroomAttendancePage({
           ),
         ]);
         if (!auth.currentUser) return;
-        setStudents(stSnap.docs.map((d) => d.data() as ClassStudent));
+        setStudents(normalizeStudentsByName(stSnap.docs.map((d) => d.data() as ClassStudent)));
         setSessions(
           sessSnap.docs
             .map((d) => ({ id: d.id, ...(d.data() as Omit<AttendanceSession, 'id'>) }))

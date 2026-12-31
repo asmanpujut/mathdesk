@@ -25,6 +25,11 @@ import {
   sanitizeId,
 } from '../../lib/firebase';
 import {
+  needsAlphabeticalAbsenRepair,
+  normalizeStudentsByName,
+  syncAlphabeticalAbsenInFirestore,
+} from '../../lib/studentOrder';
+import {
   FIELD_LIMITS,
   isLeadershipRole,
   type AcademicSettings,
@@ -180,12 +185,41 @@ export function AdminClassesPage({
         query(collection(db, 'classes', classId, 'students'), orderBy('absenNumber', 'asc'), limit(100))
       );
       if (!auth.currentUser) return;
-      const loaded = snap.docs.map((d) => d.data() as ClassStudent);
-      setClassStudents(loaded);
-      setAbsenNumber(loaded.length + 1);
+      const rawLoaded = snap.docs.map((d) => d.data() as ClassStudent);
+      const normalized = normalizeStudentsByName(rawLoaded);
+      setClassStudents(normalized);
+      setAbsenNumber(normalized.length + 1);
+
+      if (needsAlphabeticalAbsenRepair(rawLoaded)) {
+        syncAlphabeticalAbsenInFirestore(classId, rawLoaded).catch((err) => {
+          console.warn('Gagal menyinkronkan nomor urut absen:', err);
+        });
+      }
     } catch (error) {
       if (!auth.currentUser) return;
       handleFirestoreError(error, OperationType.LIST, `classes/${classId}/students`);
+    }
+  };
+
+  const handleSortRosterAlphabetically = async () => {
+    if (!selectedClassId || classStudents.length === 0) return;
+    setSaving(true);
+    try {
+      const { normalized, updatedCount } = await syncAlphabeticalAbsenInFirestore(
+        selectedClassId,
+        classStudents
+      );
+      setClassStudents(normalized);
+      setAbsenNumber(normalized.length + 1);
+      showNotice(
+        updatedCount > 0
+          ? `Nomor urut ${updatedCount} siswa diperbarui sesuai abjad (1–${normalized.length}).`
+          : `Nomor urut siswa sudah berurutan sesuai abjad (1–${normalized.length}).`
+      );
+    } catch (error) {
+      handleFirestoreError(error, OperationType.WRITE, `classes/${selectedClassId}/students`);
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -461,14 +495,30 @@ export function AdminClassesPage({
       }
 
       if (nextRole === 'siswa' && nextClassId && nextActive) {
-        const existingInRoster = classStudents.find((s) => s.uid === targetUser.uid);
+        const targetSnap = await getDocs(
+          query(collection(db, 'classes', nextClassId, 'students'), limit(500))
+        );
+        const existingDoc = targetSnap.docs.find((d) => d.id === targetUser.uid);
+        let assignedAbsen: number;
+        if (existingDoc) {
+          const prevNum = Number((existingDoc.data() as ClassStudent).absenNumber);
+          assignedAbsen = Number.isInteger(prevNum) && prevNum >= 1 ? prevNum : targetSnap.size + 1;
+        } else {
+          let maxAbsen = 0;
+          targetSnap.docs.forEach((d) => {
+            const num = Number((d.data() as ClassStudent).absenNumber);
+            if (Number.isFinite(num) && num > maxAbsen) maxAbsen = num;
+          });
+          assignedAbsen = Math.max(maxAbsen, targetSnap.size) + 1;
+        }
+
         await setDoc(doc(db, 'classes', nextClassId, 'students', targetUser.uid), {
           uid: targetUser.uid,
           displayName: nextName,
           nis: nextIdentity,
-          absenNumber: existingInRoster?.absenNumber ?? 1,
+          absenNumber: assignedAbsen,
         });
-        const snapCount = await getDocs(query(collection(db, 'classes', nextClassId, 'students'), limit(100)));
+        const snapCount = await getDocs(query(collection(db, 'classes', nextClassId, 'students'), limit(500)));
         await updateDoc(doc(db, 'classes', nextClassId), {
           studentCount: snapCount.size,
           updatedAt: serverTimestamp(),
@@ -868,14 +918,26 @@ export function AdminClassesPage({
                   Siswa yang terdaftar di sini muncul pada lembar Absensi dan Buku Nilai.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setActiveTab('bulk')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg transition-colors whitespace-nowrap"
-              >
-                <Users className="w-3.5 h-3.5" />
-                <span>Tambah Masal</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                {selectedClassId && classStudents.length > 0 && (
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={handleSortRosterAlphabetically}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-navy-700 dark:text-slate-200 rounded-lg transition-colors whitespace-nowrap disabled:opacity-60"
+                  >
+                    <span>Urutkan Abjad (1–{classStudents.length})</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('bulk')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 bg-amber-500/10 dark:bg-amber-400/15 border border-amber-500/35 dark:border-amber-400/35 hover:bg-amber-500/20 rounded-lg transition-colors whitespace-nowrap"
+                >
+                  <Users className="w-3.5 h-3.5" />
+                  <span>Tambah Masal</span>
+                </button>
+              </div>
             </div>
 
             {selectedClassId && (

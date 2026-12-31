@@ -12,6 +12,7 @@ import {
   PPA_2025_DEFAULT_WEIGHTS,
   sanitizeIntervalRanges,
 } from './grading';
+import { normalizeStudentsByName } from './studentOrder';
 import type {
   AcademicSettings,
   AttendanceRecord,
@@ -161,7 +162,7 @@ export async function loadOverallRecapData(
         ),
       ]);
 
-      const students = stSnap.docs.map((d) => d.data() as ClassStudent);
+      const students = normalizeStudentsByName(stSnap.docs.map((d) => d.data() as ClassStudent));
       const fgMap = new Map<string, FinalGrade>();
       fgSnap.docs.forEach((d) => {
         const fg = { id: d.id, ...(d.data() as Omit<FinalGrade, 'id'>) };

@@ -16,6 +16,11 @@ import { AttendanceRecapPanel } from '../../components/AttendanceRecapPanel';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { useAuth } from '../../contexts/AuthContext';
 import { auth, db, handleFirestoreError, OperationType, sanitizeId } from '../../lib/firebase';
+import {
+  normalizeStudentsByName,
+  needsAlphabeticalAbsenRepair,
+  syncAlphabeticalAbsenInFirestore,
+} from '../../lib/studentOrder';
 import type {
   AcademicSettings,
   AttendanceRecord,
@@ -95,8 +100,16 @@ export function AdminAttendancePage({
       ]);
       if (!auth.currentUser) return;
 
-      const loadedStudents = stSnap.docs.map((d) => d.data() as ClassStudent);
+      const rawStudents = stSnap.docs.map((d) => d.data() as ClassStudent);
+      const loadedStudents = normalizeStudentsByName(rawStudents);
       setStudents(loadedStudents);
+
+      if (profile?.role === 'admin' && needsAlphabeticalAbsenRepair(rawStudents)) {
+        // Auto-repair duplicate/misordered absenNumber in Firestore silently
+        syncAlphabeticalAbsenInFirestore(classId, rawStudents).catch((err) => {
+          console.warn('Gagal menyinkronkan nomor urut absen:', err);
+        });
+      }
 
       const loadedSessions = sessSnap.docs
         .map((d) => ({ id: d.id, ...(d.data() as Omit<AttendanceSession, 'id'>) }))

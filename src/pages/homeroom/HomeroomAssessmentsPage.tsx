@@ -3,6 +3,7 @@ import { Calendar, CheckCircle2, ClipboardCheck, Clock, ExternalLink, Eye, X } f
 import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { auth, db, handleFirestoreError, OperationType } from '../../lib/firebase';
+import { normalizeStudentsByName } from '../../lib/studentOrder';
 import type { Classroom, ClassStudent, StudentAssessment, StudentAssessmentProgress } from '../../types/lms';
 
 interface HomeroomAssessmentsPageProps {
@@ -48,7 +49,7 @@ export function HomeroomAssessmentsPage({ classes }: HomeroomAssessmentsPageProp
         ]);
         if (!auth.currentUser) return;
 
-        const loadedStudents = stSnap.docs.map((d) => d.data() as ClassStudent);
+        const loadedStudents = normalizeStudentsByName(stSnap.docs.map((d) => d.data() as ClassStudent));
         const loadedAssessments = assSnap.docs
           .map((d) => ({ id: d.id, ...(d.data() as Omit<StudentAssessment, 'id'>) }))
           .sort((a, b) => {

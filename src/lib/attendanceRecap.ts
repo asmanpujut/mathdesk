@@ -8,6 +8,7 @@ import type {
   ClassStudent,
   SemesterType,
 } from '../types/lms';
+import { normalizeStudentsByName } from './studentOrder';
 
 export type AttendanceRecapMode = 'monthly' | 'semester' | 'all';
 
@@ -282,8 +283,9 @@ export function computeAttendancePeriodRecap(
   });
 
   // Per-student aggregation
+  const orderedStudents = normalizeStudentsByName(students);
   const rowMap = new Map<string, StudentPeriodRecapRow>();
-  students.forEach((st) => {
+  orderedStudents.forEach((st) => {
     const byMonth: Record<string, PeriodBucketStats> = {};
     semesterMonths.forEach((m) => {
       byMonth[m.monthKey] = makeEmptyStats();
@@ -317,7 +319,7 @@ export function computeAttendancePeriodRecap(
     else if (r.status === 'Alpa') totalA += 1;
   });
 
-  const rows = students.map((st) => {
+  const rows = orderedStudents.map((st) => {
     const row = rowMap.get(st.uid)!;
     finalizePct(row);
     semesterMonths.forEach((m) => finalizePct(row.byMonth[m.monthKey]));

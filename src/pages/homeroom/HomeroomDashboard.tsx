@@ -14,6 +14,7 @@ import { useEffect, useState } from 'react';
 import type { NavRoute } from '../../components/AppShell';
 import { useAuth } from '../../contexts/AuthContext';
 import { auth, db, handleFirestoreError, OperationType } from '../../lib/firebase';
+import { normalizeStudentsByName } from '../../lib/studentOrder';
 import type {
   AttendanceRecord,
   Classroom,
@@ -68,7 +69,7 @@ export function HomeroomDashboard({ classes, onNavigate }: HomeroomDashboardProp
         ]);
         if (!auth.currentUser) return;
 
-        setStudents(stSnap.docs.map((d) => d.data() as ClassStudent));
+        setStudents(normalizeStudentsByName(stSnap.docs.map((d) => d.data() as ClassStudent)));
         setRecords(recSnap.docs.map((d) => d.data() as AttendanceRecord));
         setFinalGrades(
           fgSnap.docs.map((d) => ({ id: d.id, ...(d.data() as Omit<FinalGrade, 'id'>) }))
