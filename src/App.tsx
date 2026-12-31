@@ -296,7 +296,13 @@ function MainRouter() {
         case 'documents':
           return <AdminDocumentsPage academicSettings={academicSettings} />;
         case 'grades':
-          return <AdminGradesPage classes={classes} academicSettings={academicSettings} />;
+          return (
+            <AdminGradesPage
+              classes={classes}
+              academicSettings={academicSettings}
+              appName={appIdentity.appName}
+            />
+          );
         case 'report_grades':
           return (
             <AdminGradeReportPage
@@ -402,7 +408,13 @@ function MainRouter() {
         case 'assessments':
           return <HomeroomAssessmentsPage classes={classes} />;
         case 'grades':
-          return <HomeroomGradesPage classes={classes} />;
+          return (
+            <HomeroomGradesPage
+              classes={classes}
+              academicSettings={academicSettings}
+              appName={appIdentity.appName}
+            />
+          );
         case 'dashboard':
         default:
           return <HomeroomDashboard classes={classes} onNavigate={setActiveRoute} />;

@@ -8,6 +8,14 @@ import type {
   ClassStudent,
   SemesterType,
 } from '../types/lms';
+import {
+  DEFAULT_MATH_TEACHER_NAME,
+  DEFAULT_SCHOOL_NAME,
+  drawPdfPageFooters,
+  drawPdfReportHeader,
+  drawPdfTeacherSignature,
+  getLastAutoTableFinalY,
+} from './pdfPrintHelpers';
 import { normalizeStudentsByName } from './studentOrder';
 
 export type AttendanceRecapMode = 'monthly' | 'semester' | 'all';
@@ -628,42 +636,45 @@ export function exportAttendanceRecapExcel(className: string, recap: ComputedAtt
   XLSX.writeFile(wb, `Rekap_Absensi_${className.replace(/\s+/g, '_')}_${recap.periodFileSlug}.xlsx`);
 }
 
+export interface AttendancePdfOptions {
+  schoolName?: string;
+  teacherName?: string;
+  teacherNip?: string;
+}
+
 export function exportAttendanceRecapPDF(
   className: string,
   recap: ComputedAttendanceRecap,
-  appName: string
+  appName: string,
+  options?: AttendancePdfOptions
 ): void {
+  const schoolName = options?.schoolName || DEFAULT_SCHOOL_NAME;
+  const teacherName = options?.teacherName || DEFAULT_MATH_TEACHER_NAME;
+  const teacherNip = options?.teacherNip || '';
+
   const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-  const pageWidth = doc.internal.pageSize.getWidth();
-  const pageHeight = doc.internal.pageSize.getHeight();
-  const year = new Date().getFullYear();
 
-  // Header
-  doc.setFontSize(14);
-  doc.setFont('helvetica', 'bold');
-  doc.setTextColor(15, 23, 42);
-  doc.text(`Rekapitulasi Absensi — Kelas ${className}`, 14, 15);
-
-  doc.setFontSize(9.5);
-  doc.setFont('helvetica', 'normal');
-  doc.setTextColor(71, 85, 105);
-  doc.text(
-    `Periode: ${recap.periodLabel}  ·  ${recap.totals.sessionCount} pertemuan  ·  ${recap.rows.length} siswa  ·  Rata-rata Hadir: ${
+  const startY = drawPdfReportHeader(doc, {
+    schoolName,
+    title: 'Rekapitulasi Absensi Siswa',
+    subtitle: `Mata Pelajaran: Matematika  •  Kelas: ${className}  •  ${recap.periodLabel}`,
+    metaLine: `Total Pertemuan: ${recap.totals.sessionCount}  •  Jumlah Siswa: ${recap.rows.length}  •  Rata-rata Kehadiran: ${
       recap.totals.avgPct !== null ? `${recap.totals.avgPct}%` : '—'
     }`,
-    14,
-    21
-  );
+    marginX: 14,
+    topY: 12,
+  });
 
   // Build table columns
   let headRow: string[] = [];
   let bodyRows: (string | number)[][] = [];
+  let showLegend = false;
 
   if (recap.mode === 'semester') {
     headRow = [
       'No',
       'Nama Siswa',
-      ...recap.semesterMonths.map((m) => `${m.shortLabel} (%)`),
+      ...recap.semesterMonths.map((m) => `${m.shortLabel}\n(%)`),
       'H',
       'S',
       'I',
@@ -693,6 +704,7 @@ export function exportAttendanceRecapPDF(
       recap.totals.a,
       recap.totals.avgPct !== null ? `${recap.totals.avgPct}%` : '—',
     ]);
+    showLegend = true;
   } else if (recap.mode === 'monthly' && recap.meetingColumns.length > 0 && recap.meetingColumns.length <= 16) {
     headRow = [
       'No',
@@ -724,6 +736,7 @@ export function exportAttendanceRecapPDF(
       recap.totals.a,
       recap.totals.avgPct !== null ? `${recap.totals.avgPct}%` : '—',
     ]);
+    showLegend = true;
   } else {
     headRow = ['No', 'Nama Siswa', 'Hadir', 'Sakit', 'Izin', 'Alpa', 'Total Sesi', 'Kehadiran (%)'];
     bodyRows = recap.rows.map((r) => [
@@ -748,27 +761,34 @@ export function exportAttendanceRecapPDF(
     ]);
   }
 
+  const isCompactMatrix = recap.mode === 'monthly' && recap.meetingColumns.length > 10;
+  const manyStudents = recap.rows.length > 32;
+
   autoTable(doc, {
-    startY: 26,
+    startY,
+    margin: { left: 14, right: 14, top: 14, bottom: 18 },
+    showHead: 'everyPage',
     head: [headRow],
     body: bodyRows,
     theme: 'grid',
     styles: {
-      fontSize: recap.mode === 'monthly' && recap.meetingColumns.length > 10 ? 7.5 : 8.5,
-      cellPadding: 2.2,
+      fontSize: isCompactMatrix ? 7.2 : manyStudents ? 7.5 : 8.2,
+      cellPadding: manyStudents ? 1.6 : 2.1,
       textColor: [15, 23, 42],
       lineColor: [203, 213, 225],
       lineWidth: 0.2,
+      valign: 'middle',
     },
     headStyles: {
-      fillColor: [30, 64, 175],
+      fillColor: [16, 42, 92], // navy-900
       textColor: [255, 255, 255],
       fontStyle: 'bold',
       halign: 'center',
+      valign: 'middle',
     },
     columnStyles: {
       0: { halign: 'center', cellWidth: 10 },
-      1: { halign: 'left' },
+      1: { halign: 'left', cellWidth: isCompactMatrix ? 48 : 66 },
     },
     didParseCell: (data) => {
       if (data.section === 'body' && data.row.index === bodyRows.length - 1) {
@@ -781,15 +801,18 @@ export function exportAttendanceRecapPDF(
     },
   });
 
-  const totalPages = doc.getNumberOfPages();
-  for (let p = 1; p <= totalPages; p += 1) {
-    doc.setPage(p);
-    doc.setFontSize(8);
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor(100, 116, 139);
-    doc.text(`© ${year} ${appName} • SMA Negeri 2 Pujut`, 14, pageHeight - 7);
-    doc.text(`Halaman ${p} / ${totalPages}`, pageWidth - 14, pageHeight - 7, { align: 'right' });
-  }
+  drawPdfTeacherSignature(doc, {
+    teacherName,
+    teacherNip,
+    afterTableY: getLastAutoTableFinalY(doc, startY + 60),
+    leftNote: showLegend
+      ? 'Keterangan: H = Hadir  •  S = Sakit  •  I = Izin  •  A = Alpa'
+      : undefined,
+    marginX: 14,
+    footerReserve: 16,
+  });
+
+  drawPdfPageFooters(doc, { appName, schoolName, marginX: 14 });
 
   doc.save(`Rekap_Absensi_${className.replace(/\s+/g, '_')}_${recap.periodFileSlug}.pdf`);
 }

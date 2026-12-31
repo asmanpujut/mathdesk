@@ -12,6 +12,14 @@ import {
   PPA_2025_DEFAULT_WEIGHTS,
   sanitizeIntervalRanges,
 } from './grading';
+import {
+  DEFAULT_MATH_TEACHER_NAME,
+  DEFAULT_SCHOOL_NAME,
+  drawPdfPageFooters,
+  drawPdfReportHeader,
+  drawPdfTeacherSignature,
+  getLastAutoTableFinalY,
+} from './pdfPrintHelpers';
 import { normalizeStudentsByName } from './studentOrder';
 import type {
   AcademicSettings,
@@ -81,6 +89,8 @@ export interface OverallClassSummary {
 export interface OverallRecapDataset {
   appName: string;
   schoolName: string;
+  teacherName: string;
+  teacherNip: string;
   semester: string;
   academicYear: string;
   exportedAt: string;
@@ -136,7 +146,8 @@ function makeUniqueSheetName(raw: string, used: Set<string>): string {
 export async function loadOverallRecapData(
   classes: Classroom[],
   academicSettings: AcademicSettings,
-  appName: string
+  appName: string,
+  teacher?: { name: string; nip?: string }
 ): Promise<OverallRecapDataset> {
   if (!auth.currentUser) {
     throw new Error('Pengguna belum masuk.');
@@ -320,7 +331,9 @@ export async function loadOverallRecapData(
 
   return {
     appName,
-    schoolName: 'SMA Negeri 2 Pujut',
+    schoolName: DEFAULT_SCHOOL_NAME,
+    teacherName: teacher?.name?.trim() || DEFAULT_MATH_TEACHER_NAME,
+    teacherNip: teacher?.nip?.trim() || '',
     semester: academicSettings.activeSemester,
     academicYear: academicSettings.academicYear,
     exportedAt: new Date().toLocaleString('id-ID', {
@@ -574,30 +587,16 @@ export function exportOverallRecapToExcel(data: OverallRecapDataset): void {
 export function exportOverallRecapToPdf(data: OverallRecapDataset): void {
   const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
   const pageWidth = doc.internal.pageSize.getWidth();
-  const pageHeight = doc.internal.pageSize.getHeight();
-  const yearNow = new Date().getFullYear();
-
-  const drawPageHeader = (title: string, subtitle: string) => {
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(14);
-    doc.setTextColor(15, 23, 42);
-    doc.text(title, 14, 15);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9);
-    doc.setTextColor(71, 85, 105);
-    doc.text(subtitle, 14, 21);
-
-    doc.setDrawColor(203, 213, 225);
-    doc.setLineWidth(0.4);
-    doc.line(14, 24, pageWidth - 14, 24);
-  };
 
   // --- HALAMAN 1: RINGKASAN PER KELAS ---
-  drawPageHeader(
-    `REKAPITULASI NILAI & ABSENSI KESELURUHAN — ${data.appName.toUpperCase()}`,
-    `${data.schoolName}  •  Semester ${data.semester}  •  TA ${data.academicYear}  •  PPA Edisi Revisi 2025 (BSKAP Kemendikdasmen RI)`
-  );
+  const p1StartY = drawPdfReportHeader(doc, {
+    schoolName: data.schoolName,
+    title: 'Rekapitulasi Nilai & Absensi Siswa',
+    subtitle: `Mata Pelajaran: Matematika  •  Ringkasan Seluruh Kelas  •  Semester ${data.semester}  •  TA ${data.academicYear}`,
+    metaLine: `Acuan: PPA Edisi Revisi 2025 (BSKAP Kemendikdasmen RI)  •  Diekspor: ${data.exportedAt}`,
+    marginX: 14,
+    topY: 12,
+  });
 
   // KPI strip boxes
   const kpis = [
@@ -608,29 +607,31 @@ export function exportOverallRecapToPdf(data: OverallRecapDataset): void {
     { label: 'Kehadiran Keseluruhan', value: `${data.totals.attendancePct}%` },
   ];
   const boxW = (pageWidth - 28 - 16) / 5;
+  const kpiY = p1StartY + 1;
   kpis.forEach((k, idx) => {
     const x = 14 + idx * (boxW + 4);
-    doc.setFillColor(241, 245, 249);
+    doc.setFillColor(248, 250, 252);
     doc.setDrawColor(203, 213, 225);
-    doc.roundedRect(x, 28, boxW, 14, 2, 2, 'FD');
+    doc.roundedRect(x, kpiY, boxW, 13, 1.5, 1.5, 'FD');
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.5);
     doc.setTextColor(100, 116, 139);
-    doc.text(k.label, x + 3, 33);
+    doc.text(k.label, x + 3, kpiY + 4.8);
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
-    doc.setTextColor(15, 23, 42);
-    doc.text(k.value, x + 3, 39.5);
+    doc.setFontSize(10.5);
+    doc.setTextColor(16, 42, 92);
+    doc.text(k.value, x + 3, kpiY + 10.6);
   });
 
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(10);
-  doc.setTextColor(15, 23, 42);
-  doc.text('Ringkasan Nilai & Absensi per Kelas', 14, 49);
+  doc.setFontSize(9.5);
+  doc.setTextColor(16, 42, 92);
+  doc.text('Ringkasan Nilai & Absensi per Kelas', 14, kpiY + 19);
 
   autoTable(doc, {
-    startY: 52,
-    margin: { left: 14, right: 14, bottom: 18 },
+    startY: kpiY + 21.5,
+    margin: { left: 14, right: 14, top: 14, bottom: 18 },
+    showHead: 'everyPage',
     theme: 'grid',
     styles: {
       fontSize: 7.5,
@@ -640,7 +641,7 @@ export function exportOverallRecapToPdf(data: OverallRecapDataset): void {
       lineWidth: 0.2,
     },
     headStyles: {
-      fillColor: [29, 78, 216],
+      fillColor: [16, 42, 92], // navy-900
       textColor: [255, 255, 255],
       fontStyle: 'bold',
       halign: 'center',
@@ -722,52 +723,49 @@ export function exportOverallRecapToPdf(data: OverallRecapDataset): void {
     },
   });
 
-  // Note below summary table
-  const lastY = (doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 150;
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(7.5);
-  doc.setTextColor(71, 85, 105);
-  doc.text(
-    'Catatan PPA Edisi Revisi 2025: Asesmen Awal & Formatif (Proses) berfungsi sebagai diagnostik dan umpan balik (tidak diberi bobot nilai rapor). Skor Akhir dihitung dari bobot Sumatif Lingkup Materi & Sumatif Akhir Semester.',
-    14,
-    Math.min(pageHeight - 20, lastY + 8)
-  );
-  doc.text(`Diekspor pada: ${data.exportedAt}`, 14, Math.min(pageHeight - 15, lastY + 13));
+  // Signature below summary table
+  drawPdfTeacherSignature(doc, {
+    teacherName: data.teacherName,
+    teacherNip: data.teacherNip,
+    afterTableY: getLastAutoTableFinalY(doc, 140),
+    leftNote:
+      'Catatan PPA Edisi Revisi 2025: Asesmen Awal & Formatif (Proses) berfungsi sebagai diagnostik dan umpan balik (tidak diberi bobot nilai rapor). Skor Akhir dihitung dari bobot Sumatif Lingkup Materi & Sumatif Akhir Semester.',
+    marginX: 14,
+    footerReserve: 16,
+  });
 
   // --- HALAMAN RINCIAN PER KELAS ---
   data.classes.forEach((cls) => {
     doc.addPage('a4', 'landscape');
-    drawPageHeader(
-      `KELAS ${cls.className.toUpperCase()} — REKAP NILAI (PPA 2025) & ABSENSI`,
-      `Wali Kelas: ${cls.waliKelasName}  •  KKTP: ${cls.kktpApproachLabel} (Ambang ${cls.kktpThreshold})  •  Bobot Sumatif LM ${cls.weightLm}% / AS ${cls.weightAs}%  •  Pertemuan: ${cls.sessionCount}`
-    );
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8);
-    doc.setTextColor(51, 65, 85);
-    doc.text(
-      `Rata-Rata Sumatif: ${cls.avgScore}   |   Mencapai KKTP: ${cls.achievedCount}/${cls.studentCount} (${cls.achievedPct}%)   |   Kehadiran: ${cls.attendancePct}% (H:${cls.totalHadir}, S:${cls.totalSakit}, I:${cls.totalIzin}, A:${cls.totalAlpa})`,
-      14,
-      30
-    );
+    const clsStartY = drawPdfReportHeader(doc, {
+      schoolName: data.schoolName,
+      title: `Rekapitulasi Nilai & Absensi — Kelas ${cls.className}`,
+      subtitle: `Mata Pelajaran: Matematika  •  Semester ${data.semester}  •  TA ${data.academicYear}  •  Wali Kelas: ${cls.waliKelasName}`,
+      metaLine: `KKTP: ${cls.kktpApproachLabel} (Ambang ${cls.kktpThreshold})  •  Bobot LM ${cls.weightLm}% / AS ${cls.weightAs}%  •  Rata² Sumatif: ${cls.avgScore}  •  Tuntas: ${cls.achievedCount}/${cls.studentCount} (${cls.achievedPct}%)  •  Hadir: ${cls.attendancePct}% (${cls.sessionCount} sesi)`,
+      marginX: 14,
+      topY: 12,
+    });
 
     autoTable(doc, {
-      startY: 33,
-      margin: { left: 14, right: 14, bottom: 18 },
+      startY: clsStartY,
+      margin: { left: 14, right: 14, top: 14, bottom: 18 },
+      showHead: 'everyPage',
       theme: 'grid',
       styles: {
-        fontSize: 7,
-        cellPadding: 2,
+        fontSize: cls.students.length > 34 ? 6.8 : 7.2,
+        cellPadding: cls.students.length > 34 ? 1.6 : 1.9,
         textColor: [15, 23, 42],
         lineColor: [203, 213, 225],
         lineWidth: 0.2,
         overflow: 'linebreak',
+        valign: 'middle',
       },
       headStyles: {
-        fillColor: [30, 41, 59],
+        fillColor: [16, 42, 92], // navy-900
         textColor: [255, 255, 255],
         fontStyle: 'bold',
         halign: 'center',
+        valign: 'middle',
       },
       head: [
         [
@@ -823,27 +821,23 @@ export function exportOverallRecapToPdf(data: OverallRecapDataset): void {
         13: { cellWidth: 69 },
       },
     });
+
+    drawPdfTeacherSignature(doc, {
+      teacherName: data.teacherName,
+      teacherNip: data.teacherNip,
+      afterTableY: getLastAutoTableFinalY(doc, clsStartY + 60),
+      leftNote: `Kehadiran Kelas ${cls.className}: H = ${cls.totalHadir}  •  S = ${cls.totalSakit}  •  I = ${cls.totalIzin}  •  A = ${cls.totalAlpa}`,
+      marginX: 14,
+      footerReserve: 16,
+    });
   });
 
   // Footer on every page
-  const totalPages = doc.getNumberOfPages();
-  for (let p = 1; p <= totalPages; p += 1) {
-    doc.setPage(p);
-    doc.setDrawColor(226, 232, 240);
-    doc.setLineWidth(0.25);
-    doc.line(14, pageHeight - 12, pageWidth - 14, pageHeight - 12);
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.5);
-    doc.setTextColor(100, 116, 139);
-    doc.text(
-      `© ${yearNow} ${data.appName} • ${data.schoolName}`,
-      14,
-      pageHeight - 7.5
-    );
-    doc.text(`Halaman ${p} dari ${totalPages}`, pageWidth - 14, pageHeight - 7.5, {
-      align: 'right',
-    });
-  }
+  drawPdfPageFooters(doc, {
+    appName: data.appName,
+    schoolName: data.schoolName,
+    marginX: 14,
+  });
 
   const safeSem = sanitizeId(data.semester);
   const safeYear = sanitizeId(data.academicYear.replace('/', '-'));

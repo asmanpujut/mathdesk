@@ -1,10 +1,14 @@
 import { collection, doc, getDoc, getDocs, limit, orderBy, query, where } from 'firebase/firestore';
-import { Award, Download, FileSpreadsheet, Printer } from 'lucide-react';
+import { Award, Download, FileSpreadsheet, FileText, Printer } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { OverallExportPanel } from '../../components/OverallExportPanel';
 import { Ppa2025ReferencePanel } from '../../components/Ppa2025ReferencePanel';
+import { PrintHeaderBlock, PrintSignatureBlock } from '../../components/PrintReportChrome';
+import { useAuth } from '../../contexts/AuthContext';
 import { exportRowsToCSV, exportRowsToExcel, printReport } from '../../lib/export';
 import { auth, db, handleFirestoreError, OperationType } from '../../lib/firebase';
+import { exportClassGradeRecapPDF } from '../../lib/gradeRecapPdf';
+import { resolveMathTeacherInfo } from '../../lib/pdfPrintHelpers';
 import { normalizeStudentsByName } from '../../lib/studentOrder';
 import {
   evaluateKktpResult,
@@ -36,6 +40,8 @@ export function AdminGradeReportPage({
   academicSettings,
   appName = 'MathDesk',
 }: AdminGradeReportPageProps) {
+  const { profile } = useAuth();
+  const mathTeacher = resolveMathTeacherInfo(profile);
   const [selectedClassId, setSelectedClassId] = useState<string>(classes[0]?.id || '');
   const [students, setStudents] = useState<ClassStudent[]>([]);
   const [finalGrades, setFinalGrades] = useState<FinalGrade[]>([]);
@@ -195,6 +201,22 @@ export function AdminGradeReportPage({
     );
   };
 
+  const handleExportPDF = () => {
+    exportClassGradeRecapPDF({
+      className,
+      students,
+      finalGrades,
+      kktpApproach,
+      kkm,
+      intervalRanges: safeRanges,
+      semester: academicSettings.activeSemester,
+      academicYear: academicSettings.academicYear,
+      appName,
+      teacherName: mathTeacher.name,
+      teacherNip: mathTeacher.nip,
+    });
+  };
+
   return (
     <div className="space-y-6">
       <div className="no-print flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -246,11 +268,21 @@ export function AdminGradeReportPage({
           </button>
           <button
             type="button"
+            onClick={handleExportPDF}
+            disabled={students.length === 0}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-btn-dark rounded-lg disabled:opacity-50"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>Unduh PDF</span>
+          </button>
+          <button
+            type="button"
             onClick={printReport}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-btn-dark rounded-lg"
+            disabled={students.length === 0}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-navy-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50"
           >
             <Printer className="w-3.5 h-3.5" />
-            <span>Cetak PDF</span>
+            <span>Cetak</span>
           </button>
         </div>
       </div>
@@ -263,18 +295,14 @@ export function AdminGradeReportPage({
       />
 
       {/* Print-only Header */}
-      <div className="hidden print:block pb-2 border-b border-slate-300">
-        <h2 className="font-display text-lg font-bold text-navy-900 print:text-black">
-          Laporan Capaian Pembelajaran Matematika (PPA Edisi Revisi 2025) — Kelas {className}
-        </h2>
-        <p className="text-xs text-slate-600">
-          Acuan BSKAP Kemendikdasmen RI · Pendekatan KKTP: {approachLabel} (Ambang {kkm}) · Semester{' '}
-          {academicSettings.activeSemester} · TA {academicSettings.academicYear}
-        </p>
-      </div>
+      <PrintHeaderBlock
+        title="Rekapitulasi Nilai Siswa"
+        subtitle={`Mata Pelajaran: Matematika · Kelas ${className} · Semester ${academicSettings.activeSemester} · TA ${academicSettings.academicYear}`}
+        metaLine={`Pendekatan KKTP: ${approachLabel} (Ambang ${kkm}) · Rata-rata: ${avgScore} · Tuntas: ${achievedCount}/${students.length} · Tertinggi: ${highest} · Terendah: ${lowest}`}
+      />
 
       {/* Summary KPIs */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="no-print grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="glass-panel rounded-xl p-4 space-y-1">
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Rata-Rata Sumatif</p>
           <p className="text-2xl font-bold text-navy-900 dark:text-slate-100 tabular-nums">
@@ -310,7 +338,7 @@ export function AdminGradeReportPage({
       </div>
 
       {/* Distribution Chart */}
-      <div className="glass-panel rounded-xl p-6 space-y-4">
+      <div className="no-print glass-panel rounded-xl p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-sm font-semibold text-navy-900 dark:text-slate-100">
             Distribusi Ketercapaian Tujuan Pembelajaran ({approachLabel})
@@ -364,7 +392,7 @@ export function AdminGradeReportPage({
       />
 
       {/* Table */}
-      <div className="glass-panel rounded-xl overflow-hidden">
+      <div className="glass-panel rounded-xl overflow-hidden print:border-0 print:rounded-none">
         {loading ? (
           <div className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">
             Memuat laporan nilai...
@@ -459,6 +487,13 @@ export function AdminGradeReportPage({
           </div>
         )}
       </div>
+
+      {/* Print-only Teacher Signature */}
+      <PrintSignatureBlock
+        teacherName={mathTeacher.name}
+        teacherNip={mathTeacher.nip}
+        leftNote="Acuan: Panduan Pembelajaran dan Asesmen (PPA) Edisi Revisi 2025 — BSKAP Kemendikdasmen RI."
+      />
     </div>
   );
 }

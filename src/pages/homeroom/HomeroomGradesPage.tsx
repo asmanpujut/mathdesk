@@ -1,10 +1,13 @@
 import { collection, doc, getDoc, getDocs, limit, orderBy, query, where } from 'firebase/firestore';
-import { Download, FileSpreadsheet, Printer } from 'lucide-react';
+import { Download, FileSpreadsheet, FileText, Printer } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Ppa2025ReferencePanel } from '../../components/Ppa2025ReferencePanel';
+import { PrintHeaderBlock, PrintSignatureBlock } from '../../components/PrintReportChrome';
 import { useAuth } from '../../contexts/AuthContext';
 import { exportRowsToCSV, exportRowsToExcel, printReport } from '../../lib/export';
 import { auth, db, handleFirestoreError, OperationType } from '../../lib/firebase';
+import { exportClassGradeRecapPDF } from '../../lib/gradeRecapPdf';
+import { resolveMathTeacherInfo } from '../../lib/pdfPrintHelpers';
 import { normalizeStudentsByName } from '../../lib/studentOrder';
 import {
   evaluateKktpResult,
@@ -16,6 +19,7 @@ import {
   sanitizeIntervalRanges,
 } from '../../lib/grading';
 import type {
+  AcademicSettings,
   Classroom,
   ClassStudent,
   FinalGrade,
@@ -26,10 +30,22 @@ import type {
 
 interface HomeroomGradesPageProps {
   classes: Classroom[];
+  academicSettings?: AcademicSettings;
+  appName?: string;
 }
 
-export function HomeroomGradesPage({ classes }: HomeroomGradesPageProps) {
-  const { effectiveClassId } = useAuth();
+const DEFAULT_ACADEMIC: AcademicSettings = {
+  activeSemester: 'Ganjil',
+  academicYear: '2026/2027',
+};
+
+export function HomeroomGradesPage({
+  classes,
+  academicSettings = DEFAULT_ACADEMIC,
+  appName = 'MathDesk',
+}: HomeroomGradesPageProps) {
+  const { effectiveClassId, profile } = useAuth();
+  const mathTeacher = resolveMathTeacherInfo(profile);
   const [students, setStudents] = useState<ClassStudent[]>([]);
   const [finalGrades, setFinalGrades] = useState<FinalGrade[]>([]);
   const [kktpApproach, setKktpApproach] = useState<KktpApproach>('interval');
@@ -197,17 +213,47 @@ export function HomeroomGradesPage({ classes }: HomeroomGradesPageProps) {
           </button>
           <button
             type="button"
+            disabled={students.length === 0}
+            onClick={() =>
+              exportClassGradeRecapPDF({
+                className,
+                students,
+                finalGrades,
+                kktpApproach,
+                kkm,
+                intervalRanges: safeRanges,
+                semester: academicSettings.activeSemester,
+                academicYear: academicSettings.academicYear,
+                appName,
+                teacherName: mathTeacher.name,
+                teacherNip: mathTeacher.nip,
+              })
+            }
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-btn-dark rounded-lg disabled:opacity-50"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>Unduh PDF</span>
+          </button>
+          <button
+            type="button"
+            disabled={students.length === 0}
             onClick={printReport}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-btn-dark rounded-lg"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-navy-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50"
           >
             <Printer className="w-3.5 h-3.5" />
-            <span>Cetak PDF</span>
+            <span>Cetak</span>
           </button>
         </div>
       </div>
 
+      <PrintHeaderBlock
+        title="Rekapitulasi Nilai Siswa"
+        subtitle={`Mata Pelajaran: Matematika · Kelas ${className} · Semester ${academicSettings.activeSemester} · TA ${academicSettings.academicYear}`}
+        metaLine={`Pendekatan KKTP: ${approachLabel} (Ambang ${kkm}) · Jumlah Siswa: ${students.length}`}
+      />
+
       {/* Grafik Distribusi KKTP */}
-      <div className="glass-panel rounded-xl p-6 space-y-4">
+      <div className="no-print glass-panel rounded-xl p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-sm font-semibold text-navy-900 dark:text-slate-100">
             Distribusi Ketercapaian Tujuan Pembelajaran ({approachLabel})
@@ -259,7 +305,7 @@ export function HomeroomGradesPage({ classes }: HomeroomGradesPageProps) {
         criteria={criteria}
       />
 
-      <div className="glass-panel rounded-xl overflow-hidden">
+      <div className="glass-panel rounded-xl overflow-hidden print:border-0 print:rounded-none">
         {loading ? (
           <div className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">
             Memuat data nilai...
@@ -347,6 +393,12 @@ export function HomeroomGradesPage({ classes }: HomeroomGradesPageProps) {
           </div>
         )}
       </div>
+
+      <PrintSignatureBlock
+        teacherName={mathTeacher.name}
+        teacherNip={mathTeacher.nip}
+        leftNote="Acuan: Panduan Pembelajaran dan Asesmen (PPA) Edisi Revisi 2025 — BSKAP Kemendikdasmen RI."
+      />
     </div>
   );
 }

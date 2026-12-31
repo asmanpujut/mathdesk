@@ -17,6 +17,7 @@ import {
   Check,
   Download,
   FileSpreadsheet,
+  FileText,
   Pencil,
   Plus,
   Printer,
@@ -27,9 +28,12 @@ import {
 import { useEffect, useState, type FormEvent } from 'react';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { Ppa2025ReferencePanel } from '../../components/Ppa2025ReferencePanel';
+import { PrintHeaderBlock, PrintSignatureBlock } from '../../components/PrintReportChrome';
 import { useAuth } from '../../contexts/AuthContext';
 import { exportRowsToCSV, exportRowsToExcel, printReport } from '../../lib/export';
 import { auth, db, handleFirestoreError, OperationType, sanitizeId } from '../../lib/firebase';
+import { exportClassGradeRecapPDF } from '../../lib/gradeRecapPdf';
+import { resolveMathTeacherInfo } from '../../lib/pdfPrintHelpers';
 import { normalizeStudentsByName } from '../../lib/studentOrder';
 import {
   computeWeightedFinalScore,
@@ -67,12 +71,14 @@ import {
 interface AdminGradesPageProps {
   classes: Classroom[];
   academicSettings: AcademicSettings;
+  appName?: string;
 }
 
 const DEFAULT_WEIGHTS: GradeWeights = PPA_2025_DEFAULT_WEIGHTS;
 
-export function AdminGradesPage({ classes, academicSettings }: AdminGradesPageProps) {
+export function AdminGradesPage({ classes, academicSettings, appName = 'MathDesk' }: AdminGradesPageProps) {
   const { profile } = useAuth();
+  const mathTeacher = resolveMathTeacherInfo(profile);
   const [selectedClassId, setSelectedClassId] = useState('');
   const [students, setStudents] = useState<ClassStudent[]>([]);
   const [config, setConfig] = useState<GradeConfig | null>(null);
@@ -1671,17 +1677,49 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
             </button>
             <button
               type="button"
+              disabled={students.length === 0}
+              onClick={() =>
+                exportClassGradeRecapPDF({
+                  className: activeClassName,
+                  students,
+                  finalGrades,
+                  kktpApproach,
+                  kkm: effectiveKkm,
+                  intervalRanges: safeRanges,
+                  semester: config?.semester || academicSettings.activeSemester,
+                  academicYear: config?.academicYear || academicSettings.academicYear,
+                  appName,
+                  teacherName: mathTeacher.name,
+                  teacherNip: mathTeacher.nip,
+                  weightLm: weights.pts,
+                  weightAs: weights.pas,
+                })
+              }
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-btn-dark rounded-lg disabled:opacity-50"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>Unduh PDF</span>
+            </button>
+            <button
+              type="button"
+              disabled={students.length === 0}
               onClick={printReport}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-btn-dark rounded-lg"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-input border text-navy-700 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-slate-800/50 rounded-lg disabled:opacity-50"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>Cetak PDF</span>
+              <span>Cetak</span>
             </button>
           </div>
         </div>
 
-        <div className="glass-panel rounded-xl overflow-hidden">
-          <div className="px-6 py-4 border-b border-slate-300/45 dark:border-slate-700/45 flex flex-wrap items-center justify-between gap-2">
+        <PrintHeaderBlock
+          title="Rekapitulasi Nilai Siswa"
+          subtitle={`Mata Pelajaran: Matematika · Kelas ${activeClassName} · Semester ${config?.semester || academicSettings.activeSemester} · TA ${config?.academicYear || academicSettings.academicYear}`}
+          metaLine={`Pendekatan KKTP: ${approachLabel} (Ambang ${effectiveKkm}) · Bobot Sumatif: LM ${weights.pts}% / AS ${weights.pas}%`}
+        />
+
+        <div className="glass-panel rounded-xl overflow-hidden print:border-0 print:rounded-none">
+          <div className="no-print px-6 py-4 border-b border-slate-300/45 dark:border-slate-700/45 flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
               Rekap Capaian Belajar (PPA 2025) — {activeClassName}
             </h2>
@@ -1784,6 +1822,12 @@ export function AdminGradesPage({ classes, academicSettings }: AdminGradesPagePr
             </table>
           </div>
         </div>
+
+        <PrintSignatureBlock
+          teacherName={mathTeacher.name}
+          teacherNip={mathTeacher.nip}
+          leftNote="Acuan: Panduan Pembelajaran dan Asesmen (PPA) Edisi Revisi 2025 — BSKAP Kemendikdasmen RI."
+        />
       </div>
 
       {/* Modal Ubah Instrumen Asesmen */}

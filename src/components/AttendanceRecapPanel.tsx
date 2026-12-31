@@ -20,7 +20,10 @@ import {
   statusCode,
   type AttendanceRecapMode,
 } from '../lib/attendanceRecap';
+import { useAuth } from '../contexts/AuthContext';
 import { printReport } from '../lib/export';
+import { resolveMathTeacherInfo } from '../lib/pdfPrintHelpers';
+import { PrintHeaderBlock, PrintSignatureBlock } from './PrintReportChrome';
 import type {
   AcademicSettings,
   AttendanceRecord,
@@ -64,6 +67,8 @@ export function AttendanceRecapPanel({
   loading = false,
   lowThreshold = 85,
 }: AttendanceRecapPanelProps) {
+  const { profile } = useAuth();
+  const mathTeacher = resolveMathTeacherInfo(profile);
   const [mode, setMode] = useState<AttendanceRecapMode>('monthly');
   const [selectedSemester, setSelectedSemester] = useState<SemesterType>(
     academicSettings.activeSemester
@@ -246,7 +251,12 @@ export function AttendanceRecapPanel({
             <button
               type="button"
               disabled={!hasDataForExport}
-              onClick={() => exportAttendanceRecapPDF(className, recap, appName)}
+              onClick={() =>
+                exportAttendanceRecapPDF(className, recap, appName, {
+                  teacherName: mathTeacher.name,
+                  teacherNip: mathTeacher.nip,
+                })
+              }
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium glass-btn-dark rounded-lg disabled:opacity-50 whitespace-nowrap"
             >
               <FileText className="w-3.5 h-3.5" />
@@ -266,18 +276,16 @@ export function AttendanceRecapPanel({
       </div>
 
       {/* Print-only Header */}
-      <div className="hidden print:block pb-2 border-b border-slate-300">
-        <h2 className="font-display text-lg font-bold text-navy-900 print:text-black">
-          Rekapitulasi Absensi — Kelas {className}
-        </h2>
-        <p className="text-xs text-slate-600">
-          {recap.periodLabel} · {recap.totals.sessionCount} pertemuan · {students.length} siswa ·
-          Rata-rata kehadiran: {recap.totals.avgPct !== null ? `${recap.totals.avgPct}%` : '—'}
-        </p>
-      </div>
+      <PrintHeaderBlock
+        title="Rekapitulasi Absensi Siswa"
+        subtitle={`Mata Pelajaran: Matematika · Kelas ${className} · ${recap.periodLabel}`}
+        metaLine={`Total Pertemuan: ${recap.totals.sessionCount} · Jumlah Siswa: ${students.length} · Rata-rata Kehadiran: ${
+          recap.totals.avgPct !== null ? `${recap.totals.avgPct}%` : '—'
+        }`}
+      />
 
       {/* KPI Tiles */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="no-print grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="glass-panel rounded-xl p-4 flex items-start justify-between gap-2">
           <div>
             <p className="text-xs text-slate-500 dark:text-slate-400">Total Pertemuan</p>
@@ -387,8 +395,8 @@ export function AttendanceRecapPanel({
       )}
 
       {/* Main Recap Table */}
-      <div className="glass-panel rounded-xl overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-slate-300/45 dark:border-slate-700/45 flex flex-wrap items-center justify-between gap-2">
+      <div className="glass-panel rounded-xl overflow-hidden print:border-0 print:rounded-none">
+        <div className="no-print px-5 py-3.5 border-b border-slate-300/45 dark:border-slate-700/45 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-base font-semibold text-navy-900 dark:text-slate-100">
               Rekapitulasi Kehadiran — {className}
@@ -583,6 +591,17 @@ export function AttendanceRecapPanel({
           </>
         )}
       </div>
+
+      {/* Print-only Teacher Signature */}
+      <PrintSignatureBlock
+        teacherName={mathTeacher.name}
+        teacherNip={mathTeacher.nip}
+        leftNote={
+          mode !== 'all'
+            ? 'Keterangan: H = Hadir · S = Sakit · I = Izin · A = Alpa'
+            : undefined
+        }
+      />
     </div>
   );
 }

@@ -1,11 +1,13 @@
 import { Check, FileDown, FileSpreadsheet, Loader2, Table2 } from 'lucide-react';
 import { useState } from 'react';
+import { useAuth } from '../contexts/AuthContext';
 import {
   exportOverallRecapToExcel,
   exportOverallRecapToPdf,
   loadOverallRecapData,
   type OverallRecapDataset,
 } from '../lib/overallExport';
+import { resolveMathTeacherInfo } from '../lib/pdfPrintHelpers';
 import type { AcademicSettings, Classroom } from '../types/lms';
 
 interface OverallExportPanelProps {
@@ -19,6 +21,8 @@ export function OverallExportPanel({
   academicSettings,
   appName,
 }: OverallExportPanelProps) {
+  const { profile } = useAuth();
+  const mathTeacher = resolveMathTeacherInfo(profile);
   const [busyFormat, setBusyFormat] = useState<'excel' | 'pdf' | 'preview' | null>(null);
   const [previewData, setPreviewData] = useState<OverallRecapDataset | null>(null);
   const [showPreview, setShowPreview] = useState(false);
@@ -26,7 +30,7 @@ export function OverallExportPanel({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const ensureData = async (): Promise<OverallRecapDataset> => {
-    const dataset = await loadOverallRecapData(classes, academicSettings, appName);
+    const dataset = await loadOverallRecapData(classes, academicSettings, appName, mathTeacher);
     setPreviewData(dataset);
     return dataset;
   };
